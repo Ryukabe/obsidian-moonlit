@@ -349,7 +349,8 @@ $ml-tab-title: '.workspace-tab-header-inner-title';
       height: auto;
       width: 100%;
       margin: 0;
-      padding: 0;
+      // Pushes the Files / Search rows right so their icons sit exactly above the folder icons
+      padding: 0 0 0 var(--ml-tab-indent, 8px);
     }
 
     .workspace-tab-header {
@@ -438,4 +439,18 @@ body.ml-file-menu .workspace-leaf-content[data-type='file-explorer'] .nav-header
       background: color-mix(in srgb, var(--ml-accent) 12%, transparent);
     }
   }
+}
+
+// ---------------------------------------------------------------------------
+// Ribbon: the first button sits the same distance below the sidebar toggle as the rows of the
+// vertical tab list (Files / Search) sit apart. Raise or lower --ml-ribbon-pull to taste.
+// ---------------------------------------------------------------------------
+body {
+  --ml-ribbon-pull: 10px;
+}
+
+.workspace-ribbon.mod-left .side-dock-actions,
+.side-dock-ribbon.mod-left .side-dock-actions {
+  position: relative;
+  top: calc(var(--ml-ribbon-pull) * -1) !important;
 }

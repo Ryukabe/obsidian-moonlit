@@ -252,17 +252,34 @@ settings:
         type: class-toggle
         default: false
     -
-        id: ml-hide-help-button
-        title: Hide help button
-        description: Hides the help button at the bottom of the sidebar for good, even when you hover. On by default.
+        id: ml-show-help-button
+        title: Show help button
+        description: The help button at the bottom of the sidebar is hidden by default. Turn this on to bring it back (it appears when you hover the vault bar).
         type: class-toggle
-        default: true
+        default: false
     -
         id: ml-hide-settings-button
         title: Hide settings button
         description: Hides the settings button at the bottom of the sidebar for good, even when you hover. Settings can still be opened with Ctrl+, (Cmd+, on Mac).
         type: class-toggle
         default: false
+    -
+        id: ml-vault-moon-rest
+        title: Vault moon when resting
+        description: How the moon looks when you are not hovering the vault bar. It always comes up to full brightness on hover, together with the vault name.
+        type: class-select
+        allowEmpty: false
+        default: ml-moon-rest-dim
+        options:
+            -
+                label: Dim
+                value: ml-moon-rest-dim
+            -
+                label: Hidden until hover
+                value: ml-moon-rest-hidden
+            -
+                label: Always bright
+                value: ml-moon-rest-full
     -
         id: ml-sec-empty
         title: Empty view
@@ -305,6 +322,27 @@ settings:
         max: 200
         step: 10
     -
+        id: ml-sec-glow
+        title: Glow
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-glow-off
+        title: Disable soft glow
+        description: The theme has a faint moonlit glow on the vault moon when you hover the vault bar, the focused search bar, toggles that are on, ticked checkboxes, and the heading bar when you hover it. Turn this on to remove all of it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-glow-strength
+        title: Glow strength
+        description: How bright the glow is. 100 is normal, 0 turns it off.
+        type: variable-number-slider
+        default: 100
+        min: 0
+        max: 200
+        step: 10
+    -
         id: ml-sec-headings
         title: Headings
         type: heading
@@ -327,6 +365,22 @@ settings:
             -
                 label: Fade underline
                 value: ml-h-fade
+    -
+        id: ml-h-bar-w
+        title: Accent bar thickness
+        description: How thick the bar beside heading 1 and 2 is (Accent bar style only).
+        type: variable-number-slider
+        default: 3
+        min: 2
+        max: 8
+        step: 1
+        format: px
+    -
+        id: ml-h-bar-solid
+        title: Solid accent bar
+        description: By default the bar is strongest at the top and softens towards the bottom. Turn this on for a solid bar.
+        type: class-toggle
+        default: false
     -
         id: ml-sec-h1
         title: Heading 1
@@ -501,6 +555,73 @@ settings:
         min: 300
         max: 800
         step: 50
+    -
+        id: ml-sec-props
+        title: Properties
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-props-style
+        title: Properties style
+        description: Plain is Obsidian's layout, tidied. Card puts the properties in a soft rounded box. Compact uses smaller text and tighter rows.
+        type: class-select
+        allowEmpty: false
+        default: ml-props-plain
+        options:
+            -
+                label: Plain
+                value: ml-props-plain
+            -
+                label: Card
+                value: ml-props-card
+            -
+                label: Compact
+                value: ml-props-compact
+    -
+        id: ml-props-gap
+        title: Space below properties
+        description: The gap between the properties and the start of the note.
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 48
+        step: 2
+        format: px
+    -
+        id: ml-props-label-w
+        title: Property name width
+        description: How wide the column of property names is.
+        type: variable-number-slider
+        default: 120
+        min: 80
+        max: 220
+        step: 10
+        format: px
+    -
+        id: ml-props-show-icons
+        title: Show property icons
+        description: The small icon in front of each property name is hidden by default. Turn this on to show it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-dividers
+        title: Lines between properties
+        description: Adds a faint line between each property row.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-show-add
+        title: Show "Add property" button
+        description: The "+ Add property" button under the properties is hidden by default (you can still add properties from the command palette). Turn this on to show it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-hide-title
+        title: Hide the Properties title and fold arrow
+        description: Hides the "Properties" heading and its fold arrow, so the properties always stay open. Unfold them first if they are folded.
+        type: class-toggle
+        default: false
     -
         id: ml-sec-links
         title: Links
@@ -732,8 +853,8 @@ settings:
     -
         id: ml-bq-font-style
         title: Blockquote font style
-        description: variable-select
-        type: Normal or italic quoted text.
+        description: Normal or italic quoted text.
+        type: variable-select
         default: normal
         options:
             -

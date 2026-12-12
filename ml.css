@@ -254,17 +254,34 @@ settings:
         type: class-toggle
         default: false
     -
-        id: ml-hide-help-button
-        title: Hide help button
-        description: Hides the help button at the bottom of the sidebar for good, even when you hover. On by default.
+        id: ml-show-help-button
+        title: Show help button
+        description: The help button at the bottom of the sidebar is hidden by default. Turn this on to bring it back (it appears when you hover the vault bar).
         type: class-toggle
-        default: true
+        default: false
     -
         id: ml-hide-settings-button
         title: Hide settings button
         description: Hides the settings button at the bottom of the sidebar for good, even when you hover. Settings can still be opened with Ctrl+, (Cmd+, on Mac).
         type: class-toggle
         default: false
+    -
+        id: ml-vault-moon-rest
+        title: Vault moon when resting
+        description: How the moon looks when you are not hovering the vault bar. It always comes up to full brightness on hover, together with the vault name.
+        type: class-select
+        allowEmpty: false
+        default: ml-moon-rest-dim
+        options:
+            -
+                label: Dim
+                value: ml-moon-rest-dim
+            -
+                label: Hidden until hover
+                value: ml-moon-rest-hidden
+            -
+                label: Always bright
+                value: ml-moon-rest-full
     -
         id: ml-sec-empty
         title: Empty view
@@ -307,6 +324,27 @@ settings:
         max: 200
         step: 10
     -
+        id: ml-sec-glow
+        title: Glow
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-glow-off
+        title: Disable soft glow
+        description: The theme has a faint moonlit glow on the vault moon when you hover the vault bar, the focused search bar, toggles that are on, ticked checkboxes, and the heading bar when you hover it. Turn this on to remove all of it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-glow-strength
+        title: Glow strength
+        description: How bright the glow is. 100 is normal, 0 turns it off.
+        type: variable-number-slider
+        default: 100
+        min: 0
+        max: 200
+        step: 10
+    -
         id: ml-sec-headings
         title: Headings
         type: heading
@@ -329,6 +367,22 @@ settings:
             -
                 label: Fade underline
                 value: ml-h-fade
+    -
+        id: ml-h-bar-w
+        title: Accent bar thickness
+        description: How thick the bar beside heading 1 and 2 is (Accent bar style only).
+        type: variable-number-slider
+        default: 3
+        min: 2
+        max: 8
+        step: 1
+        format: px
+    -
+        id: ml-h-bar-solid
+        title: Solid accent bar
+        description: By default the bar is strongest at the top and softens towards the bottom. Turn this on for a solid bar.
+        type: class-toggle
+        default: false
     -
         id: ml-sec-h1
         title: Heading 1
@@ -503,6 +557,73 @@ settings:
         min: 300
         max: 800
         step: 50
+    -
+        id: ml-sec-props
+        title: Properties
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-props-style
+        title: Properties style
+        description: Plain is Obsidian's layout, tidied. Card puts the properties in a soft rounded box. Compact uses smaller text and tighter rows.
+        type: class-select
+        allowEmpty: false
+        default: ml-props-plain
+        options:
+            -
+                label: Plain
+                value: ml-props-plain
+            -
+                label: Card
+                value: ml-props-card
+            -
+                label: Compact
+                value: ml-props-compact
+    -
+        id: ml-props-gap
+        title: Space below properties
+        description: The gap between the properties and the start of the note.
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 48
+        step: 2
+        format: px
+    -
+        id: ml-props-label-w
+        title: Property name width
+        description: How wide the column of property names is.
+        type: variable-number-slider
+        default: 120
+        min: 80
+        max: 220
+        step: 10
+        format: px
+    -
+        id: ml-props-show-icons
+        title: Show property icons
+        description: The small icon in front of each property name is hidden by default. Turn this on to show it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-dividers
+        title: Lines between properties
+        description: Adds a faint line between each property row.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-show-add
+        title: Show "Add property" button
+        description: The "+ Add property" button under the properties is hidden by default (you can still add properties from the command palette). Turn this on to show it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-hide-title
+        title: Hide the Properties title and fold arrow
+        description: Hides the "Properties" heading and its fold arrow, so the properties always stay open. Unfold them first if they are folded.
+        type: class-toggle
+        default: false
     -
         id: ml-sec-links
         title: Links
@@ -734,8 +855,8 @@ settings:
     -
         id: ml-bq-font-style
         title: Blockquote font style
-        description: variable-select
-        type: Normal or italic quoted text.
+        description: Normal or italic quoted text.
+        type: variable-select
         default: normal
         options:
             -
@@ -1255,19 +1376,70 @@ body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD
 }
 body:not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered :is(h1, h2)::before,
 body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2)::before {
+  --ml-bar-c: var(--h1-color);
   content: "";
   position: absolute;
   left: 0;
-  top: 0.18em;
-  bottom: 0.18em;
-  width: 4px;
+  top: auto;
+  bottom: 0.08em;
+  height: 0.95em;
+  width: var(--ml-h-bar-w, 3px);
   border-radius: 999px;
-  background: var(--h1-color);
+  background: var(--ml-bar-c);
   pointer-events: none;
 }
 body:not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered h2::before,
 body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 .HyperMD-header-2::before {
-  background: var(--h2-color);
+  --ml-bar-c: var(--h2-color);
+}
+body:not(.ml-h-plain):not(.ml-h-fade):not(.ml-h-bar-solid) .markdown-rendered :is(h1, h2)::before,
+body:not(.ml-h-plain):not(.ml-h-fade):not(.ml-h-bar-solid) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2)::before {
+  background: linear-gradient(to bottom, var(--ml-bar-c), color-mix(in srgb, var(--ml-bar-c) 30%, transparent));
+}
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered :is(h1, h2) > .heading-collapse-indicator,
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) .cm-fold-indicator {
+  position: absolute !important;
+  left: 0 !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: 0 !important;
+  width: 14px !important;
+  height: 1.3em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  cursor: pointer;
+  z-index: 2;
+}
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered :is(h1, h2) > .heading-collapse-indicator,
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) .cm-fold-indicator .collapse-indicator {
+  opacity: 0 !important;
+}
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) .cm-fold-indicator .collapse-indicator {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: pointer;
+}
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered :is(h1, h2)::before,
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2)::before {
+  transform-origin: left center;
+  transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.18s ease, box-shadow 0.18s ease;
+}
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered :is(h1, h2):has(> .heading-collapse-indicator:hover)::before,
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2):has(.cm-fold-indicator:hover)::before {
+  transform: scaleX(1.6);
+}
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered :is(h1, h2):has(> .heading-collapse-indicator.is-collapsed)::before,
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2):has(.cm-fold-indicator .is-collapsed)::before {
+  transform: scaleY(0.45);
+  opacity: 0.55;
+}
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered :is(h1, h2):has(> .heading-collapse-indicator.is-collapsed:hover)::before,
+body:not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2):has(.cm-fold-indicator:hover .is-collapsed)::before {
+  transform: scale(1.6, 0.45);
+  opacity: 0.8;
 }
 
 body.ml-tag-outline {
@@ -1323,54 +1495,53 @@ body.ml-bq-soft .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before {
   display: none;
 }
 
-.callout {
-  background-color: rgba(var(--callout-color), calc(var(--ml-callout-tint, 10) / 100));
+body {
+  --callout-blend-mode: normal;
 }
 
-body.ml-callout-outline {
-  --callout-border-width: 1px;
-  --callout-border-opacity: 0.55;
-}
-body.ml-callout-outline .callout {
-  background-color: transparent;
+:is(.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout) {
+  --ml-callout-c: rgb(var(--callout-color, var(--ml-accent-rgb)));
+  font-size: var(--ml-callout-size, 1em);
 }
 
-body.ml-callout-bar {
-  --callout-radius: 6px;
-}
-body.ml-callout-bar .callout {
-  padding-inline-start: 20px;
-  box-shadow: inset 4px 0 0 rgb(var(--callout-color));
-}
-
-body.ml-callout-flat {
-  --callout-radius: 0px;
-}
-body.ml-callout-flat .callout {
-  background-color: transparent;
-  padding-inline: 0;
-}
-
-body.ml-callout-one .callout,
-body.ml-callout-one .callout[data-callout] {
+body.ml-callout-one :is(.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout) {
   --ml-callout-c: var(--ml-callout-color, var(--ml-accent));
-  background-color: color-mix(in srgb, var(--ml-callout-c) calc(var(--ml-callout-tint, 10) * 1%), transparent);
-  border-color: color-mix(in srgb, var(--ml-callout-c) 55%, transparent);
 }
-body.ml-callout-one .callout .callout-title,
-body.ml-callout-one .callout .callout-icon,
-body.ml-callout-one .callout[data-callout] .callout-title,
-body.ml-callout-one .callout[data-callout] .callout-icon {
+body.ml-callout-one :is(.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout) .callout-title,
+body.ml-callout-one :is(.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout) .callout-icon {
   color: var(--ml-callout-c);
 }
 
-body.ml-callout-one.ml-callout-outline .callout,
-body.ml-callout-one.ml-callout-flat .callout {
-  background-color: transparent;
+body:not(.ml-callout-outline):not(.ml-callout-bar):not(.ml-callout-flat) :is(.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout) {
+  background-color: color-mix(in srgb, var(--ml-callout-c) calc(var(--ml-callout-tint, 10) * 1%), transparent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
 }
 
-body.ml-callout-one.ml-callout-bar .callout {
-  box-shadow: inset 4px 0 0 var(--ml-callout-c);
+body.ml-callout-outline :is(.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout) {
+  background-color: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--ml-callout-c) 55%, transparent) !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+}
+
+body.ml-callout-bar :is(.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout) {
+  background-color: color-mix(in srgb, var(--ml-callout-c) calc(var(--ml-callout-tint, 10) * 1%), transparent) !important;
+  border: 0 !important;
+  border-inline-start: 4px solid var(--ml-callout-c) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+}
+
+body.ml-callout-flat :is(.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+  mix-blend-mode: normal !important;
 }
 
 body.ml-code-outline .markdown-rendered pre,
@@ -1422,10 +1593,6 @@ body.ml-no-strike {
 .markdown-rendered blockquote,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
   font-size: var(--ml-bq-size, 1em);
-}
-
-.callout {
-  font-size: var(--ml-callout-size, 1em);
 }
 
 body.ml-code-nowrap .markdown-rendered pre,
@@ -1705,7 +1872,7 @@ body.ml-ltabs-vertical .mod-left-split .workspace-tab-header-container-inner, bo
   height: auto;
   width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 var(--ml-tab-indent, 8px);
 }
 body.ml-ltabs-vertical .mod-left-split .workspace-tab-header, body:not(.ml-ltabs-icons):not(.ml-ltabs-names):not(.ml-ltabs-both) .mod-left-split .workspace-tab-header {
   width: 100%;
@@ -1778,7 +1945,7 @@ body.ml-rtabs-vertical .mod-right-split .workspace-tab-header-container-inner {
   height: auto;
   width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 var(--ml-tab-indent, 8px);
 }
 body.ml-rtabs-vertical .mod-right-split .workspace-tab-header {
   width: 100%;
@@ -1842,6 +2009,16 @@ body.ml-file-menu .workspace-leaf-content[data-type=file-explorer] .nav-header .
 body.ml-file-menu .workspace-leaf-content[data-type=file-explorer] .nav-header .clickable-icon.is-active {
   color: var(--ml-accent);
   background: color-mix(in srgb, var(--ml-accent) 12%, transparent);
+}
+
+body {
+  --ml-ribbon-pull: 10px;
+}
+
+.workspace-ribbon.mod-left .side-dock-actions,
+.side-dock-ribbon.mod-left .side-dock-actions {
+  position: relative;
+  top: calc(var(--ml-ribbon-pull) * -1) !important;
 }
 
 .nav-folder:not(.mod-root):nth-child(8n+1 of .nav-folder) {
@@ -1996,11 +2173,59 @@ body:not(.ml-vault-name-always) .workspace-drawer-vault-switcher.has-active-menu
   opacity: 1;
 }
 
-body.ml-hide-help-button .workspace-drawer-vault-actions > [aria-label=Help],
-body.ml-hide-help-button .workspace-drawer-vault-actions > :nth-child(1):not([aria-label]),
-body.ml-hide-settings-button .workspace-drawer-vault-actions > [aria-label=Settings],
-body.ml-hide-settings-button .workspace-drawer-vault-actions > :nth-child(2):not([aria-label]) {
+body:not(.ml-show-help-button) :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) [aria-label=Help],
+body:not(.ml-show-help-button) :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) [aria-label^=Help],
+body:not(.ml-show-help-button) :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) .clickable-icon:has(:is(.lucide-help-circle, .lucide-circle-help, .lucide-help, .lucide-circle-question-mark, .lucide-badge-help)) {
   display: none !important;
+}
+
+body:not(.ml-show-help-button) .workspace-drawer-vault-actions > :first-child:not([aria-label=Settings]):not(:has(:is(.lucide-settings, .lucide-cog))) {
+  display: none !important;
+}
+
+body.ml-hide-settings-button :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) [aria-label=Settings],
+body.ml-hide-settings-button :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) .clickable-icon:has(:is(.lucide-settings, .lucide-cog)) {
+  display: none !important;
+}
+
+.workspace-drawer-vault-switcher-icon {
+  transition: color 0.25s ease, opacity 0.25s ease, scale 0.25s ease, filter 0.25s ease;
+}
+
+body.ml-moon-rest-full .workspace-drawer-vault-switcher-icon {
+  color: var(--ml-fg);
+}
+
+body.ml-moon-rest-hidden:not(.ml-vault-name-always) .workspace-drawer-vault-switcher-icon {
+  opacity: 0;
+}
+
+body .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher:focus-visible .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher:has(~ .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-profile:hover .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-profile:focus-within .workspace-drawer-vault-switcher-icon {
+  opacity: 1;
+  color: var(--ml-fg);
+  scale: 1.08;
+}
+
+.workspace-drawer-vault-switcher:not(.has-active-menu):hover,
+.workspace-drawer-vault-switcher:not(.has-active-menu):focus-visible {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.workspace-drawer-vault-profile:has(.has-active-menu) .workspace-drawer-vault-actions,
+.workspace-drawer-vault-switcher.has-active-menu ~ .workspace-drawer-vault-actions {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon::after {
+  opacity: calc(var(--ml-icon-tint, 20%) + 30%);
 }
 
 body:not(.ml-folder-arrows) {
@@ -2122,9 +2347,15 @@ body.theme-light {
 .checkbox-container:hover {
   background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 14%);
 }
+.checkbox-container::after, .checkbox-container.is-enabled::after {
+  transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease !important;
+}
+.checkbox-container:active::after, .checkbox-container.is-enabled:active::after {
+  width: var(--toggle-thumb-width) !important;
+  height: var(--toggle-thumb-height) !important;
+}
 .checkbox-container::after {
   background-color: var(--ml-fg-muted);
-  transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease;
 }
 .checkbox-container.is-enabled {
   background-color: var(--ml-accent);
@@ -2267,6 +2498,7 @@ body.theme-light {
   select.dropdown option {
     display: flex;
     align-items: center;
+    gap: 10px;
     padding: 8px 10px;
     border: 0;
     border-radius: 8px;
@@ -2282,11 +2514,20 @@ body.theme-light {
     background-color: color-mix(in srgb, var(--ml-accent) 10%, transparent) !important;
   }
   select.dropdown option:checked {
-    background-color: color-mix(in srgb, var(--ml-accent) 14%, transparent) !important;
     color: var(--ml-accent);
   }
   select.dropdown option::checkmark {
-    display: none;
+    content: "";
+    order: 2;
+    margin-inline-start: auto;
+    width: 14px;
+    height: 14px;
+    background-color: var(--ml-accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  select.dropdown:open:has(option:hover) option:not(:hover) {
+    background-color: transparent !important;
   }
 }
 .modal-container select.dropdown,
@@ -2325,7 +2566,9 @@ input[type=range] {
   appearance: none;
   height: 18px;
   margin: 0;
-  background: transparent;
+  padding: 0;
+  background: transparent !important;
+  outline: none;
   cursor: pointer;
 }
 input[type=range]::-webkit-slider-runnable-track {
@@ -2334,20 +2577,46 @@ input[type=range]::-webkit-slider-runnable-track {
   border-radius: 999px;
   background: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 10%);
   overflow: hidden;
+  transition: background-color 0.15s ease;
 }
-input[type=range]::-webkit-slider-thumb {
+input[type=range]::-webkit-slider-thumb, input[type=range]:hover::-webkit-slider-thumb, input[type=range]:focus::-webkit-slider-thumb, input[type=range]:active::-webkit-slider-thumb, input[type=range]::-webkit-slider-thumb:hover, input[type=range]::-webkit-slider-thumb:active {
   -webkit-appearance: none;
   appearance: none;
   width: 4px;
   height: 10px;
-  margin-top: 0 !important;
-  border: 0;
+  min-height: 10px;
+  max-height: 10px;
+  position: relative;
+  top: 0 !important;
+  margin: 0 !important;
+  translate: none !important;
+  border: 0 !important;
   border-radius: 2px;
-  background: var(--ml-bg);
-  box-shadow: -400px 0 0 400px var(--ml-accent);
+  background: var(--ml-accent) !important;
+  transform: none !important;
+  box-shadow: -400px 0 0 400px color-mix(in srgb, var(--ml-accent) 38%, var(--ml-elevated-bg)) !important;
+  transition: background-color 0.15s ease;
 }
 input[type=range]:hover::-webkit-slider-runnable-track {
   background: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 14%);
+}
+input[type=range]:hover::-webkit-slider-thumb, input[type=range]:active::-webkit-slider-thumb {
+  background: var(--ml-fg) !important;
+}
+
+@keyframes ml-check-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+input[type=checkbox] {
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input[type=checkbox]:checked::after {
+  animation: ml-check-draw 0.16s ease-out both;
 }
 
 .style-settings-container .setting-item,
@@ -2391,24 +2660,89 @@ input[type=range]:hover::-webkit-slider-runnable-track {
   margin: 0;
   padding: 0;
 }
-.style-settings-container .setting-item-heading {
-  padding: 8px 6px !important;
+.style-settings-container .setting-item:not(.setting-item-heading) .setting-item-name {
+  font-weight: 500;
 }
-.style-settings-container .setting-item-heading .setting-item-name {
-  font-size: 14px;
+.style-settings-container .setting-item-heading[data-level="1"],
+.style-settings-container .style-settings-heading[data-level="1"] {
+  position: relative;
+  margin-top: 14px !important;
+  padding: 11px 14px 11px 20px !important;
+  background-color: color-mix(in srgb, var(--ml-fg) 5%, transparent);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.style-settings-container .setting-item-heading[data-level="1"]:hover,
+.style-settings-container .style-settings-heading[data-level="1"]:hover {
+  background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+}
+.style-settings-container .setting-item-heading[data-level="1"]::before,
+.style-settings-container .style-settings-heading[data-level="1"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background-color: var(--ml-accent);
+}
+.style-settings-container .setting-item-heading[data-level="1"] .setting-item-name,
+.style-settings-container .style-settings-heading[data-level="1"] .setting-item-name {
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: 0.01em;
 }
 .style-settings-container .setting-item-heading[data-level="2"],
 .style-settings-container .style-settings-heading[data-level="2"] {
-  padding-inline-start: 22px !important;
+  position: relative;
+  margin-top: 10px !important;
+  padding: 8px 12px 8px 26px !important;
+  background-color: color-mix(in srgb, var(--ml-fg) 3%, transparent);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.style-settings-container .setting-item-heading[data-level="2"]:hover,
+.style-settings-container .style-settings-heading[data-level="2"]:hover {
+  background-color: color-mix(in srgb, var(--ml-fg) 6%, transparent);
+}
+.style-settings-container .setting-item-heading[data-level="2"]::before,
+.style-settings-container .style-settings-heading[data-level="2"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--ml-accent) 70%, transparent);
 }
 .style-settings-container .setting-item-heading[data-level="2"] .setting-item-name,
 .style-settings-container .style-settings-heading[data-level="2"] .setting-item-name {
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ml-fg-muted);
 }
 .style-settings-container .setting-item-heading[data-level="3"],
 .style-settings-container .style-settings-heading[data-level="3"] {
-  padding-inline-start: 38px !important;
+  padding: 14px 6px 4px !important;
+}
+.style-settings-container .setting-item-heading[data-level="3"] .setting-item-name,
+.style-settings-container .style-settings-heading[data-level="3"] .setting-item-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ml-fg-muted);
+}
+.style-settings-container .style-settings-container {
+  margin-inline-start: 12px;
 }
 .style-settings-container .setting-item-control button:not(.pcr-button),
 .style-settings-container .setting-item-control .clickable-icon,
@@ -2464,4 +2798,439 @@ input[type=range]:hover::-webkit-slider-runnable-track {
 }
 .style-settings-container .pcr-button::after {
   border-radius: 50%;
+}
+
+body {
+  --ml-pop-radius: 12px;
+  --ml-pop-bg: var(--ml-elevated-bg);
+  --ml-pop-border: color-mix(in srgb, var(--ml-border) 80%, transparent);
+  --ml-pop-shadow: 0 10px 28px color-mix(in srgb, #000 45%, transparent);
+  --ml-pop-row: color-mix(in srgb, var(--ml-accent) 10%, transparent);
+  --ml-vault-menu-left: 44px;
+  --ml-vault-menu-bottom: 44px;
+}
+
+@keyframes ml-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes ml-tip-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.menu {
+  padding: 6px;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: var(--ml-pop-radius);
+  box-shadow: var(--ml-pop-shadow);
+  transform-origin: top left;
+  animation: ml-pop-in 0.12s ease-out both;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ml-fg);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.menu-item:hover, .menu-item.selected:not(.is-disabled):not(.mod-disabled) {
+  background-color: var(--ml-pop-row);
+}
+.menu-item.mod-disabled, .menu-item.is-disabled {
+  color: var(--ml-fg-muted);
+  opacity: 0.55;
+}
+.menu-item.mod-warning {
+  color: var(--ml-red);
+}
+.menu-item.mod-warning:hover, .menu-item.mod-warning.selected {
+  background-color: color-mix(in srgb, var(--ml-red) 14%, transparent);
+}
+
+.menu-item-icon {
+  color: var(--ml-fg-muted);
+  transition: color 0.12s ease;
+}
+
+.menu-item:hover .menu-item-icon,
+.menu-item.selected .menu-item-icon {
+  color: var(--ml-fg);
+}
+
+.menu-separator {
+  height: 1px;
+  margin: 6px 4px;
+  border: 0;
+  background-color: color-mix(in srgb, var(--ml-border) 75%, transparent);
+}
+
+.menu-item-hotkey,
+.suggestion-hotkey {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ml-fg-muted);
+}
+
+.suggestion-container {
+  padding: 6px;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: var(--ml-pop-radius);
+  box-shadow: var(--ml-pop-shadow);
+  transform-origin: top left;
+  animation: ml-pop-in 0.12s ease-out both;
+}
+
+.suggestion-item {
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ml-fg);
+  transition: background-color 0.12s ease;
+}
+.suggestion-item:hover, .suggestion-item.is-selected {
+  background-color: var(--ml-pop-row);
+}
+.suggestion-item .suggestion-note,
+.suggestion-item .suggestion-flair {
+  color: var(--ml-fg-muted);
+}
+
+.prompt {
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px color-mix(in srgb, #000 45%, transparent);
+  animation: ml-pop-in 0.14s ease-out both;
+}
+.prompt .prompt-input-container {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--ml-border) 70%, transparent) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.prompt .prompt-input-container input.prompt-input,
+.prompt .prompt-input-container .prompt-input:focus,
+.prompt .prompt-input-container .prompt-input:focus-visible,
+.prompt .prompt-input-container .prompt-input:hover {
+  height: 52px;
+  padding: 0 48px 0 18px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-size: 15px;
+  color: var(--ml-fg);
+}
+.prompt .prompt-input-container .prompt-input::placeholder {
+  color: var(--ml-fg-muted);
+}
+.prompt .prompt-input-container .search-input-clear-button,
+.prompt .prompt-input-container .prompt-input-cta {
+  inset-inline-end: 14px;
+  background-color: color-mix(in srgb, var(--ml-fg) 10%, transparent);
+  color: var(--ml-fg-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.prompt .prompt-input-container .search-input-clear-button:hover,
+.prompt .prompt-input-container .prompt-input-cta:hover {
+  background-color: color-mix(in srgb, var(--ml-fg) 18%, transparent);
+  color: var(--ml-fg);
+}
+.prompt .prompt-results {
+  padding: 6px;
+}
+.prompt .prompt-results .suggestion-item {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.prompt .suggestion-highlight {
+  background: transparent;
+  font-weight: 700;
+  color: var(--ml-accent);
+}
+.prompt .prompt-instructions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px 18px;
+  padding: 9px 16px;
+  background: transparent !important;
+  border-top: 1px solid color-mix(in srgb, var(--ml-border) 70%, transparent);
+  font-size: 12px;
+  color: var(--ml-fg-muted);
+}
+.prompt .prompt-instruction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.prompt .prompt-instruction-command {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+  font-weight: 500;
+  color: var(--ml-fg-muted);
+}
+
+.tooltip {
+  width: max-content;
+  max-width: min(480px, 90vw);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 9px;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px color-mix(in srgb, #000 40%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--ml-fg);
+  transform-origin: center;
+  animation: ml-tip-in 0.1s ease-out both;
+}
+.tooltip .tooltip-arrow {
+  display: none;
+}
+
+.search-input-container {
+  --input-radius: 10px;
+}
+.search-input-container input[type=search],
+.search-input-container input {
+  border-radius: 10px;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.search-input-container input[type=search]:focus, .search-input-container input[type=search]:focus-visible,
+.search-input-container input:focus,
+.search-input-container input:focus-visible {
+  border-color: color-mix(in srgb, var(--ml-accent) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ml-accent) 16%, transparent);
+  outline: none;
+}
+
+.suggestion-container.mod-search-suggestion {
+  border-radius: 10px;
+}
+.suggestion-container.mod-search-suggestion .suggestion-item {
+  border-radius: 6px;
+}
+
+body {
+  --ml-vault-menu-left: 52px;
+  --ml-vault-menu-bottom: 36px;
+  --ml-vault-menu-width: 186px;
+}
+
+@keyframes ml-vault-open {
+  from {
+    opacity: 0.4;
+    translate: 0 14px;
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-40px -40px 0 -40px);
+  }
+}
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu {
+  position: fixed;
+  left: var(--ml-vault-menu-left) !important;
+  top: auto !important;
+  bottom: var(--ml-vault-menu-bottom) !important;
+  min-width: var(--ml-vault-menu-width);
+  padding-bottom: 2px;
+  border-radius: var(--ml-pop-radius) var(--ml-pop-radius) 0 0;
+  border-bottom-color: transparent;
+  background-color: var(--ml-pop-bg);
+  box-shadow: 0 -8px 24px color-mix(in srgb, #000 35%, transparent);
+  transform-origin: bottom center;
+  animation: ml-vault-open 0.2s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.workspace-drawer-vault-switcher.has-active-menu {
+  min-width: var(--ml-vault-menu-width);
+  background-color: var(--ml-pop-bg) !important;
+  border-radius: 0 0 var(--ml-pop-radius) var(--ml-pop-radius) !important;
+  box-shadow: inset 1px 0 0 0 var(--ml-pop-border), inset -1px 0 0 0 var(--ml-pop-border), inset 0 -1px 0 0 var(--ml-pop-border) !important;
+}
+
+body {
+  --ml-vault-row-pad: 5px;
+  --ml-vault-row-gap: 18px;
+}
+
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu {
+  padding: 6px 0 2px;
+}
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item {
+  gap: var(--ml-vault-row-gap);
+  margin-inline: -4px -2px;
+  padding: 7px 10px 7px var(--ml-vault-row-pad);
+}
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item-icon:empty {
+  display: none;
+}
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item:not(:last-child)::before {
+  content: "";
+  flex: none;
+  width: var(--ml-vault-icon-size, 20px);
+  height: var(--ml-vault-icon-size, 20px);
+  background-color: transparent;
+  -webkit-mask: var(--ml-vault-icon) center/contain no-repeat;
+  mask: var(--ml-vault-icon) center/contain no-repeat;
+}
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item:not(:last-child):has(svg)::before {
+  background-color: var(--ml-accent);
+}
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item:not(:last-child) svg {
+  display: none;
+}
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item:last-child .menu-item-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ml-vault-icon-size, 20px);
+  height: var(--ml-vault-icon-size, 20px);
+  margin: 0;
+}
+body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-separator {
+  margin: 4px 8px;
+}
+
+body:not(.ml-glow-off) {
+  --ml-glow-k: calc(var(--ml-glow-strength, 100) / 100);
+}
+body:not(.ml-glow-off) .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-switcher-icon,
+body:not(.ml-glow-off) .workspace-drawer-vault-switcher:focus-visible .workspace-drawer-vault-switcher-icon,
+body:not(.ml-glow-off) .workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon,
+body:not(.ml-glow-off) .workspace-drawer-vault-switcher:has(~ .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-switcher-icon,
+body:not(.ml-glow-off) .workspace-drawer-vault-profile:hover .workspace-drawer-vault-switcher-icon,
+body:not(.ml-glow-off) .workspace-drawer-vault-profile:focus-within .workspace-drawer-vault-switcher-icon {
+  filter: drop-shadow(0 0 6px rgba(var(--ml-accent-rgb), calc(0.65 * var(--ml-glow-k))));
+}
+body:not(.ml-glow-off):has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item:not(:last-child):has(svg)::before {
+  filter: drop-shadow(0 0 5px rgba(var(--ml-accent-rgb), calc(0.65 * var(--ml-glow-k))));
+}
+body:not(.ml-glow-off) .search-input-container input:focus,
+body:not(.ml-glow-off) .search-input-container input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(var(--ml-accent-rgb), calc(0.16 * var(--ml-glow-k))), 0 0 18px rgba(var(--ml-accent-rgb), calc(0.22 * var(--ml-glow-k)));
+}
+body:not(.ml-glow-off) .checkbox-container.is-enabled {
+  box-shadow: 0 0 10px rgba(var(--ml-accent-rgb), calc(0.35 * var(--ml-glow-k)));
+}
+body:not(.ml-glow-off) input[type=checkbox]:not(.task-list-item-checkbox):checked {
+  box-shadow: 0 0 8px rgba(var(--ml-accent-rgb), calc(0.35 * var(--ml-glow-k)));
+}
+body:not(.ml-glow-off):not(.ml-h-plain):not(.ml-h-fade) .markdown-rendered :is(h1, h2):has(> .heading-collapse-indicator:hover)::before,
+body:not(.ml-glow-off):not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2):has(.cm-fold-indicator:hover)::before {
+  box-shadow: 0 0 12px rgba(var(--ml-accent-rgb), calc(0.55 * var(--ml-glow-k)));
+}
+
+body {
+  --metadata-label-width: var(--ml-props-label-w, 120px);
+}
+
+.metadata-container {
+  margin-bottom: var(--ml-props-gap, 8px);
+  padding-bottom: 0;
+}
+
+body.ml-props-card .metadata-container {
+  padding: 10px 14px;
+  background-color: color-mix(in srgb, var(--ml-elevated-bg) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ml-border) 60%, transparent);
+  border-radius: 12px;
+}
+
+body.ml-props-card .metadata-properties-heading {
+  position: relative;
+  padding-inline-start: 0 !important;
+  margin-inline-start: 0 !important;
+  cursor: pointer;
+}
+body.ml-props-card .metadata-properties-heading .collapse-indicator {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  cursor: pointer;
+}
+body.ml-props-card .metadata-properties-heading .metadata-properties-title {
+  margin-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+  transition: color 0.15s ease;
+}
+body.ml-props-card .metadata-properties-heading:hover .metadata-properties-title {
+  color: var(--ml-accent);
+}
+
+body.ml-props-card .metadata-container:has(.metadata-properties-heading .is-collapsed) .metadata-properties-title {
+  color: var(--ml-fg-muted);
+}
+
+body.ml-props-compact {
+  --metadata-label-font-size: 12px;
+  --metadata-input-font-size: 13px;
+}
+body.ml-props-compact .metadata-property {
+  min-height: 26px;
+  padding-block: 1px;
+}
+
+body:not(.ml-props-show-icons) .metadata-property-icon {
+  display: none;
+}
+
+body.ml-props-dividers .metadata-property:not(:last-child) {
+  border-bottom: 1px solid color-mix(in srgb, var(--ml-border) 55%, transparent);
+}
+
+body:not(.ml-props-show-add) .metadata-add-button {
+  display: none;
+}
+
+body.ml-props-hide-title .metadata-properties-heading {
+  display: none;
 }

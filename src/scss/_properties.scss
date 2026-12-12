@@ -1,0 +1,86 @@
+// Properties (the block of fields at the top of a note). Options live in Style Settings >
+// Properties. Spacing is fixed here, and the style is Plain (Obsidian's layout, tidied),
+// Card or Compact.
+
+body {
+  --metadata-label-width: var(--ml-props-label-w, 120px);
+}
+
+.metadata-container {
+  // Space between the properties and the first line of the note
+  margin-bottom: var(--ml-props-gap, 8px);
+  padding-bottom: 0;
+}
+
+// Card: the whole block sits in a soft rounded box
+body.ml-props-card .metadata-container {
+  padding: 10px 14px;
+  background-color: color-mix(in srgb, var(--ml-elevated-bg) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ml-border) 60%, transparent);
+  border-radius: 12px;
+}
+
+// In Card style the "Properties" title is the fold toggle, so the little arrow is not needed. The
+// arrow is kept (invisible) and stretched over the whole title row, so a click anywhere on the title
+// folds and unfolds the properties. The title is muted while the properties are folded.
+body.ml-props-card .metadata-properties-heading {
+  position: relative;
+  padding-inline-start: 0 !important;
+  margin-inline-start: 0 !important;
+  cursor: pointer;
+
+  .collapse-indicator {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+    cursor: pointer;
+  }
+
+  .metadata-properties-title {
+    margin-inline-start: 0 !important;
+    padding-inline-start: 0 !important;
+    transition: color 0.15s ease;
+  }
+
+  &:hover .metadata-properties-title {
+    color: var(--ml-accent);
+  }
+}
+
+body.ml-props-card .metadata-container:has(.metadata-properties-heading .is-collapsed) .metadata-properties-title {
+  color: var(--ml-fg-muted);
+}
+
+// Compact: smaller text and tighter rows
+body.ml-props-compact {
+  --metadata-label-font-size: 12px;
+  --metadata-input-font-size: 13px;
+
+  .metadata-property {
+    min-height: 26px;
+    padding-block: 1px;
+  }
+}
+
+// The little icon in front of each property name is hidden unless "Show property icons" is on
+body:not(.ml-props-show-icons) .metadata-property-icon {
+  display: none;
+}
+
+// A faint line between rows
+body.ml-props-dividers .metadata-property:not(:last-child) {
+  border-bottom: 1px solid color-mix(in srgb, var(--ml-border) 55%, transparent);
+}
+
+// The "Add property" button is hidden unless "Show Add property button" is on
+body:not(.ml-props-show-add) .metadata-add-button {
+  display: none;
+}
+
+// Hide the "Properties" title with its fold arrow (the properties then always stay open)
+body.ml-props-hide-title .metadata-properties-heading {
+  display: none;
+}

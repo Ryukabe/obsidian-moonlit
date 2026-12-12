@@ -8,6 +8,7 @@
 // These apply everywhere in Obsidian's settings, so the whole settings window matches.
 
 // A chevron drawn as an image (used for the arrow and, as a mask, for the animated arrow)
+@use 'sass:map';
 @function ml-chevron($hex, $up: false) {
   $d: 'M6 9l6 6 6-6';
 
@@ -16,6 +17,11 @@
   }
 
   @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23#{$hex}' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='#{$d}'/%3E%3C/svg%3E");
+}
+
+// A check mark drawn as an image (used as a mask)
+@function ml-check() {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 }
 
 // ---- Toggles --------------------------------------------------------------
@@ -49,11 +55,23 @@ body.theme-light {
     background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 14%);
   }
 
-  &::after {
-    background-color: var(--ml-fg-muted);
+  &::after,
+  &.is-enabled::after {
     transition:
       transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
-      background-color 0.18s ease;
+      background-color 0.18s ease !important;
+  }
+
+  // No stretch when pressed: Obsidian widens the thumb while the button is held, which then
+  // snaps back and reads as a bounce.
+  &:active::after,
+  &.is-enabled:active::after {
+    width: var(--toggle-thumb-width) !important;
+    height: var(--toggle-thumb-height) !important;
+  }
+
+  &::after {
+    background-color: var(--ml-fg-muted);
   }
 
   &.is-enabled {
@@ -199,9 +217,12 @@ body.theme-light {
     }
   }
 
+  // One highlight only: the row under the pointer (or the keyboard-focused row) gets the soft
+  // fill. The selected row never gets a fill; it gets accent text and a check mark instead.
   select.dropdown option {
     display: flex;
     align-items: center;
+    gap: 10px;
     padding: 8px 10px;
     border: 0;
     border-radius: 8px;
@@ -221,13 +242,25 @@ body.theme-light {
     }
 
     &:checked {
-      background-color: color-mix(in srgb, var(--ml-accent) 14%, transparent) !important;
       color: var(--ml-accent);
     }
 
     &::checkmark {
-      display: none;
+      content: '';
+      order: 2;
+      margin-inline-start: auto;
+      width: 14px;
+      height: 14px;
+      background-color: var(--ml-accent);
+      -webkit-mask: ml-check() center / contain no-repeat;
+      mask: ml-check() center / contain no-repeat;
     }
+  }
+
+  // While the pointer is over a row, no other row (such as the selected or focused one)
+  // keeps a fill, so there is never a second card.
+  select.dropdown:open:has(option:hover) option:not(:hover) {
+    background-color: transparent !important;
   }
 }
 
@@ -258,38 +291,86 @@ body.theme-light {
   }
 }
 
-// ---- Sliders: a thick bar that fills with the accent colour up to a thin marker. No outline,
-// no tick dots. (The fill is the marker's own shadow, clipped by the bar.)
+// ---- Sliders: a thick tinted bar that fills up to a thin bright marker. No outline, no dots.
+// How it works: the marker's box-shadow is the fill (it is huge and pushed to the left, and
+// the bar clips it). Obsidian re-draws the marker's shadow on hover, focus and press, which
+// used to erase the fill, so every state is listed here with !important.
+$ml-slider-fill: color-mix(in srgb, var(--ml-accent) 38%, var(--ml-elevated-bg));
+$ml-slider-track: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 10%);
+
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
   height: 18px;
   margin: 0;
-  background: transparent;
+  padding: 0;
+  background: transparent !important;
+  outline: none;
   cursor: pointer;
 
   &::-webkit-slider-runnable-track {
     height: 10px;
     border: 0;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 10%);
+    background: $ml-slider-track;
     overflow: hidden;
+    transition: background-color 0.15s ease;
   }
 
-  &::-webkit-slider-thumb {
+  &::-webkit-slider-thumb,
+  &:hover::-webkit-slider-thumb,
+  &:focus::-webkit-slider-thumb,
+  &:active::-webkit-slider-thumb,
+  &::-webkit-slider-thumb:hover,
+  &::-webkit-slider-thumb:active {
     -webkit-appearance: none;
     appearance: none;
     width: 4px;
     height: 10px;
-    margin-top: 0 !important;
-    border: 0;
+    min-height: 10px;
+    max-height: 10px;
+    position: relative;
+    top: 0 !important;
+    margin: 0 !important;
+    translate: none !important;
+    border: 0 !important;
     border-radius: 2px;
-    background: var(--ml-bg);
-    box-shadow: -400px 0 0 400px var(--ml-accent);
+    background: var(--ml-accent) !important;
+    transform: none !important;
+    box-shadow: -400px 0 0 400px $ml-slider-fill !important;
+    transition: background-color 0.15s ease;
   }
 
   &:hover::-webkit-slider-runnable-track {
     background: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 14%);
+  }
+
+  &:hover::-webkit-slider-thumb,
+  &:active::-webkit-slider-thumb {
+    background: var(--ml-fg) !important;
+  }
+}
+
+// ---- Checkboxes (shadcn-style): the box fades its colour in and the check mark draws itself
+// from left to right. Shapes and colours still come from the theme settings.
+@keyframes ml-check-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+input[type='checkbox'] {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:checked::after {
+    animation: ml-check-draw 0.16s ease-out both;
   }
 }
 
@@ -345,29 +426,99 @@ input[type='range'] {
     padding: 0;
   }
 
-  // Section headings: bolder, same compact height every time
-  .setting-item-heading {
-    padding: 8px 6px !important;
+  // Options: a medium-weight name with a quiet description underneath
+  .setting-item:not(.setting-item-heading) .setting-item-name {
+    font-weight: 500;
+  }
+
+  // Section titles (level 1): a soft strip with an accent mark, big and bold. Obviously a title.
+  .setting-item-heading[data-level='1'],
+  .style-settings-heading[data-level='1'] {
+    position: relative;
+    margin-top: 14px !important;
+    padding: 11px 14px 11px 20px !important;
+    background-color: color-mix(in srgb, var(--ml-fg) 5%, transparent);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+    }
+
+    // The accent mark, the same idea as the accent bar beside note headings
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 8px;
+      top: 50%;
+      width: 3px;
+      height: 16px;
+      translate: 0 -50%;
+      border-radius: 999px;
+      background-color: var(--ml-accent);
+    }
 
     .setting-item-name {
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 700;
       letter-spacing: 0.01em;
     }
   }
 
-  // Sub-sections step in
+  // Sub-section titles (level 2): a lighter strip with a small dot, in small capitals
   .setting-item-heading[data-level='2'],
   .style-settings-heading[data-level='2'] {
-    padding-inline-start: 22px !important;
+    position: relative;
+    margin-top: 10px !important;
+    padding: 8px 12px 8px 26px !important;
+    background-color: color-mix(in srgb, var(--ml-fg) 3%, transparent);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-fg) 6%, transparent);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 12px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      translate: 0 -50%;
+      border-radius: 50%;
+      background-color: color-mix(in srgb, var(--ml-accent) 70%, transparent);
+    }
 
     .setting-item-name {
-      font-size: 13px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ml-fg-muted);
     }
   }
 
+  // Level 3: just a small muted label
   .setting-item-heading[data-level='3'],
   .style-settings-heading[data-level='3'] {
-    padding-inline-start: 38px !important;
+    padding: 14px 6px 4px !important;
+
+    .setting-item-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ml-fg-muted);
+    }
+  }
+
+  // Everything inside a section steps in a little, with no line
+  .style-settings-container {
+    margin-inline-start: 12px;
   }
 
   // Small icon buttons (reset, download): one 28px square, icon exactly centred, quiet until hovered

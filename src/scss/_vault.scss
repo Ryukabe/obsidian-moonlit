@@ -109,11 +109,75 @@ body:not(.ml-vault-name-always) {
   }
 }
 
-// Hide the help or settings button for good, even on hover. (Found by name; if the name is
-// missing, by position: help is the first button and settings the second.)
-body.ml-hide-help-button .workspace-drawer-vault-actions > [aria-label='Help'],
-body.ml-hide-help-button .workspace-drawer-vault-actions > :nth-child(1):not([aria-label]),
-body.ml-hide-settings-button .workspace-drawer-vault-actions > [aria-label='Settings'],
-body.ml-hide-settings-button .workspace-drawer-vault-actions > :nth-child(2):not([aria-label]) {
+// Hide the help or settings button for good, even on hover. They are found by their name, by
+// their icon, and (help only) by position, so this keeps working if Obsidian renames or moves them.
+body:not(.ml-show-help-button) :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) {
+  [aria-label='Help'],
+  [aria-label^='Help'],
+  .clickable-icon:has(:is(.lucide-help-circle, .lucide-circle-help, .lucide-help, .lucide-circle-question-mark, .lucide-badge-help)) {
+    display: none !important;
+  }
+}
+
+body:not(.ml-show-help-button) .workspace-drawer-vault-actions > :first-child:not([aria-label='Settings']):not(:has(:is(.lucide-settings, .lucide-cog))) {
   display: none !important;
+}
+
+body.ml-hide-settings-button :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) {
+  [aria-label='Settings'],
+  .clickable-icon:has(:is(.lucide-settings, .lucide-cog)) {
+    display: none !important;
+  }
+}
+
+// The moon follows the bar exactly like the vault name does. The triggers are the same ones that
+// fade the name in: the pointer on the vault button, keyboard focus, the menu being open, or the
+// pointer on the help / settings buttons. (An earlier version used a wrapper class that does not
+// exist in Obsidian, which is why the moon never reacted.) The rest look is set in Style Settings >
+// Vault bar > "Vault moon when resting": Dim (muted colour, the default), Hidden, or Always bright.
+.workspace-drawer-vault-switcher-icon {
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease,
+    scale 0.25s ease,
+    filter 0.25s ease;
+}
+
+body.ml-moon-rest-full .workspace-drawer-vault-switcher-icon {
+  color: var(--ml-fg);
+}
+
+body.ml-moon-rest-hidden:not(.ml-vault-name-always) .workspace-drawer-vault-switcher-icon {
+  opacity: 0;
+}
+
+body .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher:focus-visible .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher:has(~ .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-profile:hover .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-profile:focus-within .workspace-drawer-vault-switcher-icon {
+  opacity: 1;
+  color: var(--ml-fg);
+  scale: 1.08;
+}
+
+// No hover card on the vault button: the moon lights up (and glows, see _glow.scss) instead.
+.workspace-drawer-vault-switcher:not(.has-active-menu):hover,
+.workspace-drawer-vault-switcher:not(.has-active-menu):focus-visible {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+// While the vault menu is open the help / settings buttons step out of the way
+.workspace-drawer-vault-profile:has(.has-active-menu) .workspace-drawer-vault-actions,
+.workspace-drawer-vault-switcher.has-active-menu ~ .workspace-drawer-vault-actions {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// While the menu is open the duotone moon fills in a little more
+.workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon::after {
+  opacity: calc(var(--ml-icon-tint, 20%) + 30%);
 }
