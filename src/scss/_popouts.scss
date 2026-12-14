@@ -261,20 +261,22 @@ body {
 }
 
 // ---- Tooltips --------------------------------------------------------------------------------
-// Obsidian squeezes a tooltip to whatever room is left next to the thing it points at, which
-// broke short labels such as "Restore default" into two tall lines. width: max-content keeps a
-// short label on one line; only long text wraps, at 280px.
+// Why labels such as "Restore down" broke onto a second line with the second line hanging outside
+// the box: Obsidian sizes a tooltip box itself (and the box was a little narrower than the text once
+// this theme's padding and weight were applied). Here the width is the width of the text, the height
+// follows the text, and a long label wraps only between words (at 360px) with the box growing with
+// it, so the whole name is always inside the box. The !important beats Obsidian's own sizing.
 .tooltip {
-  // Why tooltips broke: Obsidian puts the tooltip's left edge at the middle of its button and then
-  // shifts it back by half its width. Near the right edge of the window there is almost no room
-  // to the right of that point, so the browser squeezed the box and wrapped the text
-  // ("Restore / down"). Sizing the box to its text, on one line, stops the squeeze.
-  width: max-content;
-  max-width: min(480px, 90vw);
-  white-space: pre;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  width: max-content !important;
+  min-width: min-content !important;
+  max-width: min(360px, 90vw) !important;
+  height: auto !important;
   padding: 4px 9px;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow: visible;
+  text-overflow: clip;
   background-color: var(--ml-pop-bg);
   border: 1px solid var(--ml-pop-border);
   border-radius: 8px;
@@ -322,15 +324,23 @@ body {
   }
 }
 
-// ---- Vault changer: slides up out of the vault bar --------------------------------------------
-// It is recognised by the vault bar button being in its "menu open" state, so it does not
-// depend on the menu's own class names. Its bottom edge sits flush on top of the vault bar
-// (square bottom corners, no bottom border); only the top corners are rounded.
-// Tune these three variables if the position or width is a few pixels off.
+// ---- Vault changer ----------------------------------------------------------------------------
+// A panel that rises out of the vault bar: a small VAULTS label, the vaults (the open one marked with
+// a moon on the right), a hairline, "Manage vaults...", and the bar itself as the last row. The bar's
+// moon and name stay where they are. The panel opens upward with its rows following one after another;
+// the help and settings buttons step out of the way while it is open.
+// Closing: Obsidian removes a menu in the same instant it closes, so a menu can never be animated out
+// by a theme. To still give a closing movement, the vault bar carries an empty panel-shaped strip
+// (::before) that stays while the menu is open and folds back down into the bar when it closes.
+// The numbers to nudge are the variables just below.
 body {
   --ml-vault-menu-left: 52px;
   --ml-vault-menu-bottom: 36px;
   --ml-vault-menu-width: 186px;
+  --ml-vault-bar-room: 9px; // the bar grows this far down, to the bottom edge of the window, while the menu is open
+  --ml-vault-ghost-h: 96px; // height of the strip that folds back on close (shorter than the panel)
+  --ml-vault-row-pad: 5px; // space in front of each icon
+  --ml-vault-row-gap: 18px; // space between icon and name
 }
 
 @keyframes ml-vault-open {
@@ -343,51 +353,63 @@ body {
   to {
     opacity: 1;
     translate: 0 0;
-    // negative insets so the shadow above and beside the menu is not cut off
+    // negative insets so the shadow above and beside the panel is not cut off
     clip-path: inset(-40px -40px 0 -40px);
   }
 }
 
-body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu {
+@keyframes ml-vault-row-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+$ml-vault-open: 'body:has(.workspace-drawer-vault-switcher.has-active-menu)';
+
+#{$ml-vault-open} .menu {
   position: fixed;
   left: var(--ml-vault-menu-left) !important;
   top: auto !important;
   bottom: var(--ml-vault-menu-bottom) !important;
   min-width: var(--ml-vault-menu-width);
-  padding-bottom: 2px;
-  border-radius: var(--ml-pop-radius) var(--ml-pop-radius) 0 0;
-  border-bottom-color: transparent;
+  padding: 0 0 2px;
   background-color: var(--ml-pop-bg);
+  border-color: var(--ml-pop-border);
+  border-bottom-color: transparent;
+  border-radius: 14px 14px 0 0;
   box-shadow: 0 -8px 24px color-mix(in srgb, #000 35%, transparent);
   transform-origin: bottom center;
-  animation: ml-vault-open 0.2s cubic-bezier(0.2, 0.9, 0.25, 1) both;
-}
+  animation: ml-vault-open 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 
-// While the menu is open the vault bar takes the menu's surface and width, with square top
-// corners and rounded bottom ones, so the bar and the menu read as one panel that grew out of
-// the sidebar. (Same width as the menu so the edges line up.)
-.workspace-drawer-vault-switcher.has-active-menu {
-  min-width: var(--ml-vault-menu-width);
-  background-color: var(--ml-pop-bg) !important;
-  border-radius: 0 0 var(--ml-pop-radius) var(--ml-pop-radius) !important;
-  box-shadow:
-    inset 1px 0 0 0 var(--ml-pop-border),
-    inset -1px 0 0 0 var(--ml-pop-border),
-    inset 0 -1px 0 0 var(--ml-pop-border) !important;
-}
+  // The small label at the top
+  &::before {
+    content: 'VAULTS';
+    display: block;
+    padding: 10px 14px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ml-fg-muted);
+  }
 
-// Vault panel layout. The bar's moon and name stay exactly where they are; the rows above them are
-// built to line up with the bar, not the other way round: the moons sit in the bar's icon column and
-// the names start where the bar's name starts. The rows reach the panel's edges so there is room
-// for that. (Two numbers to nudge if a row is a pixel or two off: --ml-vault-row-pad is the space in
-// front of each icon, --ml-vault-row-gap is the space between icon and name.)
-body {
-  --ml-vault-row-pad: 5px;
-  --ml-vault-row-gap: 18px;
-}
+  // Rows rise in one after another
+  > *,
+  .menu-scroll > * {
+    animation: ml-vault-row-in 0.24s ease-out both;
+  }
 
-body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu {
-  padding: 6px 0 2px;
+  @for $i from 1 through 6 {
+    > :nth-child(#{$i}),
+    .menu-scroll > :nth-child(#{$i}) {
+      animation-delay: #{40 + $i * 28}ms;
+    }
+  }
 
   .menu-item {
     gap: var(--ml-vault-row-gap);
@@ -400,12 +422,27 @@ body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu {
     display: none;
   }
 
-  // Every row except the last one ("Manage vaults...") is a vault. Each has an empty slot in the
-  // icon column; the vault that is open gets the moon there (accent colour, with a glow, see
-  // _glow.scss) instead of a tick. The tick (an svg inside the row) is hidden.
+  // Every row except the last one ("Manage vaults...") is a vault. Each keeps an empty slot in the
+  // icon column so the names line up with the bar below.
   .menu-item:not(:last-child)::before {
     content: '';
     flex: none;
+    width: var(--ml-vault-icon-size, 20px);
+    height: var(--ml-vault-icon-size, 20px);
+  }
+
+  // The tick is replaced by a moon on the same (right) side: the open vault gets the moon in the
+  // accent colour, other vaults get nothing. Whatever draws the tick is hidden. (The markup of the
+  // open row is not documented, so it is found by every sign a checked row can carry.)
+  .menu-item:not(:last-child) .menu-item-title ~ * {
+    display: none !important;
+  }
+
+  .menu-item:not(:last-child)::after {
+    content: '';
+    flex: none;
+    order: 3;
+    margin-inline-start: auto;
     width: var(--ml-vault-icon-size, 20px);
     height: var(--ml-vault-icon-size, 20px);
     background-color: transparent;
@@ -413,12 +450,8 @@ body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu {
     mask: var(--ml-vault-icon) center / contain no-repeat;
   }
 
-  .menu-item:not(:last-child):has(svg)::before {
+  .menu-item:not(:last-child):is(.is-checked, .mod-checked, [aria-checked='true'], [data-checked='true'], :has(.menu-item-title ~ *), :has(svg), :has(.is-checked), :has(.mod-checked))::after {
     background-color: var(--ml-accent);
-  }
-
-  .menu-item:not(:last-child) svg {
-    display: none;
   }
 
   // The "Manage vaults" icon sits in a box of the same size as the moons
@@ -434,5 +467,62 @@ body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu {
 
   .menu-separator {
     margin: 4px 8px;
+  }
+}
+
+// The help and settings buttons step out of the way while the vault menu is open (found from the
+// page level, so it works whatever they are nested in)
+#{$ml-vault-open} .workspace-drawer-vault-actions,
+#{$ml-vault-open} .workspace-drawer-vault-profile .clickable-icon {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// The vault bar while the menu is open: the panel's last row, square, with extra room under the name
+.workspace-drawer-vault-switcher {
+  position: relative;
+
+  // The strip that folds back into the bar when the menu closes (see the note at the top)
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 0;
+    background-color: var(--ml-pop-bg);
+    border: 1px solid var(--ml-pop-border);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.2s ease;
+  }
+}
+
+.workspace-drawer-vault-switcher.has-active-menu {
+  min-width: var(--ml-vault-menu-width);
+  border-radius: 0 !important;
+  // The bar grows downward to the bottom edge of the window by adding a border of the panel's own
+  // colour (a border adds height without touching the padding, so the moon and the name inside do not
+  // move), and the same amount is taken back with a negative margin so nothing around it shifts. The
+  // panel therefore starts at the very bottom of the window, with room under the name.
+  border-bottom: var(--ml-vault-bar-room) solid var(--ml-pop-bg) !important;
+  margin-bottom: calc(var(--ml-vault-bar-room) * -1) !important;
+  // The panel's colour, with a thin line down each side (drawn over the whole height, border included)
+  background:
+    linear-gradient(var(--ml-pop-border), var(--ml-pop-border)) left / 1px 100% no-repeat,
+    linear-gradient(var(--ml-pop-border), var(--ml-pop-border)) right / 1px 100% no-repeat,
+    var(--ml-pop-bg) !important;
+  box-shadow: none !important;
+
+  &::before {
+    height: var(--ml-vault-ghost-h);
+    opacity: 1;
+    transition: none;
+    z-index: -1;
   }
 }

@@ -22,7 +22,7 @@ body:not(.ml-glow-off) {
   }
 
   // The moon that marks the open vault in the vault menu
-  &:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item:not(:last-child):has(svg)::before {
+  &:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item:not(:last-child):is(.is-checked, .mod-checked, [aria-checked='true'], [data-checked='true'], :has(.menu-item-title ~ *), :has(svg), :has(.is-checked), :has(.mod-checked))::after {
     filter: drop-shadow(0 0 5px rgba(var(--ml-accent-rgb), calc(0.65 * var(--ml-glow-k))));
   }
 

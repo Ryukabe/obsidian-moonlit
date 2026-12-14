@@ -449,8 +449,9 @@ body {
   --ml-ribbon-pull: 10px;
 }
 
-.workspace-ribbon.mod-left .side-dock-actions,
-.side-dock-ribbon.mod-left .side-dock-actions {
-  position: relative;
-  top: calc(var(--ml-ribbon-pull) * -1) !important;
+// The ribbon's own class is .mod-primary (the left ribbon); earlier versions looked for .mod-left, a
+// class this ribbon does not have, which is why nothing moved. The group of ribbon buttons sits
+// 10px higher, so the gap under the sidebar toggle matches the spacing of the Files / Search rows.
+.workspace-ribbon.mod-primary .side-dock-actions {
+  translate: 0 calc(var(--ml-ribbon-pull) * -1);
 }

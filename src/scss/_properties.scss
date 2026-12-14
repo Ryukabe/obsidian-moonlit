@@ -6,14 +6,27 @@ body {
   --metadata-label-width: var(--ml-props-label-w, 120px);
 }
 
+// Each property's name and value sit on one centred line (the name was riding a few pixels higher
+// than its value once the icons were hidden)
+.metadata-property {
+  align-items: center !important;
+}
+
+.metadata-property-key,
+.metadata-property-value {
+  align-self: center;
+}
+
 .metadata-container {
   // Space between the properties and the first line of the note
   margin-bottom: var(--ml-props-gap, 8px);
   padding-bottom: 0;
 }
 
-// Card: the whole block sits in a soft rounded box
-body.ml-props-card .metadata-container {
+// Card (the default, so it needs no class): the whole block sits in a soft rounded box. Plain and
+// Compact switch it off. Being the default means it still shows if Style Settings has not (yet)
+// put its chosen class on the page.
+body:not(.ml-props-plain, .ml-props-compact) .metadata-container {
   padding: 10px 14px;
   background-color: color-mix(in srgb, var(--ml-elevated-bg) 55%, transparent);
   border: 1px solid color-mix(in srgb, var(--ml-border) 60%, transparent);
@@ -23,10 +36,16 @@ body.ml-props-card .metadata-container {
 // In Card style the "Properties" title is the fold toggle, so the little arrow is not needed. The
 // arrow is kept (invisible) and stretched over the whole title row, so a click anywhere on the title
 // folds and unfolds the properties. The title is muted while the properties are folded.
-body.ml-props-card .metadata-properties-heading {
+body:not(.ml-props-plain, .ml-props-compact) .metadata-properties-heading {
   position: relative;
-  padding-inline-start: 0 !important;
-  margin-inline-start: 0 !important;
+  // The title row is a centred line of its own, so the title sits exactly in the middle of the card
+  // when the properties are folded (it used to ride about 4px high, with extra room under it)
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.3;
   cursor: pointer;
 
   .collapse-indicator {
@@ -50,8 +69,21 @@ body.ml-props-card .metadata-properties-heading {
   }
 }
 
-body.ml-props-card .metadata-container:has(.metadata-properties-heading .is-collapsed) .metadata-properties-title {
-  color: var(--ml-fg-muted);
+body:not(.ml-props-plain, .ml-props-compact) .metadata-container:has(.metadata-properties-heading .is-collapsed) {
+  .metadata-properties-title {
+    color: var(--ml-fg-muted);
+  }
+
+  // Folded: nothing under the title takes any room
+  .metadata-content,
+  .metadata-properties {
+    display: none;
+  }
+}
+
+// Unfolded: a little air between the title and the first property
+body:not(.ml-props-plain, .ml-props-compact) .metadata-container:not(:has(.metadata-properties-heading .is-collapsed)) .metadata-properties {
+  margin-top: 6px;
 }
 
 // Compact: smaller text and tighter rows

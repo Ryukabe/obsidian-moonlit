@@ -31,7 +31,15 @@ function build() {
     `   MIT License. https://github.com/Ryukabe/Moonlit */\n`;
   const settings = fs.existsSync(settingsFile) ? fs.readFileSync(settingsFile, 'utf8').trim() + '\n' : '';
 
-  const compiled = (style) => inlineAssets(sass.compile(entry, { style, loadPaths: [path.join(srcDir, 'scss')] }).css);
+  const compiled = (style) => {
+    // Sass writes a byte-order mark (compressed) or an @charset rule (expanded) when the output has
+    // a non-ASCII character. Both sit in the middle of theme.css (after the banner and the Style
+    // Settings block) and break the first rule, which defines the whole palette. So stop the build.
+    const css = inlineAssets(sass.compile(entry, { style, loadPaths: [path.join(srcDir, 'scss')] }).css);
+    const bad = css.match(/[^\x00-\x7F]/);
+    if (bad) throw new Error(`Non-ASCII character U+${bad[0].codePointAt(0).toString(16).toUpperCase()} in the compiled CSS. Use an ASCII character (or a CSS escape) instead.`);
+    return css;
+  };
 
   // Inline src/assets/moon.svg wherever the stylesheet says url('ML_MOON_SVG').
   const moonSvg = fs.readFileSync(path.join(srcDir, 'assets', 'moon.svg'), 'utf8').replace(/\s+/g, ' ').replace(/> </g, '><').trim();

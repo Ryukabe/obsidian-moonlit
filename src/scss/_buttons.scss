@@ -1,0 +1,70 @@
+// Buttons: every button has the look of the graph panel's "Animate" button: a soft filled
+// rounded button with no outline, a gentle lift on hover, and a soft ring for keyboard focus.
+// Icon-only buttons (.clickable-icon) keep their own look.
+body {
+  --button-radius: 8px;
+}
+
+body button:not(.clickable-icon, .mod-cta, .mod-warning) {
+  padding-inline: 14px;
+  background-color: var(--ml-elevated-bg);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 500;
+  color: var(--ml-fg);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 8%);
+    box-shadow: none;
+  }
+
+  &:active {
+    background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 12%);
+  }
+}
+
+// The main action: moonlight fill with dark text
+body button.mod-cta {
+  padding-inline: 14px;
+  background-color: var(--ml-accent);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 600;
+  color: var(--ml-bg);
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ml-accent), var(--ml-fg) 25%);
+    box-shadow: none;
+  }
+}
+
+// Careful actions (delete and the like): a soft red
+body button.mod-warning {
+  padding-inline: 14px;
+  background-color: color-mix(in srgb, var(--ml-red) 16%, transparent);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 500;
+  color: var(--ml-red);
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ml-red) 26%, transparent);
+    box-shadow: none;
+  }
+}
+
+body button:not(.clickable-icon):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ml-accent) 30%, transparent);
+}
