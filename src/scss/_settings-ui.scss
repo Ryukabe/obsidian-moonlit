@@ -7,8 +7,9 @@
 //     round colour swatches, sections that step in as they nest
 // These apply everywhere in Obsidian's settings, so the whole settings window matches.
 
-// A chevron drawn as an image (used for the arrow and, as a mask, for the animated arrow)
 @use 'sass:map';
+
+// A chevron drawn as an image (used for the arrow and, as a mask, for the animated arrow)
 @function ml-chevron($hex, $up: false) {
   $d: 'M6 9l6 6 6-6';
 
@@ -582,6 +583,66 @@ input[type='checkbox'] {
 
     &::after {
       border-radius: 50%;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Dependent options. When an option only matters while another option is set a certain way, its row
+// is greyed out and cannot be clicked, with a short note saying what it needs (instead of hiding it,
+// so you can still see that it exists and what turns it on). `off` is the state of the page (read
+// from the classes Style Settings puts on <body>) in which the row is disabled. Style Settings gives
+// every row a data-id with the setting's id.
+// ---------------------------------------------------------------------------
+$ml-deps: (
+  (id: 'ml-icon-tint', off: 'body:is(.ml-folder-outline, .ml-folder-filled, .ml-folder-arrows)', hint: 'Duotone icon style only'),
+  (id: 'ml-sel-tint', off: 'body:is(.ml-sel-accent, .ml-sel-dot)', hint: 'Subtle selected item only'),
+  (id: 'ml-sel-match', off: 'body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint)', hint: 'Needs folder colours turned on'),
+  (id: 'ml-fcolor-cycle', off: 'body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint)', hint: 'Needs folder colours turned on'),
+  (id: 'ml-ftint', off: 'body:not(.ml-fcolor-tint)', hint: 'Tinted folder rows only'),
+  (id: 'ml-moon-px', off: 'body.ml-shortcuts', hint: 'Only while the moon is shown'),
+  (id: 'ml-moon-ypos', off: 'body.ml-shortcuts', hint: 'Only while the moon is shown'),
+  (id: 'ml-moon-glow', off: 'body.ml-shortcuts', hint: 'Only while the moon is shown'),
+  (id: 'ml-glow-strength', off: 'body.ml-glow-off', hint: 'Soft glow is disabled'),
+  (id: 'ml-graph-halo', off: 'body.ml-glow-off', hint: 'Soft glow is disabled'),
+  (id: 'ml-h-bar-w', off: 'body:is(.ml-h-plain, .ml-h-fade)', hint: 'Accent bar style only'),
+  (id: 'ml-h-bar-solid', off: 'body:is(.ml-h-plain, .ml-h-fade)', hint: 'Accent bar style only'),
+  (id: 'ml-tag-border', off: 'body.ml-tag-plain', hint: 'Not used by plain tags'),
+  (id: 'ml-tag-radius', off: 'body:is(.ml-tag-square, .ml-tag-plain)', hint: 'Pill and outline tags only'),
+  (id: 'ml-tag-tint', off: 'body:is(.ml-tag-outline, .ml-tag-plain)', hint: 'Pill and square tags only'),
+  (id: 'ml-bq-radius', off: 'body.ml-bq-bar', hint: 'Not used by the classic bar style'),
+  (id: 'ml-bq-tint', off: 'body.ml-bq-bar', hint: 'Not used by the classic bar style'),
+  (id: 'ml-callout-color', off: 'body:not(.ml-callout-one)', hint: 'Turn on "Use one colour for all callouts"'),
+  (id: 'ml-callout-tint', off: 'body:is(.ml-callout-outline, .ml-callout-flat)', hint: 'Soft tint and side bar only'),
+  (id: 'ml-callout-radius', off: 'body:is(.ml-callout-bar, .ml-callout-flat)', hint: 'Soft tint and outline only'),
+  (id: 'ml-code-radius', off: 'body.ml-code-sharp', hint: 'Not used by sharp corners')
+);
+
+@each $dep in $ml-deps {
+  $row: ".setting-item[data-id='#{map.get($dep, id)}']";
+
+  #{map.get($dep, off)} #{$row} {
+    cursor: not-allowed;
+
+    // Nothing inside the row can be clicked
+    .setting-item-control {
+      opacity: 0.35;
+      pointer-events: none;
+      filter: saturate(0.4);
+    }
+
+    .setting-item-name,
+    .setting-item-description {
+      opacity: 0.55;
+    }
+
+    // A short note beside the name saying what the option needs
+    .setting-item-name::after {
+      content: '  -  #{map.get($dep, hint)}';
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ml-fg-muted);
     }
   }
 }
