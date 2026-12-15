@@ -2180,6 +2180,15 @@ body {
   translate: 0 calc(var(--ml-ribbon-pull) * -1);
 }
 
+.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary:is(:hover, :focus-within) .side-dock-actions {
+  opacity: 1;
+}
+
 .nav-folder:not(.mod-root):nth-child(8n+1 of .nav-folder) {
   --ml-folder-color: var(--ml-blue);
   --ml-folder-color-rgb: var(--ml-blue-rgb);
@@ -3764,6 +3773,18 @@ body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-separator
   margin: 4px 8px;
 }
 
+@supports (anchor-name: --a) {
+  .workspace-drawer-vault-switcher.has-active-menu {
+    anchor-name: --ml-vault-bar;
+  }
+  body:has(.workspace-drawer-vault-switcher.has-active-menu) .menu {
+    left: anchor(--ml-vault-bar left) !important;
+    bottom: anchor(--ml-vault-bar top) !important;
+    width: anchor-size(--ml-vault-bar width);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
 body:has(.workspace-drawer-vault-switcher.has-active-menu) .workspace-drawer-vault-actions,
 body:has(.workspace-drawer-vault-switcher.has-active-menu) .workspace-drawer-vault-profile .clickable-icon {
   opacity: 0 !important;
