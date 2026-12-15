@@ -470,6 +470,24 @@ $ml-vault-open: 'body:has(.workspace-drawer-vault-switcher.has-active-menu)';
   }
 }
 
+// The panel takes its left edge and its width from the vault bar (CSS anchor positioning), and sits
+// on top of it. The bar fills the sidebar, so the panel is exactly as wide as the sidebar and follows
+// it when you drag the sidebar wider or narrower. Where anchor positioning is not available the
+// fixed left, bottom and width above are used instead.
+@supports (anchor-name: --a) {
+  .workspace-drawer-vault-switcher.has-active-menu {
+    anchor-name: --ml-vault-bar;
+  }
+
+  #{$ml-vault-open} .menu {
+    left: anchor(--ml-vault-bar left) !important;
+    bottom: anchor(--ml-vault-bar top) !important;
+    width: anchor-size(--ml-vault-bar width);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
 // The help and settings buttons step out of the way while the vault menu is open (found from the
 // page level, so it works whatever they are nested in)
 #{$ml-vault-open} .workspace-drawer-vault-actions,
