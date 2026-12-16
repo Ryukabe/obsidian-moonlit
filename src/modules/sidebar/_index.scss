@@ -1,0 +1,6 @@
+// Sidebar: file explorer, selected item, tabs, header search/menu, and ribbon.
+@use 'explorer';       // folder icons, row highlights, font size, wrapping, guides
+@use 'selected-item';  // default subtle active item highlight
+@use 'tabs';           // left and right sidebar tab layouts
+@use 'search';         // hidden explorer search bar and optional file menu buttons
+@use 'ribbon';         // ribbon alignment and auto-hide when sidebar is closed

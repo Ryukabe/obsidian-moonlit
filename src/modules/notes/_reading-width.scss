@@ -1,0 +1,7 @@
+// Readable line length variable for note content.
+// Style Settings ids: ml-line-width.
+
+body.theme-dark,
+body.theme-light {
+  --file-line-width: var(--ml-line-width, 700px);
+}

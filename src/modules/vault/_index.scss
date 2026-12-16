@@ -1,0 +1,5 @@
+// Vault: bottom sidebar vault bar, help/settings buttons, moon follow, and vault changer menu.
+@use 'bar';            // vault icon, name spacing, and hover reveal
+@use 'help-settings';  // help and settings button visibility toggles
+@use 'moon-follow';    // vault moon resting state and hover/open transitions
+@use 'changer';        // vault changer popup menu and closing ghost strip

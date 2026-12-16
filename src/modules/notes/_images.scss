@@ -1,0 +1,7 @@
+// Images: corner radius variable.
+// Style Settings ids: ml-image-radius.
+
+body.theme-dark,
+body.theme-light {
+  --image-radius: var(--ml-image-radius, 10px);
+}

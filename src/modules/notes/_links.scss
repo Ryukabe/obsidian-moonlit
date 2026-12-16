@@ -1,0 +1,47 @@
+// Internal and external link colours and default underline behaviour.
+// Style Settings ids: ml-link-color, ml-ext-link-color, ml-ilink-style, ml-xlink-style (in styles/links).
+
+body.theme-dark,
+body.theme-light {
+  --link-color: var(--ml-link-color, var(--ml-accent));
+  --link-color-hover: color-mix(in srgb, var(--link-color), var(--ml-fg) 30%);
+  --link-unresolved-color: color-mix(in srgb, var(--link-color), var(--ml-bg) 45%);
+  --link-external-color: var(--ml-ext-link-color, var(--ml-cyan));
+  --link-external-color-hover: color-mix(in srgb, var(--link-external-color), var(--ml-fg) 30%);
+  --link-decoration: none;
+  --link-decoration-hover: none;
+}
+
+.markdown-rendered,
+.markdown-source-view.mod-cm6 {
+  a,
+  .cm-hmd-internal-link,
+  .cm-link,
+  .cm-url {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+
+  // External links: a faint underline that brightens on hover
+  a.external-link,
+  .cm-link .cm-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 25%, transparent);
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  // Internal links (and unresolved ones): no underline at all, colour only
+  a.internal-link,
+  a.internal-link.is-unresolved,
+  .cm-hmd-internal-link,
+  .cm-hmd-internal-link .cm-underline {
+    text-decoration: none !important;
+  }
+}

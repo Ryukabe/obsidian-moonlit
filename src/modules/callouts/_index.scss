@@ -1,0 +1,34 @@
+// Callouts: base variables and per-type palette colours (style variants live in styles/callouts).
+// Style Settings ids: ml-callout-radius, ml-callout-size, ml-callout-style (in styles/callouts).
+
+@use '../../core/tools' as t;
+
+body.theme-dark,
+body.theme-light {
+  --callout-radius: var(--ml-callout-radius, 12px);
+  --callout-border-width: 0px;
+  --callout-border-opacity: 0;
+  --callout-padding: 14px 16px;
+}
+
+body {
+  --callout-blend-mode: normal;
+}
+
+:is(#{t.$ml-callout}) {
+  --ml-callout-c: var(--ml-callout-type-c, var(--callout-color, var(--ml-accent)));
+  font-size: var(--ml-callout-size, 1em);
+}
+
+@each $colour, $types in t.$ml-callout-types {
+  @each $type in $types {
+    .callout[data-callout='#{$type}' i] {
+      --ml-callout-type-c: var(--ml-#{$colour});
+    }
+  }
+}
+
+.callout[data-callout='quote' i],
+.callout[data-callout='cite' i] {
+  --ml-callout-type-c: var(--ml-fg-muted);
+}

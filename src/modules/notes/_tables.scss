@@ -1,0 +1,9 @@
+// Tables: faint borders and softly tinted header.
+// Style Settings ids: none.
+
+body.theme-dark,
+body.theme-light {
+  --table-border-color: color-mix(in srgb, var(--ml-border), transparent 35%);
+  --table-header-background: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 5%);
+  --table-header-background-hover: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 9%);
+}

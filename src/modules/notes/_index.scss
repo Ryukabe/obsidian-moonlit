@@ -1,0 +1,10 @@
+// Notes: typography, links, tags, quotes, lists, code, tables, images, and reading width.
+@use 'headings';       // heading colours, sizes, weights, and base note typography
+@use 'links';          // internal and external link colours and underline defaults
+@use 'tags';           // tag pill variables and hover transitions
+@use 'quotes';         // blockquote card and inset bar in reading and editing views
+@use 'lists';          // horizontal rules, list markers, indentation guides, checkboxes
+@use 'code';           // code block variables and syntax colours
+@use 'tables';         // table borders and header background
+@use 'images';         // image corner radius
+@use 'reading-width';  // readable line width

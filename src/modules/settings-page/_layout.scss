@@ -1,0 +1,125 @@
+// Style Settings page layout: flat rows, spacing, reset/download icon buttons, and colour swatches.
+// Style Settings ids: none.
+
+.style-settings-container {
+  // Flat rows instead of cards
+  .setting-item,
+  .setting-group,
+  .setting-items {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .setting-item {
+    gap: 16px;
+    align-items: center;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px 6px !important;
+  }
+
+  .setting-item-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .setting-item-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ml-fg);
+  }
+
+  .setting-item-description {
+    margin: 3px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ml-fg-muted);
+  }
+
+  .setting-item-control {
+    flex: none;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  // Options: a medium-weight name with a quiet description underneath
+  .setting-item:not(.setting-item-heading) .setting-item-name {
+    font-weight: 500;
+  }
+
+  // Everything inside a section steps in a little, with no line
+  .style-settings-container {
+    margin-inline-start: 12px;
+  }
+
+  // Small icon buttons (reset, download): one 28px square, icon exactly centred, quiet until hovered
+  .setting-item-control button:not(.pcr-button),
+  .setting-item-control .clickable-icon,
+  .setting-item .clickable-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0.6;
+    transition:
+      opacity 0.2s ease,
+      background-color 0.2s ease;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      opacity: 1;
+      background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+    }
+  }
+
+  // Colour pickers: a light and a dark colour stacked, round swatches with thin ring
+  .themed-color-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+
+  .pcr-button {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--ml-fg) 18%, transparent);
+    background: transparent;
+    overflow: hidden;
+
+    &::before {
+      display: none;
+    }
+
+    &::after {
+      border-radius: 50%;
+    }
+  }
+}

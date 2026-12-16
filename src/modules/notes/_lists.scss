@@ -1,0 +1,33 @@
+// Lists, horizontal rules, indentation guides, and task checkboxes inside notes.
+// Style Settings ids: ml-bullet-color, ml-list-spacing, ml-checkbox-color, ml-guide-width, ml-guide-color.
+
+body.theme-dark,
+body.theme-light {
+  --hr-color: var(--ml-border);
+  --list-marker-color: var(--ml-bullet-color, var(--ml-fg-muted));
+  --list-marker-color-hover: var(--ml-fg);
+  --list-marker-color-collapsed: var(--ml-accent);
+  --list-spacing: var(--ml-list-spacing, 0.175em);
+  --indentation-guide-width: var(--ml-guide-width, 1px);
+  --indentation-guide-color: var(--ml-guide-color, var(--ml-border));
+  --indentation-guide-color-active: var(--ml-accent);
+  --checkbox-color: var(--ml-checkbox-color, var(--ml-accent));
+  --checkbox-marker-color: var(--ml-bg);
+  --checkbox-radius: 50%;
+}
+
+// Horizontal rules fade out at both ends instead of ending abruptly
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--hr-color) 20%, var(--hr-color) 80%, transparent);
+}
+
+// Checkboxes fade between states
+.markdown-rendered input[type='checkbox'],
+.markdown-source-view.mod-cm6 input[type='checkbox'] {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}

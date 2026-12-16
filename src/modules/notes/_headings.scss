@@ -1,0 +1,30 @@
+// Note headings (h1-h6 variables), bold/italic emphasis, and base note typography.
+// Style Settings ids: ml-h1-color..ml-h6-weight, ml-heading-style (in styles/headings).
+
+body.theme-dark,
+body.theme-light {
+  text-rendering: optimizeLegibility;
+  --line-height-normal: 1.65;
+
+  --h1-color: var(--ml-h1-color, var(--ml-accent));
+  --h2-color: var(--ml-h2-color, var(--ml-accent));
+  --h3-color: var(--ml-h3-color, var(--ml-fg));
+  --h4-color: var(--ml-h4-color, var(--ml-fg));
+  --h5-color: var(--ml-h5-color, var(--ml-fg-muted));
+  --h6-color: var(--ml-h6-color, var(--ml-fg-muted));
+  --h1-size: var(--ml-h1-size, 2em);
+  --h2-size: var(--ml-h2-size, 1.6em);
+  --h3-size: var(--ml-h3-size, 1.37em);
+  --h4-size: var(--ml-h4-size, 1.25em);
+  --h5-size: var(--ml-h5-size, 1.12em);
+  --h6-size: var(--ml-h6-size, 1.12em);
+  --h1-weight: var(--ml-h1-weight, 650);
+  --h2-weight: var(--ml-h2-weight, 650);
+  --h3-weight: var(--ml-h3-weight, 600);
+  --h4-weight: var(--ml-h4-weight, 600);
+  --h5-weight: var(--ml-h5-weight, 600);
+  --h6-weight: var(--ml-h6-weight, 600);
+
+  --bold-color: var(--ml-fg);
+  --italic-color: var(--ml-fg);
+}

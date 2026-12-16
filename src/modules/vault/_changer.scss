@@ -1,0 +1,177 @@
+// Vault changer popup menu rising out of the vault bar, anchored where supported.
+// Style Settings ids: none.
+
+@use '../../core/tools' as t;
+
+body {
+  --ml-vault-menu-left: 52px;
+  --ml-vault-menu-bottom: 36px;
+  --ml-vault-menu-width: 186px;
+  --ml-vault-bar-room: 9px; // the bar grows this far down, to the bottom edge of the window, while the menu is open
+  --ml-vault-ghost-h: 96px; // height of the strip that folds back on close (shorter than the panel)
+  --ml-vault-row-pad: 5px; // space in front of each icon
+  --ml-vault-row-gap: 18px; // space between icon and name
+}
+
+#{t.$ml-vault-open} .menu {
+  position: fixed;
+  left: var(--ml-vault-menu-left) !important;
+  top: auto !important;
+  bottom: var(--ml-vault-menu-bottom) !important;
+  min-width: var(--ml-vault-menu-width);
+  padding: 0 0 2px;
+  background-color: var(--ml-pop-bg);
+  border-color: var(--ml-pop-border);
+  border-bottom-color: transparent;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -8px 24px color-mix(in srgb, #000 35%, transparent);
+  transform-origin: bottom center;
+  animation: ml-vault-open 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+
+  // The small label at the top
+  &::before {
+    content: 'VAULTS';
+    display: block;
+    padding: 10px 14px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ml-fg-muted);
+  }
+
+  // Rows rise in one after another
+  > *,
+  .menu-scroll > * {
+    animation: ml-vault-row-in 0.24s ease-out both;
+  }
+
+  @for $i from 1 through 6 {
+    > :nth-child(#{$i}),
+    .menu-scroll > :nth-child(#{$i}) {
+      animation-delay: #{40 + $i * 28}ms;
+    }
+  }
+
+  .menu-item {
+    gap: var(--ml-vault-row-gap);
+    margin-inline: -4px -2px;
+    padding: 7px 10px 7px var(--ml-vault-row-pad);
+  }
+
+  // Empty icon placeholders only made blank gaps
+  .menu-item-icon:empty {
+    display: none;
+  }
+
+  // Every row except the last one ("Manage vaults...") is a vault. Each keeps an empty slot in the
+  // icon column so the names line up with the bar below.
+  .menu-item:not(:last-child)::before {
+    content: '';
+    flex: none;
+    width: var(--ml-vault-icon-size, 20px);
+    height: var(--ml-vault-icon-size, 20px);
+  }
+
+  // The tick is replaced by a moon on the same (right) side: the open vault gets the moon in the
+  // accent colour, other vaults get nothing.
+  .menu-item:not(:last-child) .menu-item-title ~ * {
+    display: none !important;
+  }
+
+  .menu-item:not(:last-child)::after {
+    content: '';
+    flex: none;
+    order: 3;
+    margin-inline-start: auto;
+    width: var(--ml-vault-icon-size, 20px);
+    height: var(--ml-vault-icon-size, 20px);
+    background-color: transparent;
+    -webkit-mask: var(--ml-vault-icon) center / contain no-repeat;
+    mask: var(--ml-vault-icon) center / contain no-repeat;
+  }
+
+  .menu-item:not(:last-child):is(.is-checked, .mod-checked, [aria-checked='true'], [data-checked='true'], :has(.menu-item-title ~ *), :has(svg), :has(.is-checked), :has(.mod-checked))::after {
+    background-color: var(--ml-accent);
+  }
+
+  // The "Manage vaults" icon sits in a box of the same size as the moons
+  .menu-item:last-child .menu-item-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--ml-vault-icon-size, 20px);
+    height: var(--ml-vault-icon-size, 20px);
+    margin: 0;
+  }
+
+  .menu-separator {
+    margin: 4px 8px;
+  }
+}
+
+// Anchor positioning where supported
+@supports (anchor-name: --a) {
+  .workspace-drawer-vault-switcher.has-active-menu {
+    anchor-name: --ml-vault-bar;
+  }
+
+  #{t.$ml-vault-open} .menu {
+    left: anchor(--ml-vault-bar left) !important;
+    bottom: anchor(--ml-vault-bar top) !important;
+    width: anchor-size(--ml-vault-bar width);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+// The help and settings buttons step out of the way while the vault menu is open
+#{t.$ml-vault-open} .workspace-drawer-vault-actions,
+#{t.$ml-vault-open} .workspace-drawer-vault-profile .clickable-icon {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// The vault bar while the menu is open: the panel's last row, square, with extra room under the name
+.workspace-drawer-vault-switcher {
+  position: relative;
+
+  // The strip that folds back into the bar when the menu closes
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 0;
+    background-color: var(--ml-pop-bg);
+    border: 1px solid var(--ml-pop-border);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.2s ease;
+  }
+}
+
+.workspace-drawer-vault-switcher.has-active-menu {
+  min-width: var(--ml-vault-menu-width);
+  border-radius: 0 !important;
+  border-bottom: var(--ml-vault-bar-room) solid var(--ml-pop-bg) !important;
+  margin-bottom: calc(var(--ml-vault-bar-room) * -1) !important;
+  background:
+    linear-gradient(var(--ml-pop-border), var(--ml-pop-border)) left / 1px 100% no-repeat,
+    linear-gradient(var(--ml-pop-border), var(--ml-pop-border)) right / 1px 100% no-repeat,
+    var(--ml-pop-bg) !important;
+  box-shadow: none !important;
+
+  &::before {
+    height: var(--ml-vault-ghost-h);
+    opacity: 1;
+    transition: none;
+    z-index: -1;
+  }
+}

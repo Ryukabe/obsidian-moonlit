@@ -1,0 +1,24 @@
+// Tags: default rounded pill variables and hover transitions.
+// Style Settings ids: ml-tag-color, ml-tag-tint, ml-tag-radius, ml-tag-border, ml-tag-style (in styles/tags).
+
+body.theme-dark,
+body.theme-light {
+  --tag-color: var(--ml-tag-color, var(--ml-accent));
+  --tag-color-hover: var(--ml-fg);
+  --tag-background: color-mix(in srgb, var(--tag-color) var(--ml-tag-tint, 12%), transparent);
+  --tag-background-hover: color-mix(in srgb, var(--tag-color) calc(var(--ml-tag-tint, 12%) + 10%), transparent);
+  --tag-radius: var(--ml-tag-radius, 999px);
+  --tag-padding-x: 0.7em;
+  --tag-border-width: var(--ml-tag-border, 0px);
+}
+
+.markdown-rendered,
+.markdown-source-view.mod-cm6 {
+  .tag,
+  .cm-hashtag {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+}

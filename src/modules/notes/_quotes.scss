@@ -1,0 +1,89 @@
+// Blockquotes: default rounded card with inset accent bar in reading and editing views.
+// Style Settings ids: ml-bq-color, ml-bq-text, ml-bq-font-style, ml-bq-size, ml-bq-radius, ml-bq-tint, ml-bq-style (in styles/quotes).
+
+body.theme-dark,
+body.theme-light {
+  --blockquote-border-thickness: 0px; // Moonlit draws its own rounded bar, see below
+  --ml-bq: var(--ml-bq-color, var(--ml-accent));
+  --blockquote-border-color: color-mix(in srgb, var(--ml-bq) 55%, transparent);
+  --blockquote-color: var(--ml-bq-text, var(--ml-fg-muted));
+  --blockquote-font-style: var(--ml-bq-font-style, normal);
+  --blockquote-background-color: color-mix(in srgb, var(--ml-bq) var(--ml-bq-tint, 7%), transparent);
+  --ml-quote-radius: var(--ml-bq-radius, 6px);
+}
+
+// Reading view
+.markdown-rendered blockquote {
+  position: relative;
+  padding: 12px 18px 12px 34px;
+  border-radius: var(--ml-quote-radius);
+  background: var(--blockquote-background-color);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--blockquote-border-color);
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Editing view (Live Preview and Source): each quote line draws its slice of the bar.
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  position: relative;
+  padding-inline-start: 26px !important;
+  padding-inline-end: 16px !important;
+  text-indent: 0 !important;
+  background-color: var(--blockquote-background-color);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--blockquote-border-color);
+    pointer-events: none;
+  }
+
+  &:not(.HyperMD-quote + .HyperMD-quote) {
+    padding-top: 8px;
+    border-top-left-radius: var(--ml-quote-radius);
+    border-top-right-radius: var(--ml-quote-radius);
+
+    &::before {
+      top: 8px;
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+    }
+  }
+
+  &:not(:has(+ .HyperMD-quote)) {
+    padding-bottom: 8px;
+    border-bottom-left-radius: var(--ml-quote-radius);
+    border-bottom-right-radius: var(--ml-quote-radius);
+
+    &::before {
+      bottom: 8px;
+      border-bottom-left-radius: 999px;
+      border-bottom-right-radius: 999px;
+    }
+  }
+}
+
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  font-size: var(--ml-bq-size, 1em);
+}

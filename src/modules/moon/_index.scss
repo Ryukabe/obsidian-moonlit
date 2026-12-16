@@ -1,0 +1,64 @@
+// Glowing moon on Obsidian's empty view (dark mode, default Moonlit Night palette).
+// Style Settings ids: ml-shortcuts, ml-moon-px, ml-moon-ypos, ml-moon-glow.
+
+@use '../../core/tools' as t;
+
+// Moon settings. Tune the look from here.
+body.theme-dark {
+  --ml-moon-size: var(--ml-moon-px, 160px);               // width of the moon itself
+  --ml-moon-y: var(--ml-moon-ypos, 48%);                  // vertical position in the pane (50% = centre)
+  --ml-moon-glow-k: calc(var(--ml-moon-glow, 100) / 100); // glow strength (1 = normal)
+  --ml-moon-box: calc(var(--ml-moon-size) * 2.6);         // close glow reach (box around the moon)
+  --ml-halo-size: calc(var(--ml-moon-size) * 4.4);        // wide glow reach (how far the glow flows)
+}
+
+// The moon and its glow are drawn on the empty pane itself, centred on the pane, so
+// they do not depend on how Obsidian lays out the empty-state container.
+#{t.$ml-moon-on} {
+  .workspace-leaf-content[data-type='empty'] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden; // keeps the glow inside the pane
+
+    .empty-state-action-list {
+      display: none;
+    }
+
+    // The moon and its close glow. The box is wider than the moon so the glow can fade
+    // out smoothly all around it. The moon picture is src/assets/moon.svg.
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      width: var(--ml-moon-box);
+      height: var(--ml-moon-box);
+      left: calc(50% - var(--ml-moon-box) / 2);
+      top: calc(var(--ml-moon-y) - var(--ml-moon-box) / 2);
+      background:
+        url('ML_MOON_SVG') center / calc(100% / 2.6) no-repeat,
+        radial-gradient(circle closest-side, t.ml-glow-stops(0.22, 4, 0.3846));
+    }
+
+    // Wide glow behind the moon (a background glow that gently breathes)
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      width: var(--ml-halo-size);
+      height: var(--ml-halo-size);
+      left: calc(50% - var(--ml-halo-size) / 2);
+      top: calc(var(--ml-moon-y) - var(--ml-halo-size) / 2);
+      border-radius: 50%;
+      background: radial-gradient(circle closest-side, t.ml-glow-stops(0.24, 3.5));
+      animation: ml-breathe 8s ease-in-out infinite;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #{t.$ml-moon-on} .workspace-leaf-content[data-type='empty']::after {
+    animation: none;
+  }
+}

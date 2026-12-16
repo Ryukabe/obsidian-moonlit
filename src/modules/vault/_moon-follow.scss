@@ -1,0 +1,49 @@
+// Vault moon resting state and hover/focus/open transitions.
+// Style Settings ids: ml-vault-moon-rest (ml-moon-rest-full, ml-moon-rest-hidden), ml-vault-name-always.
+
+.workspace-drawer-vault-switcher-icon {
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease,
+    scale 0.25s ease,
+    filter 0.25s ease;
+}
+
+body.ml-moon-rest-full .workspace-drawer-vault-switcher-icon {
+  color: var(--ml-fg);
+}
+
+body.ml-moon-rest-hidden:not(.ml-vault-name-always) .workspace-drawer-vault-switcher-icon {
+  opacity: 0;
+}
+
+body .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher:focus-visible .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-switcher:has(~ .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-profile:hover .workspace-drawer-vault-switcher-icon,
+body .workspace-drawer-vault-profile:focus-within .workspace-drawer-vault-switcher-icon {
+  opacity: 1;
+  color: var(--ml-fg);
+  scale: 1.08;
+}
+
+// No hover card on the vault button: the moon lights up (and glows, see modules/glow) instead.
+.workspace-drawer-vault-switcher:not(.has-active-menu):hover,
+.workspace-drawer-vault-switcher:not(.has-active-menu):focus-visible {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+// While the vault menu is open the help / settings buttons step out of the way
+.workspace-drawer-vault-profile:has(.has-active-menu) .workspace-drawer-vault-actions,
+.workspace-drawer-vault-switcher.has-active-menu ~ .workspace-drawer-vault-actions {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// While the menu is open the duotone moon fills in a little more
+.workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon::after {
+  opacity: calc(var(--ml-icon-tint, 20%) + 30%);
+}

@@ -1,0 +1,192 @@
+// File explorer: rounded folder icons, row highlights, font size, wrapping, and guides.
+// Style Settings ids: ml-folder-icons, ml-icon-tint, ml-nav-radius, ml-nav-size, ml-bold-folders, ml-nav-wrap, ml-nav-guides.
+
+body {
+  --ml-icon-closed: url('ML_ASSET:icons/outline-closed');
+  --ml-icon-open: url('ML_ASSET:icons/outline-open');
+  --ml-tint-closed: url('ML_ASSET:icons/tint-closed');
+  --ml-tint-open: url('ML_ASSET:icons/tint-open');
+}
+
+body.ml-folder-filled {
+  --ml-icon-closed: url('ML_ASSET:icons/filled-closed');
+  --ml-icon-open: url('ML_ASSET:icons/filled-open');
+}
+
+// The folder arrow slot. ".nav-folder-collapse-indicator" is the older Obsidian name.
+$ml-arrow-slot: '.nav-folder-title .collapse-icon, .nav-folder-title .nav-folder-collapse-indicator';
+// The icon of the "Files" tab at the top of the sidebar
+$ml-files-tab-icon: ".workspace-tab-header[data-type='file-explorer'] .workspace-tab-header-inner-icon";
+
+.nav-folder-title {
+  --ml-folder-icon: var(--ml-fg-muted);
+
+  &:hover {
+    --ml-folder-icon: var(--ml-fg);
+  }
+}
+
+// Breathing space between a folder's icon and its name. Files get a small matching
+// nudge so file names and folder names still line up.
+body:not(.ml-folder-arrows) {
+  .nav-folder-title .nav-folder-title-content {
+    padding-inline-start: 6px;
+  }
+
+  .nav-file-title .nav-file-title-content {
+    padding-inline-start: 2px;
+  }
+}
+
+#{$ml-arrow-slot},
+#{$ml-files-tab-icon} {
+  position: relative;
+
+  // Hide the original icon, then draw the folder in its place
+  svg {
+    opacity: 0;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--ml-icon-closed) center / contain no-repeat;
+    mask: var(--ml-icon-closed) center / contain no-repeat;
+    transform: none;
+    pointer-events: none;
+  }
+
+  // The second layer is the soft tint of the duotone style (the default)
+  &::after {
+    opacity: calc(var(--ml-icon-tint, 20%) + 8%);
+    -webkit-mask-image: var(--ml-tint-closed);
+    mask-image: var(--ml-tint-closed);
+  }
+}
+
+#{$ml-arrow-slot} {
+  color: var(--ml-folder-icon);
+  transition: color 0.2s ease;
+}
+
+// The Files tab icon is a little larger than the explorer icons
+#{$ml-files-tab-icon} {
+  &::before,
+  &::after {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// Open folders: no "is-collapsed" class on the folder, its title or its arrow slot
+.nav-folder:not(.is-collapsed) > .nav-folder-title:not(.is-collapsed) {
+  --ml-folder-icon: var(--ml-accent);
+
+  &:hover {
+    --ml-folder-icon: var(--ml-accent);
+  }
+
+  .collapse-icon:not(.is-collapsed),
+  .nav-folder-collapse-indicator:not(.is-collapsed) {
+    &::before,
+    &::after {
+      -webkit-mask-image: var(--ml-icon-open);
+      mask-image: var(--ml-icon-open);
+    }
+  }
+}
+
+// Open folders use the open tint (duotone is the default style)
+.nav-folder:not(.is-collapsed) > .nav-folder-title:not(.is-collapsed) {
+  .collapse-icon:not(.is-collapsed)::after,
+  .nav-folder-collapse-indicator:not(.is-collapsed)::after {
+    -webkit-mask-image: var(--ml-tint-open);
+    mask-image: var(--ml-tint-open);
+  }
+}
+
+// Outline and Filled styles: no tint layer
+body.ml-folder-outline,
+body.ml-folder-filled {
+  .nav-folder-title .collapse-icon::after,
+  .nav-folder-title .nav-folder-collapse-indicator::after,
+  #{$ml-files-tab-icon}::after {
+    display: none;
+  }
+}
+
+// Plain Obsidian arrows and icons: undo everything above
+body.ml-folder-arrows {
+  .nav-folder-title .collapse-icon,
+  .nav-folder-title .nav-folder-collapse-indicator,
+  #{$ml-files-tab-icon} {
+    color: inherit;
+
+    svg {
+      opacity: 1;
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// File and folder rows: soft rounded highlights that fade in and out
+body.theme-dark,
+body.theme-light {
+  --nav-item-color: var(--ml-fg-muted);
+  --nav-item-color-hover: var(--ml-fg);
+  --nav-item-color-active: var(--ml-accent);
+  --nav-item-color-selected: var(--ml-fg);
+  --nav-item-background-hover: color-mix(in srgb, var(--ml-side-bg), var(--ml-fg) 6%);
+  --nav-item-background-active: color-mix(in srgb, var(--ml-accent) 12%, transparent);
+  --nav-item-background-selected: color-mix(in srgb, var(--ml-accent) 16%, transparent);
+  --nav-item-weight-active: 600;
+  --nav-indentation-guide-color: transparent; // no vertical line under folder icons
+}
+
+// The vertical guide line under a folder's icon is hidden (the width stays, so nested
+// items keep their exact alignment).
+.nav-folder-children,
+.tree-item-children {
+  border-inline-start-color: transparent !important;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  --ml-sel-color: var(--ml-accent);
+  position: relative;
+  border-radius: var(--ml-nav-radius, 8px);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+// File explorer extras
+body {
+  --nav-item-size: var(--ml-nav-size, var(--font-ui-small));
+}
+
+body.ml-bold-folders .nav-folder-title-content {
+  font-weight: 600;
+}
+
+body.ml-nav-wrap {
+  --nav-item-white-space: normal;
+}
+
+// Indentation guide lines in the file explorer (hidden by default)
+body.ml-nav-guides {
+  .nav-folder-children,
+  .tree-item-children {
+    border-inline-start-color: var(--ml-border) !important;
+  }
+}

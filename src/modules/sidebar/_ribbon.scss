@@ -1,0 +1,24 @@
+// Left ribbon: vertical alignment with sidebar tabs and auto-hide when left sidebar is closed.
+// Style Settings ids: none.
+
+body {
+  --ml-ribbon-pull: 10px;
+}
+
+// The ribbon's own class is .mod-primary (the left ribbon); the group of ribbon buttons sits
+// 10px higher, so the gap under the sidebar toggle matches the spacing of the Files / Search rows.
+.workspace-ribbon.mod-primary .side-dock-actions {
+  translate: 0 calc(var(--ml-ribbon-pull) * -1);
+}
+
+// While the left sidebar is closed, the ribbon buttons are hidden and only the sidebar toggle shows.
+// Pointing at the ribbon strip (or tabbing into it) fades the buttons in. With the sidebar open
+// nothing changes.
+.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary:is(:hover, :focus-within) .side-dock-actions {
+  opacity: 1;
+}

@@ -1,0 +1,9 @@
+// Default selected item in the file explorer (Subtle tint; Accent and Dot are in styles/selected-item).
+// Style Settings ids: ml-sel-tint, ml-sel-style.
+
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  background-color: color-mix(in srgb, var(--ml-sel-color) var(--ml-sel-tint, 12%), transparent);
+  color: var(--ml-sel-color);
+  font-weight: 600;
+}

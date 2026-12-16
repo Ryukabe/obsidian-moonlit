@@ -1,0 +1,67 @@
+// Graph view filters panel (.graph-controls): matches the soft popout menu family.
+// Style Settings ids: none.
+
+.graph-controls {
+  padding: 6px;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: 14px;
+  box-shadow: var(--ml-pop-shadow);
+  transform-origin: top right;
+  animation: ml-pop-in 0.14s ease-out both;
+
+  // Sections (Filters, Groups, Display, Forces): a faint inset line between them instead of hard rules
+  .graph-control-section {
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+  }
+
+  .graph-control-section + .graph-control-section {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid color-mix(in srgb, var(--ml-border) 65%, transparent) !important;
+  }
+
+  // No fold arrows: the whole title row folds the section.
+  .collapse-icon,
+  .tree-item-icon {
+    display: none !important;
+  }
+
+  .graph-control-section.is-collapsed > .tree-item-self {
+    color: var(--ml-fg-muted);
+  }
+
+  // Section titles are rounded rows with the same soft highlight as menu rows
+  .graph-control-section > .tree-item-self {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.12s ease;
+
+    &:hover {
+      background-color: var(--ml-pop-row);
+    }
+  }
+
+  // The options inside a section
+  .graph-control-section .tree-item-children .setting-item {
+    padding: 7px 10px;
+    border: 0;
+  }
+
+  // Reset and close buttons
+  .graph-controls-button {
+    border-radius: 8px;
+    color: var(--ml-fg-muted);
+    transition:
+      background-color 0.12s ease,
+      color 0.12s ease;
+
+    &:hover {
+      background-color: var(--ml-pop-row);
+      color: var(--ml-fg);
+    }
+  }
+}

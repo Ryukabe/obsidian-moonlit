@@ -1,0 +1,28 @@
+// Graph view colours: nodes by type, labels, and plain-rgb edge lines.
+// Style Settings ids: ml-graph-note, ml-graph-tag, ml-graph-attachment, ml-graph-unresolved, ml-graph-focus.
+
+@use 'sass:color';
+@use 'sass:map';
+@use '../../core/palette' as p;
+@use '../../core/tools' as t;
+
+body {
+  --graph-node: var(--ml-graph-note, var(--ml-blue));
+  --graph-node-tag: var(--ml-graph-tag, var(--ml-green));
+  --graph-node-attachment: var(--ml-graph-attachment, var(--ml-orange));
+  --graph-node-unresolved: var(--ml-graph-unresolved, var(--ml-fg-muted));
+  --graph-node-focused: var(--ml-graph-focus, var(--ml-accent));
+
+  // Quieter: soft muted labels
+  --graph-text: var(--ml-fg-muted);
+}
+
+// Quieter: lines are a dim blend of the border and muted text colours, worked out here so the
+// graph gets a plain colour
+body.theme-dark {
+  --graph-line: #{t.plain(color.mix(map.get(p.$dark, 'border'), map.get(p.$dark, 'fg-muted'), 70%))};
+}
+
+body.theme-light {
+  --graph-line: #{t.plain(color.mix(map.get(p.$light, 'border'), map.get(p.$light, 'fg-muted'), 70%))};
+}

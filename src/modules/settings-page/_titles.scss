@@ -1,0 +1,89 @@
+// Style Settings page section titles (levels 1, 2, and 3).
+// Style Settings ids: ml-sec-*.
+
+.style-settings-container {
+  // Section titles (level 1): a soft strip with an accent mark, big and bold.
+  .setting-item-heading[data-level='1'],
+  .style-settings-heading[data-level='1'] {
+    position: relative;
+    margin-top: 14px !important;
+    padding: 11px 14px 11px 20px !important;
+    background-color: color-mix(in srgb, var(--ml-fg) 5%, transparent);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+    }
+
+    // The accent mark, the same idea as the accent bar beside note headings
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 8px;
+      top: 50%;
+      width: 3px;
+      height: 16px;
+      translate: 0 -50%;
+      border-radius: 999px;
+      background-color: var(--ml-accent);
+    }
+
+    .setting-item-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+  }
+
+  // Sub-section titles (level 2): a lighter strip with a small dot, in small capitals
+  .setting-item-heading[data-level='2'],
+  .style-settings-heading[data-level='2'] {
+    position: relative;
+    margin-top: 10px !important;
+    padding: 8px 12px 8px 26px !important;
+    background-color: color-mix(in srgb, var(--ml-fg) 3%, transparent);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-fg) 6%, transparent);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 12px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      translate: 0 -50%;
+      border-radius: 50%;
+      background-color: color-mix(in srgb, var(--ml-accent) 70%, transparent);
+    }
+
+    .setting-item-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ml-fg-muted);
+    }
+  }
+
+  // Level 3: just a small muted label
+  .setting-item-heading[data-level='3'],
+  .style-settings-heading[data-level='3'] {
+    padding: 14px 6px 4px !important;
+
+    .setting-item-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ml-fg-muted);
+    }
+  }
+}

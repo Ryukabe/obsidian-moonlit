@@ -1,0 +1,143 @@
+// Sidebar tabs (Files, Search, Bookmarks ...): Icons, Names, Icons & Names, Vertical list.
+// Style Settings ids: ml-left-tabs (ml-ltabs-*), ml-right-tabs (ml-rtabs-*).
+
+.mod-left-split,
+.mod-right-split {
+  .workspace-tab-header,
+  .workspace-tab-header:hover,
+  .workspace-tab-header.is-active,
+  .workspace-tab-header-inner {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .workspace-tab-header-inner-icon {
+    color: var(--ml-fg-muted);
+    transition: color 0.2s ease;
+  }
+
+  .workspace-tab-header:hover .workspace-tab-header-inner-icon {
+    color: var(--ml-fg);
+  }
+
+  .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+    color: var(--ml-accent);
+  }
+}
+
+$ml-tab-title: '.workspace-tab-header-inner-title';
+
+// $side is the sidebar's class, $key is "l" (left) or "r" (right)
+// $default-vertical: this sidebar uses the vertical list when no other style is chosen
+@mixin ml-tab-styles($side, $key, $default-vertical: false) {
+  $names-group: 'body.ml-#{$key}tabs-names #{$side}, body.ml-#{$key}tabs-both #{$side}, body.ml-#{$key}tabs-vertical #{$side}';
+  $vertical: 'body.ml-#{$key}tabs-vertical #{$side}';
+
+  @if $default-vertical {
+    $default: 'body:not(.ml-#{$key}tabs-icons):not(.ml-#{$key}tabs-names):not(.ml-#{$key}tabs-both) #{$side}';
+    $names-group: '#{$names-group}, #{$default}';
+    $vertical: '#{$vertical}, #{$default}';
+  }
+
+  // Names, Icons and names, Vertical: show the tab name
+  #{$names-group} {
+    #{$ml-tab-title} {
+      display: block !important;
+      font-size: var(--font-ui-small);
+      color: var(--ml-fg-muted);
+      white-space: nowrap;
+      transition:
+        color 0.2s ease,
+        font-weight 0.2s ease;
+    }
+
+    .workspace-tab-header-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: auto;
+      padding-inline: 8px;
+    }
+
+    // Narrow sidebar? The tabs wrap onto a second row instead of being cut off.
+    .workspace-tab-header-container {
+      height: auto;
+      min-height: var(--header-height);
+    }
+
+    .workspace-tab-header-container-inner {
+      flex-wrap: wrap;
+      row-gap: 2px;
+      height: auto;
+    }
+
+    .workspace-tab-header:hover #{$ml-tab-title} {
+      color: var(--ml-fg);
+    }
+
+    .workspace-tab-header.is-active #{$ml-tab-title} {
+      color: var(--ml-accent);
+      font-weight: 600;
+    }
+  }
+
+  // Names only: hide the icons
+  body.ml-#{$key}tabs-names #{$side} .workspace-tab-header-inner-icon {
+    display: none;
+  }
+
+  // Vertical: a list, one tab per row. Rows line up with the folder icons below
+  // (same left edge) and the list has an even, compact rhythm.
+  #{$vertical} {
+    .workspace-tab-header-container {
+      height: auto;
+      min-height: 0;
+      padding: 8px 0 4px;
+      position: relative;
+    }
+
+    .workspace-tab-header-container-inner {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 2px;
+      height: auto;
+      width: 100%;
+      margin: 0;
+      // Pushes the Files / Search rows right so their icons sit exactly above the folder icons
+      padding: 0 0 0 var(--ml-tab-indent, 8px);
+    }
+
+    .workspace-tab-header {
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    // Same left edge and same text start as the folder rows below
+    .workspace-tab-header-inner {
+      width: 100%;
+      margin: 0;
+      padding: 5px 7px;
+      gap: 7px;
+    }
+
+    // With the ribbon hidden, Obsidian puts the sidebar toggle button in this header.
+    // Pin it to the right, level with the first row (the opposite side to where it sits in
+    // the ribbon), and keep the first row clear of it.
+    .workspace-tab-header-container .sidebar-toggle-button {
+      position: absolute;
+      top: 0;
+      inset-inline-end: 8px;
+      margin: 0;
+    }
+
+    .workspace-tab-header-container:has(.sidebar-toggle-button) .workspace-tab-header-container-inner {
+      padding-inline-end: 40px;
+    }
+  }
+}
+
+@include ml-tab-styles('.mod-left-split', 'l', true);
+@include ml-tab-styles('.mod-right-split', 'r');

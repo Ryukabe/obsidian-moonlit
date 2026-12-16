@@ -1,0 +1,20 @@
+// Code blocks and inline syntax colours.
+// Style Settings ids: ml-code-radius, ml-code-size, ml-code-style (in styles/code), ml-code-nowrap.
+
+body.theme-dark,
+body.theme-light {
+  --code-radius: var(--ml-code-radius, 10px);
+  --code-size: var(--ml-code-size, var(--font-smaller));
+  --code-background: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 6%);
+  --code-normal: var(--ml-fg);
+  --code-comment: var(--ml-fg-muted);
+  --code-punctuation: var(--ml-fg-muted);
+  --code-keyword: var(--ml-purple);
+  --code-function: var(--ml-blue);
+  --code-string: var(--ml-green);
+  --code-value: var(--ml-orange);
+  --code-important: var(--ml-yellow);
+  --code-property: var(--ml-cyan);
+  --code-tag: var(--ml-red);
+  --code-operator: var(--ml-pink);
+}

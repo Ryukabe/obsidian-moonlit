@@ -1,0 +1,10 @@
+// Modules: one folder per feature area.
+@use 'moon';           // empty-view glowing moon
+@use 'sidebar';        // file explorer, active item, tabs, header search, ribbon
+@use 'vault';          // vault bar, help/settings buttons, moon follow, vault changer
+@use 'notes';          // headings, links, tags, quotes, lists, code, tables, images, reading width
+@use 'callouts';       // base callout variables and per-type colours
+@use 'properties';     // note properties block
+@use 'graph';          // graph view colours, halo, and filters panel
+@use 'glow';           // soft moonlit glow on active controls
+@use 'settings-page';  // Style Settings page layout, titles, and dependent options

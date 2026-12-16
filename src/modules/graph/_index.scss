@@ -1,0 +1,4 @@
+// Graph: canvas node/line colours, hover halo, and filters panel.
+@use 'colours';   // node, label, and edge colour variables
+@use 'halo';      // optional hover halo on the graph canvas
+@use 'controls';  // graph filters panel matching popout menus

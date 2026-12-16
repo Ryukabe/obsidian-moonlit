@@ -1,0 +1,51 @@
+// File explorer header: hides the search bar and optionally shows the file menu buttons.
+// Style Settings ids: ml-file-menu.
+
+.workspace-leaf-content[data-type='file-explorer'] {
+  .search-input-container,
+  .nav-header [class*='search'] {
+    display: none !important;
+  }
+
+  .nav-header {
+    display: none;
+  }
+}
+
+body.ml-file-menu .workspace-leaf-content[data-type='file-explorer'] .nav-header {
+  display: block;
+  padding: 6px 10px 6px;
+
+  .nav-buttons-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .nav-action-button,
+  .clickable-icon {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--ml-fg-muted);
+    background: transparent;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      color: var(--ml-fg);
+      background: color-mix(in srgb, var(--ml-side-bg), var(--ml-fg) 8%);
+    }
+
+    &.is-active {
+      color: var(--ml-accent);
+      background: color-mix(in srgb, var(--ml-accent) 12%, transparent);
+    }
+  }
+}

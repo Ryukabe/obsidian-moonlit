@@ -1,0 +1,4 @@
+// Settings page: Style Settings container layout, section titles, and dependent option states.
+@use 'layout';             // flat rows, indentation, icon buttons, colour swatches
+@use 'titles';             // level 1, 2, and 3 section headings
+@use 'dependent-options';  // disabled state and hint text for dependent options

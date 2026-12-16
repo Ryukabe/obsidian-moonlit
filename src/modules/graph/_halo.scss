@@ -1,0 +1,10 @@
+// Graph view optional hover halo across the graph canvas.
+// Style Settings ids: ml-graph-halo, ml-glow-off.
+
+.workspace-leaf-content:is([data-type='graph'], [data-type='localgraph']) canvas {
+  transition: filter 0.3s ease;
+}
+
+body.ml-graph-halo:not(.ml-glow-off) .workspace-leaf-content:is([data-type='graph'], [data-type='localgraph']) .view-content:hover canvas {
+  filter: drop-shadow(0 0 5px rgba(var(--ml-accent-rgb), calc(0.4 * var(--ml-glow-k))));
+}

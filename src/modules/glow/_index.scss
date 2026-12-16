@@ -1,0 +1,46 @@
+// Soft moonlit glow on active elements (vault moon, focused search, toggles, checkboxes, heading bars).
+// Style Settings ids: ml-glow-off, ml-glow-strength.
+
+body:not(.ml-glow-off) {
+  --ml-glow-k: calc(var(--ml-glow-strength, 100) / 100);
+
+  // The vault moon (same triggers that fade the vault name in; see modules/vault)
+  .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-switcher-icon,
+  .workspace-drawer-vault-switcher:focus-visible .workspace-drawer-vault-switcher-icon,
+  .workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon,
+  .workspace-drawer-vault-switcher:has(~ .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-switcher-icon,
+  .workspace-drawer-vault-profile:hover .workspace-drawer-vault-switcher-icon,
+  .workspace-drawer-vault-profile:focus-within .workspace-drawer-vault-switcher-icon {
+    filter: drop-shadow(0 0 6px rgba(var(--ml-accent-rgb), calc(0.65 * var(--ml-glow-k))));
+  }
+
+  // The moon that marks the open vault in the vault menu
+  &:has(.workspace-drawer-vault-switcher.has-active-menu) .menu .menu-item:not(:last-child):is(.is-checked, .mod-checked, [aria-checked='true'], [data-checked='true'], :has(.menu-item-title ~ *), :has(svg), :has(.is-checked), :has(.mod-checked))::after {
+    filter: drop-shadow(0 0 5px rgba(var(--ml-accent-rgb), calc(0.65 * var(--ml-glow-k))));
+  }
+
+  // Search bar: soft ring plus a wider halo while focused
+  .search-input-container input:focus,
+  .search-input-container input:focus-visible {
+    box-shadow:
+      0 0 0 3px rgba(var(--ml-accent-rgb), calc(0.16 * var(--ml-glow-k))),
+      0 0 18px rgba(var(--ml-accent-rgb), calc(0.22 * var(--ml-glow-k)));
+  }
+
+  // Toggles that are on, and ticked checkboxes (not the task checkboxes inside notes)
+  .checkbox-container.is-enabled {
+    box-shadow: 0 0 10px rgba(var(--ml-accent-rgb), calc(0.35 * var(--ml-glow-k)));
+  }
+
+  input[type='checkbox']:not(.task-list-item-checkbox):checked {
+    box-shadow: 0 0 8px rgba(var(--ml-accent-rgb), calc(0.35 * var(--ml-glow-k)));
+  }
+
+  // The heading accent bar glows while you hover it
+  &:not(.ml-h-plain):not(.ml-h-fade) {
+    .markdown-rendered :is(h1, h2):has(> .heading-collapse-indicator:hover)::before,
+    .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2):has(.cm-fold-indicator:hover)::before {
+      box-shadow: 0 0 12px rgba(var(--ml-accent-rgb), calc(0.55 * var(--ml-glow-k)));
+    }
+  }
+}
