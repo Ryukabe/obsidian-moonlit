@@ -1,0 +1,78 @@
+        id: ml-sec-quotes
+        title: Blockquotes
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-bq-style
+        title: Blockquote style
+        description: Card with bar is a rounded card with a bar inside it, Classic bar is a plain bar on the left, Soft card is the card without a bar.
+        type: class-select
+        allowEmpty: false
+        default: ml-bq-card
+        options:
+            -
+                label: Card with bar
+                value: ml-bq-card
+            -
+                label: Classic bar
+                value: ml-bq-bar
+            -
+                label: Soft card
+                value: ml-bq-soft
+    -
+        id: ml-bq-color
+        title: Blockquote colour
+        description: The colour of the bar and the card.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-bq-text
+        title: Blockquote text colour
+        description: The colour of the quoted text.
+        type: variable-themed-color
+        format: hex
+        default-light: '#5f646e'
+        default-dark: '#8a909c'
+    -
+        id: ml-bq-font-style
+        title: Blockquote font style
+        description: Normal or italic quoted text.
+        type: variable-select
+        default: normal
+        options:
+            -
+                label: Normal
+                value: normal
+            -
+                label: Italic
+                value: italic
+    -
+        id: ml-bq-size
+        title: Blockquote font size
+        description: The size of quoted text. Any CSS size, for example 1em.
+        type: variable-text
+        default: 1em
+    -
+        id: ml-bq-radius
+        title: Blockquote corner radius
+        description: How round the blockquote card is.
+        type: variable-number-slider
+        default: 6
+        min: 0
+        max: 20
+        step: 1
+        format: px
+    -
+        id: ml-bq-tint
+        title: Blockquote tint
+        description: How strong the tint of the blockquote card is.
+        type: variable-number-slider
+        default: 7
+        min: 0
+        max: 30
+        step: 1
+        format: '%'
+    -

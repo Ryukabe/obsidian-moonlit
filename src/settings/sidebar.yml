@@ -1,0 +1,125 @@
+        id: ml-sec-sidebars
+        title: Sidebars
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-left-tabs
+        title: Left sidebar tabs
+        description: How the tabs at the top of the left sidebar look (Files, Search, Bookmarks).
+        type: class-select
+        allowEmpty: false
+        default: ml-ltabs-vertical
+        options:
+            -
+                label: Vertical list
+                value: ml-ltabs-vertical
+            -
+                label: Icons
+                value: ml-ltabs-icons
+            -
+                label: Names
+                value: ml-ltabs-names
+            -
+                label: Icons and names
+                value: ml-ltabs-both
+    -
+        id: ml-right-tabs
+        title: Right sidebar tabs
+        description: How the tabs at the top of the right sidebar look (Backlinks, Outline, Tags).
+        type: class-select
+        allowEmpty: false
+        default: ml-rtabs-icons
+        options:
+            -
+                label: Icons
+                value: ml-rtabs-icons
+            -
+                label: Names
+                value: ml-rtabs-names
+            -
+                label: Icons and names
+                value: ml-rtabs-both
+            -
+                label: Vertical list
+                value: ml-rtabs-vertical
+    -
+        id: ml-sec-explorer
+        title: File explorer
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-sel-style
+        title: Selected item
+        description: How the open note is marked. Subtle is a soft tint, Accent is a strong solid card, Dot is a small glowing dot on the left.
+        type: class-select
+        allowEmpty: false
+        default: ml-sel-subtle
+        options:
+            -
+                label: Subtle
+                value: ml-sel-subtle
+            -
+                label: Accent (strong)
+                value: ml-sel-accent
+            -
+                label: Dot on the left
+                value: ml-sel-dot
+    -
+        id: ml-sel-match
+        title: Match selected item colour to folder colour
+        description: The selected item takes the colour of the folder it is in, in any selected style. Notes outside any folder keep the accent colour.
+        type: class-toggle
+        default: false
+    -
+        id: ml-sel-tint
+        title: Selected item tint
+        description: How strong the tint behind the open note is (Subtle style).
+        type: variable-number-slider
+        default: 12
+        min: 4
+        max: 40
+        step: 2
+        format: '%'
+    -
+        id: ml-nav-radius
+        title: Row corner radius
+        description: How round the corners of file and folder rows are.
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 16
+        step: 1
+        format: px
+    -
+        id: ml-file-menu
+        title: Show file menu buttons
+        description: The new note, new folder, sort and collapse buttons at the top of the file explorer. They are hidden by default.
+        type: class-toggle
+        default: false
+    -
+        id: ml-nav-size
+        title: Item name size
+        description: The text size of file and folder names. Any CSS size, for example 13px.
+        type: variable-text
+        default: var(--font-ui-small)
+    -
+        id: ml-bold-folders
+        title: Bold folder names
+        description: Makes folder names bold.
+        type: class-toggle
+        default: false
+    -
+        id: ml-nav-wrap
+        title: Show full item names
+        description: Long names wrap onto more lines instead of being cut off with dots.
+        type: class-toggle
+        default: false
+    -
+        id: ml-nav-guides
+        title: Show indentation guides
+        description: Shows the thin vertical line beside the items inside a folder.
+        type: class-toggle
+        default: false
+    -

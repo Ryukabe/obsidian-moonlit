@@ -1,0 +1,64 @@
+        id: ml-sec-tags
+        title: Tags
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-tag-style
+        title: Tag style
+        description: The shape of #tags.
+        type: class-select
+        allowEmpty: false
+        default: ml-tag-pill
+        options:
+            -
+                label: Pill
+                value: ml-tag-pill
+            -
+                label: Outline
+                value: ml-tag-outline
+            -
+                label: Plain text
+                value: ml-tag-plain
+            -
+                label: Square
+                value: ml-tag-square
+    -
+        id: ml-tag-color
+        title: Tag colour
+        description: The colour of #tags.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-tag-border
+        title: Tag border thickness
+        description: A line around tags. The Outline style always has at least 1px.
+        type: variable-number-slider
+        default: 0
+        min: 0
+        max: 3
+        step: 1
+        format: px
+    -
+        id: ml-tag-radius
+        title: Tag corner radius
+        description: How round tags are. 16 gives full pills.
+        type: variable-number-slider
+        default: 16
+        min: 0
+        max: 16
+        step: 1
+        format: px
+    -
+        id: ml-tag-tint
+        title: Tag background tint
+        description: How strong the tint behind a tag is.
+        type: variable-number-slider
+        default: 12
+        min: 0
+        max: 40
+        step: 2
+        format: '%'
+    -

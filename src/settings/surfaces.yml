@@ -1,0 +1,30 @@
+    -
+        id: ml-sec-layout
+        title: Layout and borders
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-layout
+        title: Layout (dark mode)
+        description: Choose how the sidebar and the note area are coloured.
+        type: class-select
+        allowEmpty: false
+        default: ml-layout-black
+        options:
+            -
+                label: One colour (black)
+                value: ml-layout-black
+            -
+                label: Deep sidebar (lighter note area)
+                value: ml-layout-deep
+            -
+                label: One colour (slate)
+                value: ml-layout-slate
+    -
+        id: ml-show-borders
+        title: Show borders
+        description: Show the thin divider lines between the sidebar, tabs and note area.
+        type: class-toggle
+        default: false
+    -

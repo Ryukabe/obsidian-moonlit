@@ -1,0 +1,42 @@
+        id: ml-sec-folders
+        title: Folders
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-folder-colors
+        title: Folder colours
+        description: Gives every folder a colour from the Moonlit palette, in order, looping back after eight. Sub-folders take the colour of the folder they are in. Choose how the colour shows, or leave it off.
+        type: class-select
+        allowEmpty: false
+        default: ml-fcolor-off
+        options:
+            -
+                label: Off
+                value: ml-fcolor-off
+            -
+                label: Icon
+                value: ml-fcolor-icon
+            -
+                label: Icon and name
+                value: ml-fcolor-name
+            -
+                label: Soft row tint
+                value: ml-fcolor-tint
+    -
+        id: ml-fcolor-cycle
+        title: Colour sub-folders separately
+        description: Gives the folders inside a folder their own cycle of colours (starting again from the first colour), instead of using the colour of their parent folder.
+        type: class-toggle
+        default: false
+    -
+        id: ml-ftint
+        title: Folder row tint strength
+        description: How strong the tint behind a folder row is (Soft row tint style).
+        type: variable-number-slider
+        default: 9
+        min: 2
+        max: 30
+        step: 1
+        format: '%'
+    -

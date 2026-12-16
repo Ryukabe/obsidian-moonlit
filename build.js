@@ -1,6 +1,7 @@
 // Moonlit build script
-// Compiles src/scss/index.scss -> theme.css (minified, for release)
-// and ml.css (unminified, for reading). If OBSIDIAN_PATH is set in .env,
+// Compiles src/moonlit.scss -> theme.css (minified, for release)
+// and ml.css (unminified, for reading), prepending the Style Settings block
+// assembled from src/settings/ via order.txt. If OBSIDIAN_PATH is set in .env,
 // theme.css and manifest.json are also copied into your vault for live reload.
 
 const fs = require('fs');
@@ -9,8 +10,8 @@ const sass = require('sass');
 
 const root = __dirname;
 const srcDir = path.join(root, 'src');
-const entry = path.join(srcDir, 'scss', 'index.scss');
-const settingsFile = path.join(srcDir, 'style-settings.css');
+const entry = path.join(srcDir, 'moonlit.scss');
+const settingsDir = path.join(srcDir, 'settings');
 const watch = process.argv.includes('--watch');
 
 function loadEnv() {
@@ -24,18 +25,32 @@ function loadEnv() {
   return env;
 }
 
+function loadSettings() {
+  const orderPath = path.join(settingsDir, 'order.txt');
+  if (!fs.existsSync(orderPath)) return '';
+  const files = fs
+    .readFileSync(orderPath, 'utf8')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+  const chunks = files.map((file) =>
+    fs.readFileSync(path.join(settingsDir, file), 'utf8').replace(/\r?\n$/, '')
+  );
+  return chunks.join('\n').trim() + '\n';
+}
+
 function build() {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
   const banner =
     `/* ${manifest.name} v${manifest.version} - ${manifest.author}\n` +
     `   MIT License. https://github.com/Ryukabe/Moonlit */\n`;
-  const settings = fs.existsSync(settingsFile) ? fs.readFileSync(settingsFile, 'utf8').trim() + '\n' : '';
+  const settings = loadSettings();
 
   const compiled = (style) => {
     // Sass writes a byte-order mark (compressed) or an @charset rule (expanded) when the output has
     // a non-ASCII character. Both sit in the middle of theme.css (after the banner and the Style
     // Settings block) and break the first rule, which defines the whole palette. So stop the build.
-    const css = inlineAssets(sass.compile(entry, { style, loadPaths: [path.join(srcDir, 'scss')] }).css);
+    const css = inlineAssets(sass.compile(entry, { style, loadPaths: [srcDir] }).css);
     const bad = css.match(/[^\x00-\x7F]/);
     if (bad) throw new Error(`Non-ASCII character U+${bad[0].codePointAt(0).toString(16).toUpperCase()} in the compiled CSS. Use an ASCII character (or a CSS escape) instead.`);
     return css;

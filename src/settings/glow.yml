@@ -1,0 +1,21 @@
+        id: ml-sec-glow
+        title: Glow
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-glow-off
+        title: Disable soft glow
+        description: The theme has a faint moonlit glow on the vault moon when you hover the vault bar, the focused search bar, toggles that are on, ticked checkboxes, and the heading bar when you hover it. Turn this on to remove all of it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-glow-strength
+        title: Glow strength
+        description: How bright the glow is. 100 is normal, 0 turns it off.
+        type: variable-number-slider
+        default: 100
+        min: 0
+        max: 200
+        step: 10
+    -

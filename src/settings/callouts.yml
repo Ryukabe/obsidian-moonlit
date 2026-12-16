@@ -1,0 +1,65 @@
+        id: ml-sec-callouts
+        title: Callouts
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-callout-style
+        title: Callout style
+        description: Soft tint, Outline, Side bar or Flat (no box).
+        type: class-select
+        allowEmpty: false
+        default: ml-callout-soft
+        options:
+            -
+                label: Soft tint
+                value: ml-callout-soft
+            -
+                label: Outline
+                value: ml-callout-outline
+            -
+                label: Side bar
+                value: ml-callout-bar
+            -
+                label: Flat
+                value: ml-callout-flat
+    -
+        id: ml-callout-one
+        title: Use one colour for all callouts
+        description: Every callout uses the colour chosen below instead of its own colour (note, warning, tip and so on).
+        type: class-toggle
+        default: false
+    -
+        id: ml-callout-color
+        title: Callout colour
+        description: The single colour used when Use one colour for all callouts is on.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-callout-size
+        title: Callout font size
+        description: The size of callout text. Any CSS size, for example 1em.
+        type: variable-text
+        default: 1em
+    -
+        id: ml-callout-radius
+        title: Callout corner radius
+        description: How round callouts are.
+        type: variable-number-slider
+        default: 12
+        min: 0
+        max: 24
+        step: 1
+        format: px
+    -
+        id: ml-callout-tint
+        title: Callout tint strength
+        description: How strong the tint behind a callout is, in percent.
+        type: variable-number-slider
+        default: 14
+        min: 0
+        max: 40
+        step: 1
+    -

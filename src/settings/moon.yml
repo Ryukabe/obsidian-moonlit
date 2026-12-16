@@ -1,0 +1,41 @@
+        id: ml-sec-empty
+        title: Empty view
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-shortcuts
+        title: Show shortcuts instead of the moon
+        description: Replaces the glowing moon on the empty view with the normal Obsidian shortcuts (New note, Go to file, etc.).
+        type: class-toggle
+        default: false
+    -
+        id: ml-moon-px
+        title: Moon size
+        description: The width of the moon on the empty view.
+        type: variable-number-slider
+        default: 160
+        min: 100
+        max: 260
+        step: 10
+        format: px
+    -
+        id: ml-moon-ypos
+        title: Moon vertical position
+        description: Where the moon sits in the pane. 50 is the middle.
+        type: variable-number-slider
+        default: 48
+        min: 30
+        max: 70
+        step: 1
+        format: '%'
+    -
+        id: ml-moon-glow
+        title: Moon glow strength
+        description: How bright the glow around the moon is. 100 is normal, 0 turns the glow off.
+        type: variable-number-slider
+        default: 100
+        min: 0
+        max: 200
+        step: 10
+    -

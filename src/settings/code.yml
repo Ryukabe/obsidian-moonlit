@@ -1,0 +1,45 @@
+        id: ml-sec-code
+        title: Code blocks
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-code-style
+        title: Code block style
+        description: Soft is a rounded tinted block, Outline is a thin line with no tint, Sharp has square corners.
+        type: class-select
+        allowEmpty: false
+        default: ml-code-soft
+        options:
+            -
+                label: Soft
+                value: ml-code-soft
+            -
+                label: Outline
+                value: ml-code-outline
+            -
+                label: Sharp corners
+                value: ml-code-sharp
+    -
+        id: ml-code-size
+        title: Code font size
+        description: The size of code text. Any CSS size, for example 0.875em.
+        type: variable-text
+        default: var(--font-smaller)
+    -
+        id: ml-code-nowrap
+        title: Disable code line wrap
+        description: Long lines of code scroll sideways instead of wrapping.
+        type: class-toggle
+        default: false
+    -
+        id: ml-code-radius
+        title: Code block corner radius
+        description: How round code blocks are.
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 20
+        step: 1
+        format: px
+    -

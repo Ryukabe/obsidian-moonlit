@@ -1,0 +1,213 @@
+        id: ml-sec-headings
+        title: Headings
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-heading-style
+        title: Heading style
+        description: Accent bar adds a small rounded bar on the left of heading 1 and 2, Fade underline adds a soft line that fades out under them, Plain is just the text.
+        type: class-select
+        allowEmpty: false
+        default: ml-h-bar
+        options:
+            -
+                label: Accent bar
+                value: ml-h-bar
+            -
+                label: Plain
+                value: ml-h-plain
+            -
+                label: Fade underline
+                value: ml-h-fade
+    -
+        id: ml-h-bar-w
+        title: Accent bar thickness
+        description: How thick the bar beside heading 1 and 2 is (Accent bar style only).
+        type: variable-number-slider
+        default: 3
+        min: 2
+        max: 8
+        step: 1
+        format: px
+    -
+        id: ml-h-bar-solid
+        title: Solid accent bar
+        description: By default the bar is strongest at the top and softens towards the bottom. Turn this on for a solid bar.
+        type: class-toggle
+        default: false
+    -
+        id: ml-sec-h1
+        title: Heading 1
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h1-color
+        title: H1 colour
+        description: The colour of heading 1.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-h1-size
+        title: H1 size
+        description: The size of heading 1. Any CSS size, for example 2em.
+        type: variable-text
+        default: 2em
+    -
+        id: ml-h1-weight
+        title: H1 weight
+        description: How bold heading 1 is.
+        type: variable-number-slider
+        default: 650
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h2
+        title: Heading 2
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h2-color
+        title: H2 colour
+        description: The colour of heading 2.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-h2-size
+        title: H2 size
+        description: The size of heading 2. Any CSS size, for example 1.6em.
+        type: variable-text
+        default: 1.6em
+    -
+        id: ml-h2-weight
+        title: H2 weight
+        description: How bold heading 2 is.
+        type: variable-number-slider
+        default: 650
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h3
+        title: Heading 3
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h3-color
+        title: H3 colour
+        description: The colour of heading 3.
+        type: variable-themed-color
+        format: hex
+        default-light: '#1c1d21'
+        default-dark: '#f4f6f9'
+    -
+        id: ml-h3-size
+        title: H3 size
+        description: The size of heading 3. Any CSS size, for example 1.37em.
+        type: variable-text
+        default: 1.37em
+    -
+        id: ml-h3-weight
+        title: H3 weight
+        description: How bold heading 3 is.
+        type: variable-number-slider
+        default: 600
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h4
+        title: Heading 4
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h4-color
+        title: H4 colour
+        description: The colour of heading 4.
+        type: variable-themed-color
+        format: hex
+        default-light: '#1c1d21'
+        default-dark: '#f4f6f9'
+    -
+        id: ml-h4-size
+        title: H4 size
+        description: The size of heading 4. Any CSS size, for example 1.25em.
+        type: variable-text
+        default: 1.25em
+    -
+        id: ml-h4-weight
+        title: H4 weight
+        description: How bold heading 4 is.
+        type: variable-number-slider
+        default: 600
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h5
+        title: Heading 5
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h5-color
+        title: H5 colour
+        description: The colour of heading 5.
+        type: variable-themed-color
+        format: hex
+        default-light: '#5f646e'
+        default-dark: '#8a909c'
+    -
+        id: ml-h5-size
+        title: H5 size
+        description: The size of heading 5. Any CSS size, for example 1.12em.
+        type: variable-text
+        default: 1.12em
+    -
+        id: ml-h5-weight
+        title: H5 weight
+        description: How bold heading 5 is.
+        type: variable-number-slider
+        default: 600
+        min: 300
+        max: 800
+        step: 50
+    -
+        id: ml-sec-h6
+        title: Heading 6
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-h6-color
+        title: H6 colour
+        description: The colour of heading 6.
+        type: variable-themed-color
+        format: hex
+        default-light: '#5f646e'
+        default-dark: '#8a909c'
+    -
+        id: ml-h6-size
+        title: H6 size
+        description: The size of heading 6. Any CSS size, for example 1.12em.
+        type: variable-text
+        default: 1.12em
+    -
+        id: ml-h6-weight
+        title: H6 weight
+        description: How bold heading 6 is.
+        type: variable-number-slider
+        default: 600
+        min: 300
+        max: 800
+        step: 50
+    -

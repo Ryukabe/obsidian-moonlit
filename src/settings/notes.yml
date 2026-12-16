@@ -1,0 +1,25 @@
+        id: ml-sec-notes
+        title: Notes and images
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-line-width
+        title: Readable line width
+        description: The widest the note text gets when readable line length is on. Obsidian's own value is 700.
+        type: variable-number-slider
+        default: 700
+        min: 500
+        max: 1200
+        step: 20
+        format: px
+    -
+        id: ml-image-radius
+        title: Image corner radius
+        description: How round the corners of images are.
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 24
+        step: 1
+        format: px

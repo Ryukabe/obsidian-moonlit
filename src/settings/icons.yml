@@ -1,0 +1,36 @@
+        id: ml-sec-icons
+        title: Icons
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-folder-icons
+        title: Icon style
+        description: The style of the folder icons and of all the other icons. Changing it changes every icon together, so the theme stays consistent.
+        type: class-select
+        allowEmpty: false
+        default: ml-folder-duotone
+        options:
+            -
+                label: Duotone
+                value: ml-folder-duotone
+            -
+                label: Outline
+                value: ml-folder-outline
+            -
+                label: Filled
+                value: ml-folder-filled
+            -
+                label: Arrows (Obsidian default)
+                value: ml-folder-arrows
+    -
+        id: ml-icon-tint
+        title: Icon tint strength
+        description: How strong the soft tint inside duotone icons is.
+        type: variable-number-slider
+        default: 20
+        min: 0
+        max: 60
+        step: 5
+        format: '%'
+    -

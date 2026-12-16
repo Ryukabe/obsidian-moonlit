@@ -1,0 +1,67 @@
+        id: ml-sec-props
+        title: Properties
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-props-style
+        title: Properties style
+        description: Card puts the properties in a soft rounded box. Plain is Obsidian's layout, tidied. Compact uses smaller text and tighter rows.
+        type: class-select
+        allowEmpty: false
+        default: ml-props-card
+        options:
+            -
+                label: Plain
+                value: ml-props-plain
+            -
+                label: Card
+                value: ml-props-card
+            -
+                label: Compact
+                value: ml-props-compact
+    -
+        id: ml-props-gap
+        title: Space below properties
+        description: The gap between the properties and the start of the note.
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 48
+        step: 2
+        format: px
+    -
+        id: ml-props-label-w
+        title: Property name width
+        description: How wide the column of property names is.
+        type: variable-number-slider
+        default: 120
+        min: 80
+        max: 220
+        step: 10
+        format: px
+    -
+        id: ml-props-show-icons
+        title: Show property icons
+        description: The small icon in front of each property name is hidden by default. Turn this on to show it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-dividers
+        title: Lines between properties
+        description: Adds a faint line between each property row.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-show-add
+        title: Show "Add property" button
+        description: The "+ Add property" button under the properties is hidden by default (you can still add properties from the command palette). Turn this on to show it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-hide-title
+        title: Hide the Properties title and fold arrow
+        description: Hides the "Properties" heading and its fold arrow, so the properties always stay open. Unfold them first if they are folded.
+        type: class-toggle
+        default: false
+    -

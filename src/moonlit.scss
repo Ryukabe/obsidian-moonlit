@@ -1,0 +1,14 @@
+// Moonlit - entry point.
+// Sass emits CSS in @use order: core -> components -> modules -> styles.
+
+// Core: palette, Obsidian variable mapping, surfaces, icons, shared Sass tools
+@use 'core';
+
+// Components: reusable UI controls and shared motion
+@use 'components';
+
+// Modules: feature areas
+@use 'modules';
+
+// Styles: alternative looks switched by Style Settings
+@use 'styles';

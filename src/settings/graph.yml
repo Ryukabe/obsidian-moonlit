@@ -1,0 +1,52 @@
+        id: ml-sec-graph
+        title: Graph view
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-graph-note
+        title: Note colour
+        description: The dots for your notes.
+        type: variable-themed-color
+        format: hex
+        default-light: '#2f7fc4'
+        default-dark: '#61afef'
+    -
+        id: ml-graph-tag
+        title: Tag colour
+        description: The dots for tags (when the graph shows tags).
+        type: variable-themed-color
+        format: hex
+        default-light: '#5b8c3a'
+        default-dark: '#98c379'
+    -
+        id: ml-graph-attachment
+        title: Attachment colour
+        description: The dots for attachments (when the graph shows attachments).
+        type: variable-themed-color
+        format: hex
+        default-light: '#c46a2c'
+        default-dark: '#e49567'
+    -
+        id: ml-graph-unresolved
+        title: Unresolved link colour
+        description: The dots for links to notes that do not exist yet.
+        type: variable-themed-color
+        format: hex
+        default-light: '#8a8f99'
+        default-dark: '#5f6470'
+    -
+        id: ml-graph-focus
+        title: Highlighted note colour
+        description: The note under your pointer, the note you have open, and the notes linked to it. Moonlight by default.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-graph-halo
+        title: Halo while hovering the graph
+        description: A soft moonlit haze over the whole graph while your pointer is over it. It cannot glow one node on its own (the graph is drawn on a canvas), and it can slow very large graphs a little. Uses the Glow strength setting.
+        type: class-toggle
+        default: false
+    -

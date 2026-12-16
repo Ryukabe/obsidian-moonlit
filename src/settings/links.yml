@@ -1,0 +1,56 @@
+        id: ml-sec-links
+        title: Links
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-link-color
+        title: Internal link colour
+        description: The colour of links to other notes.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-ilink-style
+        title: Internal link underline
+        description: Whether links to other notes are underlined.
+        type: class-select
+        allowEmpty: false
+        default: ml-ilink-none
+        options:
+            -
+                label: None
+                value: ml-ilink-none
+            -
+                label: On hover
+                value: ml-ilink-hover
+            -
+                label: Always
+                value: ml-ilink-always
+    -
+        id: ml-ext-link-color
+        title: External link colour
+        description: The colour of links to websites.
+        type: variable-themed-color
+        format: hex
+        default-light: '#2a8590'
+        default-dark: '#56b6c2'
+    -
+        id: ml-xlink-style
+        title: External link underline
+        description: Whether links to websites are underlined.
+        type: class-select
+        allowEmpty: false
+        default: ml-xlink-faint
+        options:
+            -
+                label: Faint
+                value: ml-xlink-faint
+            -
+                label: Always
+                value: ml-xlink-always
+            -
+                label: None
+                value: ml-xlink-none
+    -

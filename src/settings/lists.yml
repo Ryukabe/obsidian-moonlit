@@ -1,0 +1,69 @@
+        id: ml-sec-lists
+        title: Lists and tasks
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-bullet-color
+        title: List bullet colour
+        description: The colour of bullets and numbers.
+        type: variable-themed-color
+        format: hex
+        default-light: '#5f646e'
+        default-dark: '#8a909c'
+    -
+        id: ml-list-spacing
+        title: List spacing
+        description: The space between list items. Any CSS size, for example 0.175em.
+        type: variable-text
+        default: 0.175em
+    -
+        id: ml-checkbox-color
+        title: Checkbox colour
+        description: The colour of ticked checkboxes.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6b665e'
+        default-dark: '#e0ddd8'
+    -
+        id: ml-checkbox-shape
+        title: Checkbox shape
+        description: The shape of task checkboxes.
+        type: class-select
+        allowEmpty: false
+        default: ml-cb-circle
+        options:
+            -
+                label: Circle
+                value: ml-cb-circle
+            -
+                label: Rounded
+                value: ml-cb-rounded
+            -
+                label: Square
+                value: ml-cb-square
+    -
+        id: ml-no-strike
+        title: Disable checkbox strikethrough
+        description: Finished tasks are not crossed out.
+        type: class-toggle
+        default: false
+    -
+        id: ml-guide-width
+        title: Indentation guide thickness
+        description: The vertical lines beside nested lists in notes. Set 0 to hide them.
+        type: variable-number-slider
+        default: 1
+        min: 0
+        max: 3
+        step: 1
+        format: px
+    -
+        id: ml-guide-color
+        title: Indentation guide colour
+        description: The colour of those lines.
+        type: variable-themed-color
+        format: hex
+        default-light: '#d3d0ca'
+        default-dark: '#272a30'
+    -

@@ -1,0 +1,9 @@
+/* @settings
+name: Moonlit
+id: ml
+settings:
+    -
+        id: ml-about
+        title: Moonlit
+        description: A dark theme with a softly glowing moon. Click a section to open it. Everything has a sensible default, so you only need to change what you want.
+        type: info-text
