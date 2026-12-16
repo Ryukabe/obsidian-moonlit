@@ -1,0 +1,9 @@
+// Selected item option: Match selected colour to folder colour.
+// Style Settings ids: ml-sel-match.
+
+body.ml-sel-match {
+  .nav-file-title,
+  .nav-folder-title {
+    --ml-sel-color: var(--ml-folder-color, var(--ml-accent));
+  }
+}

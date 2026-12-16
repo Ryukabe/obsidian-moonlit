@@ -1,0 +1,9 @@
+// External links style: Solid underline always.
+// Style Settings ids: ml-xlink-style (ml-xlink-always).
+
+body.ml-xlink-always {
+  .markdown-rendered a.external-link,
+  .markdown-source-view.mod-cm6 .cm-link .cm-underline {
+    text-decoration-color: currentColor;
+  }
+}

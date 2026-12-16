@@ -1,0 +1,6 @@
+// Callout style choices and single-colour override.
+@use 'one-colour';  // single accent/custom colour for all callouts
+@use 'soft';        // default soft tinted box
+@use 'outline';     // thin coloured outline
+@use 'bar';         // soft tint with left accent bar
+@use 'flat';        // no box, title and text only

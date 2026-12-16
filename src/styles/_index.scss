@@ -1,0 +1,10 @@
+// Styles: alternative looks switched by Style Settings (one file per choice).
+@use 'headings';        // heading accent bar, fade underline, plain
+@use 'tags';            // outline, plain, square tag styles
+@use 'quotes';          // classic bar and soft card blockquotes
+@use 'callouts';        // one-colour, soft, outline, bar, flat callouts
+@use 'code';            // outline, sharp corners, nowrap code blocks
+@use 'links';           // internal and external link underline choices
+@use 'checkboxes';      // rounded, square, no-strike checkboxes
+@use 'folder-colours';  // folder colour cycle, icon, name, row tint
+@use 'selected-item';   // match-folder, accent card, glowing dot

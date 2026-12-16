@@ -1,0 +1,10 @@
+// Folder colour style: Soft row tint.
+// Style Settings ids: ml-folder-colors (ml-fcolor-tint), ml-ftint.
+
+body.ml-fcolor-tint .nav-folder-title {
+  background-color: color-mix(in srgb, var(--ml-folder-color, transparent) var(--ml-ftint, 9%), transparent);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ml-folder-color, transparent) calc(var(--ml-ftint, 9%) + 7%), transparent);
+  }
+}

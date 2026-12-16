@@ -1,0 +1,20 @@
+// Blockquote style: Soft card (tinted background with no vertical bar).
+// Style Settings ids: ml-bq-style (ml-bq-soft).
+
+body.ml-bq-soft {
+  .markdown-rendered blockquote {
+    padding-inline-start: 18px;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+    padding-inline-start: 18px !important;
+
+    &::before {
+      display: none;
+    }
+  }
+}

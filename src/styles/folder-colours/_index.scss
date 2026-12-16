@@ -1,0 +1,5 @@
+// Folder colour choices (Off is the default).
+@use 'cycle';  // assigns palette colours to folders and controls sub-folder inheritance
+@use 'icon';   // coloured folder icons
+@use 'name';   // coloured folder names
+@use 'tint';   // soft tinted folder rows

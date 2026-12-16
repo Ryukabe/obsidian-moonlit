@@ -1,0 +1,10 @@
+// Headings style: Fade underline for H1 and H2.
+// Style Settings ids: ml-heading-style (ml-h-fade).
+
+body.ml-h-fade {
+  .markdown-rendered :is(h1, h2),
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) {
+    padding-bottom: 0.3em;
+    background: linear-gradient(90deg, color-mix(in srgb, currentColor 55%, transparent), transparent 85%) bottom / 100% 1px no-repeat;
+  }
+}

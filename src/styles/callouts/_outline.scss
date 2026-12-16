@@ -1,0 +1,11 @@
+// Callout style: Outline — thin coloured border, no fill.
+// Style Settings ids: ml-callout-style (ml-callout-outline).
+
+@use '../../core/tools' as t;
+
+body.ml-callout-outline :is(#{t.$ml-callout}) {
+  background-color: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--ml-callout-c) 55%, transparent) !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+}

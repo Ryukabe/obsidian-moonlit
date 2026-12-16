@@ -1,0 +1,12 @@
+// Code block option: Horizontal scroll instead of wrapping long lines.
+// Style Settings ids: ml-code-nowrap.
+
+body.ml-code-nowrap {
+  .markdown-rendered pre,
+  .markdown-rendered pre code,
+  .markdown-source-view.mod-cm6 .cm-preview-code-block pre,
+  .markdown-source-view.mod-cm6 .cm-preview-code-block pre code {
+    white-space: pre;
+    overflow-x: auto;
+  }
+}

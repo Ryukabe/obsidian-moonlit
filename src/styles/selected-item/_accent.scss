@@ -1,0 +1,14 @@
+// Selected item style: Accent (solid card in the selected colour).
+// Style Settings ids: ml-sel-style (ml-sel-accent).
+
+body.ml-sel-accent {
+  .nav-file-title.is-active,
+  .nav-folder-title.is-active {
+    background-color: var(--ml-sel-color);
+    color: var(--ml-bg);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-sel-color), var(--ml-fg) 14%);
+    }
+  }
+}

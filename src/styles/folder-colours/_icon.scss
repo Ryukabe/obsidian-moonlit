@@ -1,0 +1,21 @@
+// Folder colour style: Icon (also active for Icon and name and Soft row tint).
+// Style Settings ids: ml-folder-colors (ml-fcolor-icon, ml-fcolor-name, ml-fcolor-tint).
+
+body:is(.ml-fcolor-icon, .ml-fcolor-name, .ml-fcolor-tint) {
+  .nav-folder-title {
+    --ml-folder-icon: var(--ml-folder-color, var(--ml-fg-muted));
+
+    &:hover {
+      --ml-folder-icon: color-mix(in srgb, var(--ml-folder-color, var(--ml-fg-muted)), var(--ml-fg) 28%);
+    }
+  }
+
+  // Open folders keep their own colour too (instead of the plain accent colour)
+  .nav-folder:not(.is-collapsed) > .nav-folder-title:not(.is-collapsed) {
+    --ml-folder-icon: var(--ml-folder-color, var(--ml-accent));
+
+    &:hover {
+      --ml-folder-icon: color-mix(in srgb, var(--ml-folder-color, var(--ml-accent)), var(--ml-fg) 28%);
+    }
+  }
+}

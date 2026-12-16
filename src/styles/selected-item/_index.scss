@@ -1,0 +1,4 @@
+// Selected item style choices (Subtle is the default in modules/sidebar/selected-item).
+@use 'match';   // match active item colour to folder colour
+@use 'accent';  // solid accent card
+@use 'dot';     // small glowing dot

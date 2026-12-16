@@ -1,0 +1,10 @@
+// Tag style: Outline (transparent fill with border).
+// Style Settings ids: ml-tag-style (ml-tag-outline), ml-tag-border.
+
+body.ml-tag-outline {
+  --tag-background: transparent;
+  --tag-background-hover: color-mix(in srgb, var(--tag-color) 12%, transparent);
+  --tag-border-width: max(1px, var(--ml-tag-border, 0px));
+  --tag-border-color: color-mix(in srgb, var(--tag-color) 45%, transparent);
+  --tag-border-color-hover: var(--tag-color);
+}

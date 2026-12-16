@@ -1,0 +1,11 @@
+// Callout style: Soft tint (default) — filled, rounded box with no border.
+// Style Settings ids: ml-callout-style (default), ml-callout-tint.
+
+@use '../../core/tools' as t;
+
+body:not(.ml-callout-outline):not(.ml-callout-bar):not(.ml-callout-flat) :is(#{t.$ml-callout}) {
+  background-color: color-mix(in srgb, var(--ml-callout-c) calc(var(--ml-callout-tint, 14) * 1%), transparent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+}

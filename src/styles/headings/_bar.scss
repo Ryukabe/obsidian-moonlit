@@ -1,0 +1,98 @@
+// Headings style: Accent bar (default) beside H1 and H2, also acting as the fold toggle.
+// Style Settings ids: ml-heading-style (default), ml-h-bar-w, ml-h-bar-solid.
+
+body:not(.ml-h-plain):not(.ml-h-fade) {
+  .markdown-rendered :is(h1, h2) {
+    position: relative;
+    padding-inline-start: 16px;
+  }
+
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) {
+    position: relative;
+    padding-inline-start: 16px !important;
+  }
+
+  .markdown-rendered :is(h1, h2)::before,
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2)::before {
+    --ml-bar-c: var(--h1-color);
+    content: '';
+    position: absolute;
+    left: 0;
+    top: auto;
+    bottom: 0.08em;
+    height: 0.95em;
+    width: var(--ml-h-bar-w, 3px);
+    border-radius: 999px;
+    background: var(--ml-bar-c);
+    pointer-events: none;
+  }
+
+  .markdown-rendered h2::before,
+  .markdown-source-view.mod-cm6 .HyperMD-header-2::before {
+    --ml-bar-c: var(--h2-color);
+  }
+
+  // Fade (the default; "Solid accent bar" turns it off)
+  &:not(.ml-h-bar-solid) {
+    .markdown-rendered :is(h1, h2)::before,
+    .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2)::before {
+      background: linear-gradient(to bottom, var(--ml-bar-c), color-mix(in srgb, var(--ml-bar-c) 30%, transparent));
+    }
+  }
+
+  // The bar is also the fold toggle
+  .markdown-rendered :is(h1, h2) > .heading-collapse-indicator,
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) .cm-fold-indicator {
+    position: absolute !important;
+    left: 0 !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: 14px !important;
+    height: 1.3em !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .markdown-rendered :is(h1, h2) > .heading-collapse-indicator,
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) .cm-fold-indicator .collapse-indicator {
+    opacity: 0 !important;
+  }
+
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2) .cm-fold-indicator .collapse-indicator {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    cursor: pointer;
+  }
+
+  .markdown-rendered :is(h1, h2)::before,
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2)::before {
+    transform-origin: left center;
+    transition:
+      transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .markdown-rendered :is(h1, h2):has(> .heading-collapse-indicator:hover)::before,
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2):has(.cm-fold-indicator:hover)::before {
+    transform: scaleX(1.6);
+  }
+
+  .markdown-rendered :is(h1, h2):has(> .heading-collapse-indicator.is-collapsed)::before,
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2):has(.cm-fold-indicator .is-collapsed)::before {
+    transform: scaleY(0.45);
+    opacity: 0.55;
+  }
+
+  .markdown-rendered :is(h1, h2):has(> .heading-collapse-indicator.is-collapsed:hover)::before,
+  .markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2):has(.cm-fold-indicator:hover .is-collapsed)::before {
+    transform: scale(1.6, 0.45);
+    opacity: 0.8;
+  }
+}

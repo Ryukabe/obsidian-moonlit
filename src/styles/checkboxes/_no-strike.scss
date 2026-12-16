@@ -1,0 +1,7 @@
+// Task list option: Remove strikethrough and dimming on completed tasks.
+// Style Settings ids: ml-no-strike.
+
+body.ml-no-strike {
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-normal);
+}

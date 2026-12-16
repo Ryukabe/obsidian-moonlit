@@ -1,0 +1,4 @@
+// Heading style choices: Accent bar (default), Fade underline, and Plain.
+@use 'fade';   // fading horizontal underline under H1 and H2
+@use 'bar';    // vertical accent bar and fold toggle beside H1 and H2
+@use 'plain';  // plain Obsidian headings (disables accent bar)

@@ -1,0 +1,4 @@
+// Checkbox shape and completed-task style choices (Circle is the default in modules/notes/lists).
+@use 'rounded';    // rounded square checkboxes
+@use 'square';     // square checkboxes
+@use 'no-strike';  // keep completed tasks normal instead of struck through

@@ -1,0 +1,4 @@
+// Code block style choices (Soft is the default in modules/notes/code).
+@use 'outline';  // outlined code blocks
+@use 'sharp';    // sharp 3px corner radius
+@use 'nowrap';   // horizontal scrolling instead of line wrapping

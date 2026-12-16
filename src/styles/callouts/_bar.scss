@@ -1,0 +1,13 @@
+// Callout style: Side bar — soft fill with a solid coloured bar on the left.
+// Style Settings ids: ml-callout-style (ml-callout-bar), ml-callout-tint.
+
+@use '../../core/tools' as t;
+
+body.ml-callout-bar :is(#{t.$ml-callout}) {
+  background-color: color-mix(in srgb, var(--ml-callout-c) calc(var(--ml-callout-tint, 14) * 1%), transparent) !important;
+  border: 0 !important;
+  border-inline-start: 4px solid var(--ml-callout-c) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+}

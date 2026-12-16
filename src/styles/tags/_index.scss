@@ -1,0 +1,4 @@
+// Tag style choices (Pill is the default in modules/notes/tags).
+@use 'outline';  // outlined tag pills
+@use 'plain';    // plain text tags
+@use 'square';   // square-cornered tags

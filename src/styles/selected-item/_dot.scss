@@ -1,0 +1,23 @@
+// Selected item style: Dot (no card, small glowing dot beside the active file).
+// Style Settings ids: ml-sel-style (ml-sel-dot).
+
+body.ml-sel-dot {
+  .nav-file-title.is-active,
+  .nav-folder-title.is-active {
+    background-color: transparent;
+  }
+
+  .nav-file-title.is-active::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--ml-sel-color);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--ml-sel-color) 65%, transparent);
+    pointer-events: none;
+  }
+}

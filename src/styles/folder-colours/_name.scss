@@ -1,0 +1,7 @@
+// Folder colour style: Icon and name.
+// Style Settings ids: ml-folder-colors (ml-fcolor-name).
+
+body.ml-fcolor-name .nav-folder-title .nav-folder-title-content {
+  color: color-mix(in srgb, var(--ml-folder-color, currentColor) 82%, var(--ml-fg));
+  transition: color 0.2s ease;
+}

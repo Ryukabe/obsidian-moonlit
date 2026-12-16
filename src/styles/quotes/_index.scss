@@ -1,0 +1,3 @@
+// Blockquote style choices (Card with bar is the default in modules/notes/quotes).
+@use 'bar';   // classic left border bar without card fill
+@use 'soft';  // soft tinted card without left bar

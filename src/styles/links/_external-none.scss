@@ -1,0 +1,9 @@
+// External links style: No underline.
+// Style Settings ids: ml-xlink-style (ml-xlink-none).
+
+body.ml-xlink-none {
+  .markdown-rendered a.external-link,
+  .markdown-source-view.mod-cm6 .cm-link .cm-underline {
+    text-decoration: none;
+  }
+}

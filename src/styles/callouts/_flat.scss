@@ -1,0 +1,13 @@
+// Callout style: Flat — no box or background, just the coloured title and text.
+// Style Settings ids: ml-callout-style (ml-callout-flat).
+
+@use '../../core/tools' as t;
+
+body.ml-callout-flat :is(#{t.$ml-callout}) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+  mix-blend-mode: normal !important;
+}

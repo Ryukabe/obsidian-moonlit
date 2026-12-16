@@ -1,0 +1,10 @@
+// Code block style: Outline (transparent background with border).
+// Style Settings ids: ml-code-style (ml-code-outline).
+
+body.ml-code-outline {
+  .markdown-rendered pre,
+  .markdown-source-view.mod-cm6 .cm-preview-code-block pre {
+    background: transparent;
+    border: 1px solid var(--ml-border);
+  }
+}

@@ -1,0 +1,11 @@
+// Internal links style: Always underlined.
+// Style Settings ids: ml-ilink-style (ml-ilink-always).
+
+body.ml-ilink-always {
+  .markdown-rendered a.internal-link,
+  .markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline {
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent) !important;
+    text-underline-offset: 3px;
+  }
+}

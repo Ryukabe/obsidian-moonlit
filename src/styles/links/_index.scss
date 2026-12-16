@@ -1,0 +1,5 @@
+// Link underline style choices (defaults live in modules/notes/links).
+@use 'internal-hover';   // internal links underlined on hover
+@use 'internal-always';  // internal links always underlined
+@use 'external-always';  // external links solid underline
+@use 'external-none';    // external links without underline

@@ -1,0 +1,27 @@
+// Blockquote style: Classic bar (no card background, standard left border).
+// Style Settings ids: ml-bq-style (ml-bq-bar).
+
+body.ml-bq-bar {
+  --blockquote-border-thickness: 3px;
+  --blockquote-background-color: transparent;
+
+  .markdown-rendered blockquote {
+    padding: 0 0 0 16px;
+    border-radius: 0;
+    background: none;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+    background-color: transparent;
+    border-radius: 0 !important;
+    padding-block: 0 !important;
+
+    &::before {
+      display: none;
+    }
+  }
+}

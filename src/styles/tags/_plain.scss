@@ -1,0 +1,9 @@
+// Tag style: Plain text (no pill background or border).
+// Style Settings ids: ml-tag-style (ml-tag-plain).
+
+body.ml-tag-plain {
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 0px;
+  --tag-padding-x: 0;
+}

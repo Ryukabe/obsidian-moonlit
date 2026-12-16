@@ -1,0 +1,13 @@
+// Callout option: Use one colour for all callouts.
+// Style Settings ids: ml-callout-one, ml-callout-color.
+
+@use '../../core/tools' as t;
+
+body.ml-callout-one :is(#{t.$ml-callout}) {
+  --ml-callout-c: var(--ml-callout-color, var(--ml-accent));
+
+  .callout-title,
+  .callout-icon {
+    color: var(--ml-callout-c);
+  }
+}

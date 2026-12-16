@@ -1,0 +1,10 @@
+// Internal links style: Underline on hover.
+// Style Settings ids: ml-ilink-style (ml-ilink-hover).
+
+body.ml-ilink-hover {
+  .markdown-rendered a.internal-link:hover,
+  .markdown-source-view.mod-cm6 .cm-hmd-internal-link:hover .cm-underline {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+}

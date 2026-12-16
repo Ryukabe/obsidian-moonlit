@@ -1,0 +1,24 @@
+// Folder colour cycle: assigns palette colours in order and inherits parent colour by default.
+// Style Settings ids: ml-fcolor-cycle.
+
+@use 'sass:list';
+@use '../../core/tools' as t;
+
+$ml-count: list.length(t.$ml-folder-colors);
+
+// Hand each folder its colour (and the same colour as r, g, b for tints)
+@for $i from 1 through $ml-count {
+  $name: list.nth(t.$ml-folder-colors, $i);
+
+  .nav-folder:not(.mod-root):nth-child(#{$ml-count}n + #{$i} of .nav-folder) {
+    --ml-folder-color: var(--ml-#{$name});
+    --ml-folder-color-rgb: var(--ml-#{$name}-rgb);
+  }
+}
+
+// Sub-folders (their path contains a "/") take their parent's colour, unless the
+// "Colour sub-folders separately" switch is on.
+body:not(.ml-fcolor-cycle) .nav-folder:has(> .nav-folder-title[data-path*='/']) {
+  --ml-folder-color: inherit;
+  --ml-folder-color-rgb: inherit;
+}
