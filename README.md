@@ -63,8 +63,10 @@ npm run dev            # watch src/ and rebuild on every change
 npm run build          # one-off build
 ```
 
-Source lives in `src/scss/`, and the Style Settings definitions are in `src/style-settings.css`. The
-build writes `theme.css` (minified, used by Obsidian) and `ml.css` (the same, readable).
+Source lives in `src/` (`src/moonlit.scss` is the entry point across `core/`, `components/`,
+`modules/` and `styles/`, and Style Settings fragments live in `src/settings/`). See
+[src/README.md](src/README.md) for the folder map. The build writes `theme.css` (minified, used by
+Obsidian) and `ml.css` (the same, readable).
 
 To release: set the version in `manifest.json` and `versions.json`, commit, then push a tag with the same
 number (for example `git tag -a 1.0.1 -m "1.0.1"` and `git push origin 1.0.1`). A GitHub Action builds
