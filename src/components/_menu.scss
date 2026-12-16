@@ -1,0 +1,76 @@
+// Menus (context menu, editor menu, submenus, vault changer base) and hotkey chips.
+// Style Settings ids: none.
+
+.menu {
+  padding: 6px;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: var(--ml-pop-radius);
+  box-shadow: var(--ml-pop-shadow);
+  transform-origin: top left;
+  animation: ml-pop-in 0.12s ease-out both;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ml-fg);
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+
+  // One highlight: Obsidian marks the hovered / keyboard row as .selected
+  &:hover,
+  &.selected:not(.is-disabled):not(.mod-disabled) {
+    background-color: var(--ml-pop-row);
+  }
+
+  &.mod-disabled,
+  &.is-disabled {
+    color: var(--ml-fg-muted);
+    opacity: 0.55;
+  }
+
+  &.mod-warning {
+    color: var(--ml-red);
+
+    &:hover,
+    &.selected {
+      background-color: color-mix(in srgb, var(--ml-red) 14%, transparent);
+    }
+  }
+}
+
+.menu-item-icon {
+  color: var(--ml-fg-muted);
+  transition: color 0.12s ease;
+}
+
+.menu-item:hover .menu-item-icon,
+.menu-item.selected .menu-item-icon {
+  color: var(--ml-fg);
+}
+
+.menu-separator {
+  height: 1px;
+  margin: 6px 4px;
+  border: 0;
+  background-color: color-mix(in srgb, var(--ml-border) 75%, transparent);
+}
+
+// Key hints as small chips (menus, command palette, suggestions)
+.menu-item-hotkey,
+.suggestion-hotkey {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ml-fg-muted);
+}

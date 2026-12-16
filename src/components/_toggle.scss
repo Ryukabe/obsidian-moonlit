@@ -1,0 +1,62 @@
+// Toggles: 34x18 pill track with 14px thumb, moonlight accent when enabled.
+// Style Settings ids: none (glow on .is-enabled is in modules/glow).
+
+body.theme-dark,
+body.theme-light {
+  --toggle-width: 34px;
+  --toggle-border-width: 2px;
+  --toggle-radius: 999px;
+  --toggle-thumb-height: 14px;
+  --toggle-thumb-width: 14px;
+  --toggle-thumb-radius: 999px;
+  --toggle-thumb-color: var(--ml-fg-muted);
+  --toggle-s-width: 34px;
+  --toggle-s-border-width: 2px;
+  --toggle-s-thumb-height: 14px;
+  --toggle-s-thumb-width: 14px;
+}
+
+.checkbox-container {
+  background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 8%);
+  // Track colour and thumb slide share one duration and curve (they used to differ, which
+  // made the toggle feel laggy). The thumb's slide is listed here because setting a
+  // transition replaces Obsidian's own.
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 14%);
+  }
+
+  &::after,
+  &.is-enabled::after {
+    transition:
+      transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.18s ease !important;
+  }
+
+  // No stretch when pressed: Obsidian widens the thumb while the button is held, which then
+  // snaps back and reads as a bounce.
+  &:active::after,
+  &.is-enabled:active::after {
+    width: var(--toggle-thumb-width) !important;
+    height: var(--toggle-thumb-height) !important;
+  }
+
+  &::after {
+    background-color: var(--ml-fg-muted);
+  }
+
+  &.is-enabled {
+    background-color: var(--ml-accent);
+
+    &::after {
+      background-color: var(--ml-bg);
+    }
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-accent), var(--ml-fg) 15%);
+    }
+  }
+}

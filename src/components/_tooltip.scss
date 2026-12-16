@@ -1,0 +1,30 @@
+// Tooltips: content-sized wrapping box with soft popout surface.
+// Style Settings ids: none.
+
+.tooltip {
+  width: max-content !important;
+  min-width: min-content !important;
+  max-width: min(360px, 90vw) !important;
+  height: auto !important;
+  padding: 4px 9px;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow: visible;
+  text-overflow: clip;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px color-mix(in srgb, #000 40%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--ml-fg);
+  transform-origin: center;
+  animation: ml-tip-in 0.1s ease-out both;
+
+  .tooltip-arrow {
+    display: none;
+  }
+}

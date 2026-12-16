@@ -1,0 +1,13 @@
+// Checkboxes: colour transitions and left-to-right check-mark draw animation.
+// Style Settings ids: ml-checkbox-shape (in styles/checkboxes), ml-glow-off (in modules/glow).
+
+input[type='checkbox'] {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:checked::after {
+    animation: ml-check-draw 0.16s ease-out both;
+  }
+}

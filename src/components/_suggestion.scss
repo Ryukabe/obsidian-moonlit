@@ -1,0 +1,30 @@
+// Suggestions (slash menu, [[link]] suggestions, search suggestions).
+// Style Settings ids: none.
+
+.suggestion-container {
+  padding: 6px;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: var(--ml-pop-radius);
+  box-shadow: var(--ml-pop-shadow);
+  transform-origin: top left;
+  animation: ml-pop-in 0.12s ease-out both;
+}
+
+.suggestion-item {
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ml-fg);
+  transition: background-color 0.12s ease;
+
+  &:hover,
+  &.is-selected {
+    background-color: var(--ml-pop-row);
+  }
+
+  .suggestion-note,
+  .suggestion-flair {
+    color: var(--ml-fg-muted);
+  }
+}

@@ -1,0 +1,58 @@
+// Sliders: thick tinted track with thin accent thumb and clipped fill shadow.
+// Style Settings ids: none.
+
+$ml-slider-fill: color-mix(in srgb, var(--ml-accent) 38%, var(--ml-elevated-bg));
+$ml-slider-track: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 10%);
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  outline: none;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: 10px;
+    border: 0;
+    border-radius: 999px;
+    background: $ml-slider-track;
+    overflow: hidden;
+    transition: background-color 0.15s ease;
+  }
+
+  &::-webkit-slider-thumb,
+  &:hover::-webkit-slider-thumb,
+  &:focus::-webkit-slider-thumb,
+  &:active::-webkit-slider-thumb,
+  &::-webkit-slider-thumb:hover,
+  &::-webkit-slider-thumb:active {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 4px;
+    height: 10px;
+    min-height: 10px;
+    max-height: 10px;
+    position: relative;
+    top: 0 !important;
+    margin: 0 !important;
+    translate: none !important;
+    border: 0 !important;
+    border-radius: 2px;
+    background: var(--ml-accent) !important;
+    transform: none !important;
+    box-shadow: -400px 0 0 400px $ml-slider-fill !important;
+    transition: background-color 0.15s ease;
+  }
+
+  &:hover::-webkit-slider-runnable-track {
+    background: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 14%);
+  }
+
+  &:hover::-webkit-slider-thumb,
+  &:active::-webkit-slider-thumb {
+    background: var(--ml-fg) !important;
+  }
+}

@@ -1,0 +1,31 @@
+// Search bar and search suggestion dropdown.
+// Style Settings ids: ml-glow-off (focused glow in modules/glow).
+
+.search-input-container {
+  --input-radius: 10px;
+
+  input[type='search'],
+  input {
+    border-radius: 10px;
+    transition:
+      box-shadow 0.15s ease,
+      border-color 0.15s ease;
+
+    // Soft accent ring instead of Obsidian's hard grey outline
+    &:focus,
+    &:focus-visible {
+      border-color: color-mix(in srgb, var(--ml-accent) 40%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ml-accent) 16%, transparent);
+      outline: none;
+    }
+  }
+}
+
+// The suggestion box under the search bar uses the same softly rounded shape
+.suggestion-container.mod-search-suggestion {
+  border-radius: 10px;
+
+  .suggestion-item {
+    border-radius: 6px;
+  }
+}

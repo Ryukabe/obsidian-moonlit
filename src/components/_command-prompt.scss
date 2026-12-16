@@ -1,0 +1,106 @@
+// Command palette and quick switcher (.prompt).
+// Style Settings ids: none.
+
+// One calm surface: the search field has no box, no outline and no lighter fill of its own.
+// Selectors start at .prompt and use !important on purpose, so Obsidian's own input styles can never win.
+.prompt {
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px color-mix(in srgb, #000 45%, transparent);
+  animation: ml-pop-in 0.14s ease-out both;
+
+  .prompt-input-container {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--ml-border) 70%, transparent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .prompt-input-container input.prompt-input,
+  .prompt-input-container .prompt-input:focus,
+  .prompt-input-container .prompt-input:focus-visible,
+  .prompt-input-container .prompt-input:hover {
+    height: 52px;
+    padding: 0 48px 0 18px;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-size: 15px;
+    color: var(--ml-fg);
+  }
+
+  .prompt-input-container .prompt-input::placeholder {
+    color: var(--ml-fg-muted);
+  }
+
+  // The clear (x) button: a quiet round button instead of a bright filled circle
+  .prompt-input-container .search-input-clear-button,
+  .prompt-input-container .prompt-input-cta {
+    inset-inline-end: 14px;
+    background-color: color-mix(in srgb, var(--ml-fg) 10%, transparent);
+    color: var(--ml-fg-muted);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-fg) 18%, transparent);
+      color: var(--ml-fg);
+    }
+  }
+
+  .prompt-results {
+    padding: 6px;
+  }
+
+  .prompt-results .suggestion-item {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  // The letters that match what you typed
+  .suggestion-highlight {
+    background: transparent;
+    font-weight: 700;
+    color: var(--ml-accent);
+  }
+
+  // Key hints: each key combination is a small chip, the words are quiet
+  .prompt-instructions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px 18px;
+    padding: 9px 16px;
+    background: transparent !important;
+    border-top: 1px solid color-mix(in srgb, var(--ml-border) 70%, transparent);
+    font-size: 12px;
+    color: var(--ml-fg-muted);
+  }
+
+  .prompt-instruction {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .prompt-instruction-command {
+    padding: 1px 7px;
+    border-radius: 6px;
+    background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+    font-weight: 500;
+    color: var(--ml-fg-muted);
+  }
+}

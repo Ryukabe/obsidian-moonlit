@@ -1,0 +1,28 @@
+// Text boxes and dropdown surfaces inside settings and modal dialogs.
+// Style Settings ids: none.
+
+.modal-container {
+  select.dropdown,
+  .dropdown,
+  input[type='text'],
+  input[type='number'],
+  input[type='search'] {
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 4%);
+    box-shadow: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--ml-elevated-bg), var(--ml-fg) 9%);
+    }
+
+    &:focus,
+    &:focus-visible {
+      border-color: color-mix(in srgb, var(--ml-accent) 45%, transparent);
+      box-shadow: none;
+    }
+  }
+}

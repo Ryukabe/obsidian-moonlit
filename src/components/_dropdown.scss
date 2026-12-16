@@ -1,0 +1,167 @@
+// Dropdowns: chevron fallback on older engines and animated base-select picker on newer engines.
+// Style Settings ids: none.
+
+@use '../core/tools' as t;
+
+@supports not (appearance: base-select) {
+  // 1) Older engines: a plain chevron-down arrow, flipped to chevron-up while the list is open.
+  body select.dropdown,
+  body .dropdown {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-inline-end: 32px !important;
+    background-repeat: no-repeat !important;
+    background-position: right 11px center !important;
+    background-size: 12px !important;
+  }
+
+  body select.dropdown:not(:open),
+  body .dropdown:not(:open) {
+    background-image: t.ml-chevron('8a909c') !important;
+  }
+
+  body select.dropdown:open,
+  body .dropdown:open {
+    background-image: t.ml-chevron('8a909c', true) !important;
+  }
+
+  body.theme-light {
+    select.dropdown:not(:open),
+    .dropdown:not(:open) {
+      background-image: t.ml-chevron('5f646e') !important;
+    }
+
+    select.dropdown:open,
+    .dropdown:open {
+      background-image: t.ml-chevron('5f646e', true) !important;
+    }
+  }
+}
+
+// 2) Newer engines (customizable dropdowns): a rounded, animated list, and one chevron that
+//    turns smoothly upside down while the list is open.
+@supports (appearance: base-select) {
+  body select.dropdown {
+    appearance: base-select;
+    background-image: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-sizing: border-box;
+    height: 30px;
+    min-inline-size: 112px;
+    padding: 0 10px 0 12px !important;
+    line-height: 1;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  select.dropdown::picker-icon {
+    content: '';
+    flex: none;
+    display: block;
+    width: 12px;
+    height: 12px;
+    background-color: var(--ml-fg-muted);
+    -webkit-mask: t.ml-chevron('000') center / contain no-repeat;
+    mask: t.ml-chevron('000') center / contain no-repeat;
+    transition: rotate 0.25s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+
+  select.dropdown:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select.dropdown::picker(select) {
+    appearance: base-select;
+    position-area: block-end span-inline-end;
+    position-try-order: normal;
+    position-try-fallbacks: flip-block;
+    min-inline-size: anchor-size(inline);
+    box-sizing: border-box;
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid color-mix(in srgb, var(--ml-border) 80%, transparent);
+    border-radius: 12px;
+    background-color: var(--ml-elevated-bg);
+    color: var(--ml-fg);
+    box-shadow: 0 10px 28px color-mix(in srgb, #000 45%, transparent);
+    // Opening and closing animation: a gentle fade, drop and grow
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    transition:
+      opacity 0.22s ease,
+      transform 0.26s cubic-bezier(0.2, 0.9, 0.25, 1),
+      overlay 0.26s allow-discrete,
+      display 0.26s allow-discrete;
+  }
+
+  select.dropdown::picker(select):popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    select.dropdown::picker(select):popover-open {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+    }
+  }
+
+  select.dropdown:open option {
+    animation: ml-dd-item 0.28s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  }
+
+  @for $i from 1 through 10 {
+    select.dropdown:open option:nth-child(#{$i}) {
+      animation-delay: calc(#{$i - 1} * 28ms);
+    }
+  }
+
+  // One highlight only: the row under the pointer (or the keyboard-focused row) gets the soft
+  // fill. The selected row never gets a fill; it gets accent text and a check mark instead.
+  select.dropdown option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent !important;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ml-fg);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: color-mix(in srgb, var(--ml-accent) 10%, transparent) !important;
+    }
+
+    &:checked {
+      color: var(--ml-accent);
+    }
+
+    &::checkmark {
+      content: '';
+      order: 2;
+      margin-inline-start: auto;
+      width: 14px;
+      height: 14px;
+      background-color: var(--ml-accent);
+      -webkit-mask: t.ml-check() center / contain no-repeat;
+      mask: t.ml-check() center / contain no-repeat;
+    }
+  }
+
+  // While the pointer is over a row, no other row (such as the selected or focused one)
+  // keeps a fill, so there is never a second card.
+  select.dropdown:open:has(option:hover) option:not(:hover) {
+    background-color: transparent !important;
+  }
+}
