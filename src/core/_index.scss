@@ -1,0 +1,6 @@
+// Core: foundational palette, Obsidian variable mapping, surfaces, icons, and Sass tools.
+@use 'tools';      // shared Sass functions and maps
+@use 'palette';    // dark and light colour palettes and -rgb twins
+@use 'mapping';    // palette mapped onto Obsidian CSS variables
+@use 'surfaces';   // black, deep, and slate surface layouts and borders
+@use 'icons';      // unified icon-style system

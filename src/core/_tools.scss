@@ -1,0 +1,90 @@
+// Shared Sass functions and maps used across components, modules and styles.
+// Style Settings ids: none (emits no CSS on its own).
+
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:math';
+@use 'sass:string';
+
+// A chevron drawn as an image (used for the arrow and, as a mask, for the animated arrow)
+@function ml-chevron($hex, $up: false) {
+  $d: 'M6 9l6 6 6-6';
+
+  @if $up {
+    $d: 'M6 15l6-6 6 6';
+  }
+
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23#{$hex}' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='#{$d}'/%3E%3C/svg%3E");
+}
+
+// A check mark drawn as an image (used as a mask)
+@function ml-check() {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+// Builds the stops of a smooth glow: strongest in the middle, easing to zero with a
+// zero slope at the edge, so there is no visible ring where the glow ends.
+@function ml-glow-stops($peak, $power, $start: 0, $steps: 30) {
+  $stops: ();
+  @for $i from 0 through $steps {
+    $t: math.div($i, $steps);
+    $s: math.max(0, math.div($t - $start, 1 - $start));
+    $a: math.div(math.round($peak * math.pow(1 - $s, $power) * 10000), 10000);
+    $stops: list.append($stops, string.unquote('rgba(var(--ml-accent-rgb), calc(#{$a} * var(--ml-moon-glow-k, 1))) #{math.div(math.round($t * 1000), 10)}%'), comma);
+  }
+  @return $stops;
+}
+
+// A colour with whole-number channels, so it is written out as a plain, ordinary colour
+@function plain($c) {
+  @return rgb(
+    math.round(color.channel($c, 'red', $space: rgb)),
+    math.round(color.channel($c, 'green', $space: rgb)),
+    math.round(color.channel($c, 'blue', $space: rgb))
+  );
+}
+
+// Where the empty-view moon is allowed to show
+$ml-moon-on: "body.theme-dark:not(.ml-shortcuts):not([class*='ml-scheme-'])";
+
+// Body selector while the vault changer menu is open
+$ml-vault-open: 'body:has(.workspace-drawer-vault-switcher.has-active-menu)';
+
+// Callout container selectors and type-to-palette colour map
+$ml-callout: '.callout, .markdown-rendered .callout, .markdown-source-view.mod-cm6 .callout';
+$ml-callout-types: (
+  'blue': ('note', 'default', 'info', 'todo'),
+  'cyan': ('abstract', 'summary', 'tldr', 'tip', 'hint', 'important'),
+  'green': ('success', 'check', 'done'),
+  'orange': ('question', 'help', 'faq', 'warning', 'caution', 'attention'),
+  'red': ('failure', 'fail', 'missing', 'danger', 'error', 'bug'),
+  'purple': ('example'),
+);
+
+// Folder colour cycle (any --ml-* colour name)
+$ml-folder-colors: blue, cyan, green, yellow, orange, red, pink, purple;
+
+// Dependent Style Settings options: disabled and annotated when `off` matches
+$ml-deps: (
+  (id: 'ml-icon-tint', off: 'body:is(.ml-folder-outline, .ml-folder-filled, .ml-folder-arrows)', hint: 'Duotone icon style only'),
+  (id: 'ml-sel-tint', off: 'body:is(.ml-sel-accent, .ml-sel-dot)', hint: 'Subtle selected item only'),
+  (id: 'ml-sel-match', off: 'body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint)', hint: 'Needs folder colours turned on'),
+  (id: 'ml-fcolor-cycle', off: 'body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint)', hint: 'Needs folder colours turned on'),
+  (id: 'ml-ftint', off: 'body:not(.ml-fcolor-tint)', hint: 'Tinted folder rows only'),
+  (id: 'ml-moon-px', off: 'body.ml-shortcuts', hint: 'Only while the moon is shown'),
+  (id: 'ml-moon-ypos', off: 'body.ml-shortcuts', hint: 'Only while the moon is shown'),
+  (id: 'ml-moon-glow', off: 'body.ml-shortcuts', hint: 'Only while the moon is shown'),
+  (id: 'ml-glow-strength', off: 'body.ml-glow-off', hint: 'Soft glow is disabled'),
+  (id: 'ml-graph-halo', off: 'body.ml-glow-off', hint: 'Soft glow is disabled'),
+  (id: 'ml-h-bar-w', off: 'body:is(.ml-h-plain, .ml-h-fade)', hint: 'Accent bar style only'),
+  (id: 'ml-h-bar-solid', off: 'body:is(.ml-h-plain, .ml-h-fade)', hint: 'Accent bar style only'),
+  (id: 'ml-tag-border', off: 'body.ml-tag-plain', hint: 'Not used by plain tags'),
+  (id: 'ml-tag-radius', off: 'body:is(.ml-tag-square, .ml-tag-plain)', hint: 'Pill and outline tags only'),
+  (id: 'ml-tag-tint', off: 'body:is(.ml-tag-outline, .ml-tag-plain)', hint: 'Pill and square tags only'),
+  (id: 'ml-bq-radius', off: 'body.ml-bq-bar', hint: 'Not used by the classic bar style'),
+  (id: 'ml-bq-tint', off: 'body.ml-bq-bar', hint: 'Not used by the classic bar style'),
+  (id: 'ml-callout-color', off: 'body:not(.ml-callout-one)', hint: 'Turn on "Use one colour for all callouts"'),
+  (id: 'ml-callout-tint', off: 'body:is(.ml-callout-outline, .ml-callout-flat)', hint: 'Soft tint and side bar only'),
+  (id: 'ml-callout-radius', off: 'body:is(.ml-callout-bar, .ml-callout-flat)', hint: 'Soft tint and outline only'),
+  (id: 'ml-code-radius', off: 'body.ml-code-sharp', hint: 'Not used by sharp corners')
+);
