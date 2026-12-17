@@ -1,0 +1,15 @@
+// Bases: rounded cards, faint table lines, pill toolbar buttons.
+body:not(.ml-default-bases) {
+  --bases-cards-background: var(--background-secondary);
+  --bases-cards-radius: 14px;
+  --bases-cards-shadow: none;
+  --bases-cards-shadow-hover: 0 0 0 1px var(--background-modifier-border-hover);
+  --bases-table-border-color: color-mix(in srgb, var(--ml-fg) 7%, transparent);
+  --bases-table-header-background: transparent;
+  --bases-table-header-color: var(--ml-fg-muted);
+  --bases-embed-border-radius: 14px;
+}
+
+body:not(.ml-default-bases) .bases-toolbar .text-icon-button {
+  border-radius: 999px;
+}

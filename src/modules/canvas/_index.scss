@@ -1,0 +1,38 @@
+// Canvas: quiet dot grid, rounded cards and toolbars.
+body:not(.ml-default-canvas) {
+  --canvas-background: var(--background-primary);
+  --canvas-dot-pattern: color-mix(in srgb, var(--ml-fg) 12%, transparent);
+}
+
+body:not(.ml-default-canvas) .canvas-wrapper {
+  .canvas-node-container {
+    border-radius: 14px;
+  }
+
+  .canvas-card-menu,
+  .canvas-menu,
+  .canvas-control-group {
+    background-color: var(--background-secondary);
+    border-radius: 12px;
+  }
+
+  // Not on .canvas-menu: its colour picker opens outside the bar and would be clipped.
+  .canvas-control-group {
+    overflow: hidden;
+  }
+
+  .canvas-control-item {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .canvas-control-item:hover {
+    background-color: var(--background-modifier-hover);
+  }
+}
+
+// Colour picker opens above the card toolbar, like tooltips and menus.
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-submenu {
+  top: auto;
+  bottom: calc(100% + 8px);
+}

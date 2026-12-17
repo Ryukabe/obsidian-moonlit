@@ -1,0 +1,24 @@
+        id: ml-sec-workspace
+        title: Tabs, Canvas and Bases
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-default-tabs
+        title: Use Obsidian's default tabs
+        description: Turns off Moonlit's pill-shaped editor tabs.
+        type: class-toggle
+        default: false
+    -
+        id: ml-default-canvas
+        title: Use Obsidian's default Canvas
+        description: Turns off Moonlit's Canvas styling.
+        type: class-toggle
+        default: false
+    -
+        id: ml-default-bases
+        title: Use Obsidian's default Bases
+        description: Turns off Moonlit's Bases styling.
+        type: class-toggle
+        default: false
+    -

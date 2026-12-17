@@ -1,0 +1,6 @@
+// Prefer Inter when it is available, without embedding it. Obsidian falls back
+// to its default font otherwise, and a font picked under Appearance still wins.
+body {
+  --font-interface-theme: 'Inter';
+  --font-text-theme: 'Inter';
+}

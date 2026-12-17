@@ -1,4 +1,4 @@
-/* Moonlit v1.0.0 - Ryukabe
+/* Moonlit v1.0.1 - Ryukabe
    MIT License. https://github.com/Ryukabe/Moonlit */
 /* @settings
 name: Moonlit
@@ -241,6 +241,30 @@ settings:
         max: 30
         step: 1
         format: '%'
+    -
+        id: ml-sec-workspace
+        title: Tabs, Canvas and Bases
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-default-tabs
+        title: Use Obsidian's default tabs
+        description: Turns off Moonlit's pill-shaped editor tabs.
+        type: class-toggle
+        default: false
+    -
+        id: ml-default-canvas
+        title: Use Obsidian's default Canvas
+        description: Turns off Moonlit's Canvas styling.
+        type: class-toggle
+        default: false
+    -
+        id: ml-default-bases
+        title: Use Obsidian's default Bases
+        description: Turns off Moonlit's Bases styling.
+        type: class-toggle
+        default: false
     -
         id: ml-sec-vault
         title: Vault bar
@@ -1257,6 +1281,11 @@ body.ml-folder-filled svg.svg-icon:is(.lucide-help-circle, .lucide-circle-help, 
 body:not(.ml-folder-filled) svg.svg-icon.lucide-settings circle,
 body:not(.ml-folder-filled) svg.svg-icon.lucide-cog circle {
   fill: none !important;
+}
+
+body {
+  --font-interface-theme: 'Inter';
+  --font-text-theme: 'Inter';
 }
 
 body {
@@ -3782,6 +3811,83 @@ body.ml-code-sharp .setting-item[data-id=ml-code-radius] .setting-item-name::aft
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--ml-fg-muted);
+}
+
+body:not(.ml-default-tabs) .workspace-split.mod-root {
+  --tab-curve: 0px;
+  --tab-divider-color: transparent;
+  --tab-outline-width: 0px;
+  --tab-max-width: 170px;
+}
+body:not(.ml-default-tabs) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header {
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+body:not(.ml-default-tabs) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header::before, body:not(.ml-default-tabs) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header::after {
+  display: none;
+}
+body:not(.ml-default-tabs) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  border-radius: 999px;
+  height: 28px;
+  align-self: center;
+  padding-inline: 12px 6px;
+  gap: 6px;
+  transition: background-color 0.15s ease;
+}
+body:not(.ml-default-tabs) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner {
+  background-color: color-mix(in srgb, var(--ml-fg) 4%, transparent);
+}
+body:not(.ml-default-tabs) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+}
+body:not(.ml-default-tabs) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--ml-fg);
+}
+
+body:not(.ml-default-canvas) {
+  --canvas-background: var(--background-primary);
+  --canvas-dot-pattern: color-mix(in srgb, var(--ml-fg) 12%, transparent);
+}
+
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-node-container {
+  border-radius: 14px;
+}
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-card-menu,
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-menu,
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-control-group {
+  background-color: var(--background-secondary);
+  border-radius: 12px;
+}
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-control-group {
+  overflow: hidden;
+}
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-control-item {
+  background-color: transparent;
+  border-color: transparent;
+}
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-control-item:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+body:not(.ml-default-canvas) .canvas-wrapper .canvas-submenu {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+body:not(.ml-default-bases) {
+  --bases-cards-background: var(--background-secondary);
+  --bases-cards-radius: 14px;
+  --bases-cards-shadow: none;
+  --bases-cards-shadow-hover: 0 0 0 1px var(--background-modifier-border-hover);
+  --bases-table-border-color: color-mix(in srgb, var(--ml-fg) 7%, transparent);
+  --bases-table-header-background: transparent;
+  --bases-table-header-color: var(--ml-fg-muted);
+  --bases-embed-border-radius: 14px;
+}
+
+body:not(.ml-default-bases) .bases-toolbar .text-icon-button {
+  border-radius: 999px;
 }
 
 body.ml-h-fade .markdown-rendered :is(h1, h2),

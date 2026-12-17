@@ -3,6 +3,7 @@ surfaces.yml
 icons.yml
 sidebar.yml
 folder-colours.yml
+workspace.yml
 vault.yml
 moon.yml
 glow.yml
