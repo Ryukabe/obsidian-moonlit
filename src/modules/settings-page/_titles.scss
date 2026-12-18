@@ -37,6 +37,11 @@
     }
   }
 
+  // The intro text below already says what Moonlit is, so its own title is not repeated
+  .setting-item[data-id='ml-about'] .setting-item-name {
+    display: none;
+  }
+
   // Sub-section titles (level 2): a lighter strip with a small dot, in small capitals
   .setting-item-heading[data-level='2'],
   .style-settings-heading[data-level='2'] {
@@ -85,5 +90,44 @@
       text-transform: uppercase;
       color: var(--ml-fg-muted);
     }
+  }
+}
+
+// The top Moonlit row and the search row sit outside .style-settings-container, so they are
+// styled here. Level 0 looks like the section strips (level 1) and lines up with them.
+.setting-item.setting-item-heading.style-settings-heading[data-level='0'] {
+  position: relative;
+  margin: 14px 12px 0 34px;
+  padding: 11px 14px 11px 20px;
+  background-color: color-mix(in srgb, var(--ml-fg) 5%, transparent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 8px;
+    top: 50%;
+    width: 3px;
+    height: 16px;
+    translate: 0 -50%;
+    border-radius: 999px;
+    background-color: var(--ml-accent);
+  }
+
+  .style-settings-collapse-indicator {
+    display: none;
+  }
+
+  .setting-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
 }

@@ -1,5 +1,5 @@
 /* Moonlit v1.1.0 - Ryukabe
-   MIT License. https://github.com/Ryukabe/obsidian-moonlit */
+   MIT License. https://github.com/Ryukabe/Moonlit */
 /* @settings
 name: Moonlit
 id: ml
@@ -377,9 +377,6 @@ settings:
             -
                 label: Hidden until hover
                 value: ml-moon-rest-hidden
-            -
-                label: Always bright
-                value: ml-moon-rest-full
     -
         id: ml-sec-empty
         title: Empty view
@@ -2571,10 +2568,6 @@ body.ml-hide-settings-button:not(#ml-boost) :is(.workspace-drawer-vault-actions,
   transition: color 0.25s ease, opacity 0.25s ease, scale 0.25s ease, filter 0.25s ease;
 }
 
-body.ml-moon-rest-full .workspace-drawer-vault-switcher-icon {
-  color: var(--ml-fg);
-}
-
 body.ml-moon-rest-hidden:not(.ml-vault-name-always) .workspace-drawer-vault-switcher-icon {
   opacity: 0;
 }
@@ -3437,6 +3430,42 @@ body:not(.ml-glow-off):not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mo
   border-radius: 50%;
 }
 
+.setting-item:has(> .setting-item-info .search-input-container):not(#ml-boost) {
+  gap: 18px;
+  margin-inline-start: 34px;
+  padding-inline: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.setting-item:has(> .setting-item-info .search-input-container) .setting-item-info {
+  flex: 1;
+}
+.setting-item:has(> .setting-item-info .search-input-container) .setting-item-control {
+  gap: 4px;
+}
+.setting-item:has(> .setting-item-info .search-input-container) .setting-item-control a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--ml-fg-muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.setting-item:has(> .setting-item-info .search-input-container) .setting-item-control a:hover {
+  color: var(--ml-fg);
+  background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+}
+
+body:not(.ml-glow-off) .setting-item:has(> .setting-item-info .search-input-container) .setting-item-info,
+body:not(.ml-glow-off) .setting-item:has(> .setting-item-info .search-input-container) .setting-item-name,
+body:not(.ml-glow-off) .setting-item:has(> .setting-item-info .search-input-container) .search-input-container {
+  overflow: visible;
+}
+body:not(.ml-glow-off) .setting-item:has(> .setting-item-info .search-input-container) .search-input-container input:focus,
+body:not(.ml-glow-off) .setting-item:has(> .setting-item-info .search-input-container) .search-input-container input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(var(--ml-accent-rgb), calc(0.16 * var(--ml-glow-k, 1))), 0 0 22px rgba(var(--ml-accent-rgb), calc(0.26 * var(--ml-glow-k, 1)));
+}
+
 .style-settings-container .setting-item-heading[data-level="1"],
 .style-settings-container .style-settings-heading[data-level="1"] {
   position: relative;
@@ -3472,6 +3501,9 @@ body:not(.ml-glow-off):not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mo
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.01em;
+}
+.style-settings-container .setting-item[data-id=ml-about] .setting-item-name {
+  display: none;
 }
 .style-settings-container .setting-item-heading[data-level="2"],
 .style-settings-container .style-settings-heading[data-level="2"] {
@@ -3521,6 +3553,39 @@ body:not(.ml-glow-off):not(.ml-h-plain):not(.ml-h-fade) .markdown-source-view.mo
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ml-fg-muted);
+}
+
+.setting-item.setting-item-heading.style-settings-heading[data-level="0"] {
+  position: relative;
+  margin: 14px 12px 0 34px;
+  padding: 11px 14px 11px 20px;
+  background-color: color-mix(in srgb, var(--ml-fg) 5%, transparent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.setting-item.setting-item-heading.style-settings-heading[data-level="0"]:hover {
+  background-color: color-mix(in srgb, var(--ml-fg) 8%, transparent);
+}
+.setting-item.setting-item-heading.style-settings-heading[data-level="0"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background-color: var(--ml-accent);
+}
+.setting-item.setting-item-heading.style-settings-heading[data-level="0"] .style-settings-collapse-indicator {
+  display: none;
+}
+.setting-item.setting-item-heading.style-settings-heading[data-level="0"] .setting-item-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 body:is(.ml-folder-outline, .ml-folder-filled, .ml-folder-arrows) .setting-item[data-id=ml-icon-tint] {

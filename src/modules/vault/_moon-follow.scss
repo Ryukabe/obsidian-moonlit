@@ -1,5 +1,5 @@
 // Vault moon resting state and hover/focus/open transitions.
-// Style Settings ids: ml-vault-moon-rest (ml-moon-rest-full, ml-moon-rest-hidden), ml-vault-name-always.
+// Style Settings ids: ml-vault-moon-rest (ml-moon-rest-hidden), ml-vault-name-always.
 
 .workspace-drawer-vault-switcher-icon {
   transition:
@@ -7,10 +7,6 @@
     opacity 0.25s ease,
     scale 0.25s ease,
     filter 0.25s ease;
-}
-
-body.ml-moon-rest-full .workspace-drawer-vault-switcher-icon {
-  color: var(--ml-fg);
 }
 
 body.ml-moon-rest-hidden:not(.ml-vault-name-always) .workspace-drawer-vault-switcher-icon {
