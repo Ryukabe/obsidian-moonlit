@@ -44,7 +44,7 @@ function build() {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
   const banner =
     `/* ${manifest.name} v${manifest.version} - ${manifest.author}\n` +
-    `   MIT License. https://github.com/Ryukabe/Moonlit */\n`;
+    `   MIT License. https://github.com/Ryukabe/obsidian-moonlit */\n`;
   const settings = loadSettings();
 
   const compiled = (style) => {
