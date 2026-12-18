@@ -1,6 +1,6 @@
 // Editor tab bar: the active tab is a soft rounded pill, with no curves or dividers.
 // Variables are set on the split itself so a value set on body cannot win.
-body:not(.ml-default-tabs) .workspace-split.mod-root {
+body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root {
   --tab-curve: 0px;
   --tab-divider-color: transparent;
   --tab-outline-width: 0px;
@@ -34,6 +34,39 @@ body:not(.ml-default-tabs) .workspace-split.mod-root {
 
     &.is-active .workspace-tab-header-inner-title {
       color: var(--ml-fg);
+    }
+  }
+}
+
+// Underline: no pill, the active tab gets a slim accent line under its title.
+body.ml-tabs-underline .workspace-split.mod-root {
+  --tab-curve: 0px;
+  --tab-divider-color: transparent;
+  --tab-outline-width: 0px;
+  --tab-max-width: 170px;
+
+  .workspace-tab-header-container .workspace-tab-header {
+    background-color: transparent;
+    box-shadow: none;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    .workspace-tab-header-inner {
+      border-radius: 0;
+      box-shadow: inset 0 -2px 0 transparent;
+      transition: box-shadow 0.15s ease;
+    }
+
+    &:hover .workspace-tab-header-inner {
+      background-color: transparent;
+    }
+
+    &.is-active .workspace-tab-header-inner {
+      background-color: transparent;
+      box-shadow: inset 0 -2px 0 var(--ml-accent);
     }
   }
 }

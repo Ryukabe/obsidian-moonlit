@@ -12,14 +12,17 @@
         default: ml-bq-card
         options:
             -
-                label: Card with bar
+                label: Inset bar
                 value: ml-bq-card
             -
-                label: Classic bar
+                label: Bar only
                 value: ml-bq-bar
             -
-                label: Soft card
+                label: Soft tint
                 value: ml-bq-soft
+            -
+                label: Side bar
+                value: ml-bq-side
     -
         id: ml-bq-color
         title: Blockquote colour

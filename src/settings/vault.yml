@@ -10,8 +10,8 @@
         type: class-toggle
         default: false
     -
-        id: ml-show-help-button
-        title: Show help button
+        id: ml-hide-help-button
+        title: Hide help button
         description: The help button at the bottom of the sidebar is hidden by default. Turn this on to bring it back (it appears when you hover the vault bar).
         type: class-toggle
         default: false

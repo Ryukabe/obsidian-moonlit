@@ -1,9 +1,9 @@
 // Vault bar help and settings buttons visibility toggles.
-// Style Settings ids: ml-show-help-button, ml-hide-settings-button.
+// Style Settings ids: ml-hide-help-button, ml-hide-settings-button.
 
 // Hide the help or settings button for good, even on hover. They are found by their name, by
 // their icon, and (help only) by position, so this keeps working if Obsidian renames or moves them.
-body:not(.ml-show-help-button) :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) {
+body.ml-hide-help-button :is(.workspace-drawer-vault-actions, .workspace-drawer-vault-profile) {
   [aria-label='Help'],
   [aria-label^='Help'],
   .clickable-icon:has(:is(.lucide-help-circle, .lucide-circle-help, .lucide-help, .lucide-circle-question-mark, .lucide-badge-help)) {
@@ -11,7 +11,7 @@ body:not(.ml-show-help-button) :is(.workspace-drawer-vault-actions, .workspace-d
   }
 }
 
-body:not(.ml-show-help-button) .workspace-drawer-vault-actions > :first-child:not([aria-label='Settings']):not(:has(:is(.lucide-settings, .lucide-cog))) {
+body.ml-hide-help-button .workspace-drawer-vault-actions > :first-child:not([aria-label='Settings']):not(:has(:is(.lucide-settings, .lucide-cog))) {
   display: none !important;
 }
 

@@ -1,0 +1,35 @@
+// Blockquote style: Side bar (tinted card with a solid bar on its edge, like the callout Side bar).
+// Style Settings ids: ml-bq-style (ml-bq-side).
+
+body.ml-bq-side {
+  .markdown-rendered blockquote {
+    padding: 12px 18px 12px 20px;
+    border-radius: min(var(--ml-quote-radius), 6px);
+
+    &::before {
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: min(var(--ml-quote-radius), 6px) 0 0 min(var(--ml-quote-radius), 6px);
+      background: var(--ml-bq);
+    }
+  }
+
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+    padding-inline-start: 20px !important;
+
+    &::before {
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 0;
+      background: var(--ml-bq);
+    }
+
+    &:not(.HyperMD-quote + .HyperMD-quote)::before {
+      top: 0;
+      border-top-left-radius: min(var(--ml-quote-radius), 6px);
+    }
+  }
+}

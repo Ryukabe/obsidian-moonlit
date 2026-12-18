@@ -1,0 +1,40 @@
+// Status bar. Style Settings id: ml-statusbar (hidden until hover by default).
+
+// Hidden until hover: also the look when Style Settings is not installed.
+body:not(.ml-statusbar-pill):not(.ml-statusbar-flat):not(.ml-statusbar-default):not(.ml-statusbar-plain) .status-bar {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  &:hover,
+  &:focus-within {
+    opacity: 1;
+  }
+}
+
+// Floating soft pill
+body.ml-statusbar-pill .status-bar {
+  inset-inline-end: 14px;
+  bottom: 14px;
+  padding: 4px 12px;
+  border: 1px solid var(--ml-border);
+  border-radius: 999px;
+  background-color: var(--ml-elevated-bg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+// Flat full-width bar, in its own row so it does not cover the sidebar
+body.ml-statusbar-flat .status-bar {
+  position: static;
+  flex-shrink: 0;
+  width: 100%;
+  justify-content: flex-end;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  background-color: var(--background-secondary);
+}
+
+// Plain text, always visible: Obsidian's own bar with no background.
+body.ml-statusbar-plain .status-bar {
+  border: 0;
+  background-color: transparent;
+}

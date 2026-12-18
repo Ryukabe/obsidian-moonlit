@@ -1,10 +1,10 @@
 // Canvas: quiet dot grid, rounded cards and toolbars.
-body:not(.ml-default-canvas) {
+body:not(.ml-canvas-default) {
   --canvas-background: var(--background-primary);
   --canvas-dot-pattern: color-mix(in srgb, var(--ml-fg) 12%, transparent);
 }
 
-body:not(.ml-default-canvas) .canvas-wrapper {
+body:not(.ml-canvas-default) .canvas-wrapper {
   .canvas-node-container {
     border-radius: 14px;
   }
@@ -32,7 +32,11 @@ body:not(.ml-default-canvas) .canvas-wrapper {
 }
 
 // Colour picker opens above the card toolbar, like tooltips and menus.
-body:not(.ml-default-canvas) .canvas-wrapper .canvas-submenu {
+body:not(.ml-canvas-default) .canvas-wrapper .canvas-submenu {
   top: auto;
   bottom: calc(100% + 8px);
+}
+
+body.ml-canvas-plain {
+  --canvas-dot-pattern: transparent;
 }

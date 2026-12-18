@@ -11,6 +11,7 @@ const sass = require('sass');
 const root = __dirname;
 const srcDir = path.join(root, 'src');
 const entry = path.join(srcDir, 'moonlit.scss');
+const raiseSpecificity = require('./src/raise-specificity');
 const settingsDir = path.join(srcDir, 'settings');
 const watch = process.argv.includes('--watch');
 
@@ -50,7 +51,7 @@ function build() {
     // Sass writes a byte-order mark (compressed) or an @charset rule (expanded) when the output has
     // a non-ASCII character. Both sit in the middle of theme.css (after the banner and the Style
     // Settings block) and break the first rule, which defines the whole palette. So stop the build.
-    const css = inlineAssets(sass.compile(entry, { style, loadPaths: [srcDir] }).css);
+    const css = inlineAssets(raiseSpecificity(sass.compile(entry, { style, loadPaths: [srcDir] }).css));
     const bad = css.match(/[^\x00-\x7F]/);
     if (bad) throw new Error(`Non-ASCII character U+${bad[0].codePointAt(0).toString(16).toUpperCase()} in the compiled CSS. Use an ASCII character (or a CSS escape) instead.`);
     return css;
