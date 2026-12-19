@@ -1,0 +1,6 @@
+// Folder colour style: Side marker.
+// Style Settings ids: ml-folder-colors (ml-fcolor-marker).
+
+body.ml-fcolor-marker .nav-folder-title {
+  box-shadow: inset 3px 0 0 var(--ml-folder-color, transparent);
+}

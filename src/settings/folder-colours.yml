@@ -6,7 +6,7 @@
     -
         id: ml-folder-colors
         title: Folder colours
-        description: Gives every folder a colour from the Moonlit palette, in order, looping back after eight. Sub-folders take the colour of the folder they are in. Choose how the colour shows, or leave it off.
+        description: Gives every folder a colour from the Moonlit palette, in order, looping back after the last colour. Sub-folders take the colour of the folder they are in. Choose how the colour shows, or leave it off.
         type: class-select
         allowEmpty: false
         default: ml-fcolor-off
@@ -23,6 +23,15 @@
             -
                 label: Soft row tint
                 value: ml-fcolor-tint
+            -
+                label: Side marker
+                value: ml-fcolor-marker
+    -
+        id: ml-folder-dot
+        title: Folder colour dot
+        description: Adds a small dot in the folder's colour before its name. Works with any colour style above, or on its own.
+        type: class-toggle
+        default: false
     -
         id: ml-fcolor-cycle
         title: Colour sub-folders separately

@@ -1,5 +1,5 @@
 /* Moonlit v1.1.0 - Ryukabe
-   MIT License. https://github.com/Ryukabe/Moonlit */
+   MIT License. https://github.com/Ryukabe/obsidian-moonlit */
 /* @settings
 name: Moonlit
 id: ml
@@ -208,7 +208,7 @@ settings:
     -
         id: ml-folder-colors
         title: Folder colours
-        description: Gives every folder a colour from the Moonlit palette, in order, looping back after eight. Sub-folders take the colour of the folder they are in. Choose how the colour shows, or leave it off.
+        description: Gives every folder a colour from the Moonlit palette, in order, looping back after the last colour. Sub-folders take the colour of the folder they are in. Choose how the colour shows, or leave it off.
         type: class-select
         allowEmpty: false
         default: ml-fcolor-off
@@ -225,6 +225,15 @@ settings:
             -
                 label: Soft row tint
                 value: ml-fcolor-tint
+            -
+                label: Side marker
+                value: ml-fcolor-marker
+    -
+        id: ml-folder-dot
+        title: Folder colour dot
+        description: Adds a small dot in the folder's colour before its name. Works with any colour style above, or on its own.
+        type: class-toggle
+        default: false
     -
         id: ml-fcolor-cycle
         title: Colour sub-folders separately
@@ -4500,6 +4509,21 @@ body.ml-fcolor-tint .nav-folder-title {
 }
 body.ml-fcolor-tint .nav-folder-title:hover {
   background-color: color-mix(in srgb, var(--ml-folder-color, transparent) calc(var(--ml-ftint, 9%) + 7%), transparent);
+}
+
+body.ml-fcolor-marker .nav-folder-title {
+  box-shadow: inset 3px 0 0 var(--ml-folder-color, transparent);
+}
+
+body.ml-folder-dot .nav-folder-title .nav-folder-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background-color: var(--ml-folder-color, transparent);
 }
 
 body.ml-sel-match .nav-file-title,
