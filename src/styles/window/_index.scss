@@ -1,0 +1,205 @@
+// Window style (Style Settings: Window style, id ml-window-style).
+//   ml-window-normal    the default. Flat panes, no CSS here on purpose.
+//   ml-window-card      the main page becomes a rounded card with a thin border and a gap around it.
+//                       The tab strip is inside the card. The sidebars stay flush with the window.
+//   ml-window-floating  the whole window is the page colour and the sidebar floats on top of it as
+//                       one rounded card, in the spirit of the floating sidebar in macOS Tahoe:
+//                       inset from the window edge, large corner radius, a hairline light edge and
+//                       a soft shadow. The sidebar element itself is the card, and with the ribbon
+//                       showing the card reaches left over the ribbon, so the ribbon, the file list
+//                       and the vault bar all sit on one surface. The note's Properties card floats too.
+// Only the card and floating styles change anything here, so with the default nothing moves.
+// _frame.scss holds what every style shares (window buttons, sidebar toggle spacing).
+// (ml-layout in settings/surfaces.yml is something else: the surface colours Black, Deep and Slate.)
+//
+// Backgrounds below use !important on purpose: Obsidian and other parts of the theme paint the same
+// panes, and the build turns !important into extra selector weight, which is what lets these win.
+
+@use '../../core/tools' as t;
+@use 'frame';
+
+body:is(.ml-window-card, .ml-window-floating) {
+  --ml-window-radius: 14px; // corner radius of every card
+  --ml-window-gap: 8px; // gap around a card
+  --ml-window-frame: var(--tab-container-background, var(--ml-side-bg)); // colour behind the cards
+}
+
+// ---- Card: the page, tab strip included ----
+body.ml-window-card {
+  // The frame behind the card
+  .workspace-split.mod-root {
+    background-color: var(--ml-window-frame);
+  }
+
+  // The card is the whole tab group: tab strip on top, note below
+  .workspace-split.mod-root .workspace-tabs {
+    margin: var(--ml-window-gap);
+    border: 1px solid var(--ml-border);
+    border-radius: var(--ml-window-radius);
+    background-color: var(--background-primary);
+  }
+
+  // The tab strip sits on the card, not on the frame
+  .workspace-split.mod-root .workspace-tab-header-container {
+    background-color: transparent;
+  }
+
+  // Clip the note to the rounded bottom corners. Only the note area is clipped, not the whole
+  // card: the sidebar toggle button can hang outside the card, over the ribbon.
+  .workspace-split.mod-root .workspace-tab-container {
+    border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+    overflow: hidden;
+  }
+}
+
+// ---- Floating ----
+body.ml-window-floating {
+  --ml-window-radius: 20px; // large, so the card stays concentric with the window corner
+  --ml-window-gap: 10px; // the card is inset from the window edge
+  --ml-window-frame: var(--background-primary); // the whole window is the page colour
+  --ml-card-edge: color-mix(in srgb, var(--ml-fg) 9%, transparent); // hairline light edge
+  --ml-card-shine: color-mix(in srgb, var(--ml-fg) 12%, transparent); // light line along the top
+  --ml-card-shadow: 0 16px 40px color-mix(in srgb, #000 45%, transparent);
+
+  // Where the left card starts and how far its content is pushed in. With the ribbon showing the
+  // card reaches left over the ribbon (the ribbon icons sit on it), and the content is pushed in by
+  // the same amount, so nothing in it moves.
+  --ml-card-left: var(--ml-window-gap);
+  --ml-card-pad: 0px;
+
+  // The vault buttons on the ribbon sit a little higher so they clear the rounded corner
+  --ml-ribbon-bottom: 18px;
+  --ml-ribbon-menu-bottom: 18px;
+
+  // The line that shows when you point at the sidebar edge: softer than the full accent colour
+  --divider-color-hover: color-mix(in srgb, var(--ml-accent) 45%, transparent);
+}
+
+body.ml-window-floating.show-ribbon {
+  --ml-card-left: calc(var(--ml-window-gap) - var(--ml-ribbon-w, 44px));
+  --ml-card-pad: var(--ml-ribbon-w, 44px);
+}
+
+body.ml-window-floating {
+  // One colour behind everything: the page colour.
+  .workspace,
+  .workspace-split.mod-root {
+    background-color: var(--ml-window-frame) !important;
+  }
+
+  // The ribbon is see-through, bottom strip included: it sits on the card (or on the page when the
+  // sidebar is closed).
+  .workspace-ribbon.mod-primary,
+  .workspace-ribbon.mod-primary::before,
+  .workspace-ribbon.mod-primary::after,
+  .workspace-ribbon.mod-primary .side-dock-actions,
+  .workspace-ribbon.mod-primary .side-dock-settings {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .workspace-split.mod-root .workspace-tab-header-container {
+    background-color: transparent !important;
+  }
+
+  // The sidebar IS the card: one box with one colour, so the header, the list and the vault bar
+  // can never end up in different tones. Its inline width (what you drag) stays the card width.
+  .workspace-split.mod-left-split,
+  .workspace-split.mod-right-split {
+    box-sizing: border-box;
+    margin: var(--ml-window-gap);
+    border: 1px solid var(--ml-card-edge);
+    border-radius: var(--ml-window-radius);
+    background-color: var(--background-secondary) !important;
+    box-shadow:
+      inset 0 1px 0 var(--ml-card-shine),
+      var(--ml-card-shadow);
+  }
+
+  .workspace-split.mod-left-split {
+    margin-left: var(--ml-card-left);
+    padding-left: var(--ml-card-pad);
+  }
+
+  // Everything inside lets the card colour through
+  .workspace-split.mod-left-split,
+  .workspace-split.mod-right-split {
+    .workspace-tabs,
+    .workspace-tab-header-container,
+    .workspace-tab-container,
+    .workspace-leaf,
+    .workspace-leaf-content {
+      background-color: transparent !important;
+    }
+  }
+
+  // Clip the list to the rounded bottom corners (not the header: the toggle button hangs outside).
+  // With the ribbon showing, the bottom-left corner belongs to the ribbon side of the card.
+  .workspace-split.mod-left-split .workspace-tab-container,
+  .workspace-split.mod-right-split .workspace-tab-container {
+    border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+    overflow: hidden;
+  }
+
+  &.show-ribbon .workspace-split.mod-left-split .workspace-tab-container {
+    border-bottom-left-radius: 0;
+  }
+
+  // The Properties card floats too
+  &:not(.ml-props-plain, .ml-props-compact) .metadata-container {
+    border-color: var(--ml-card-edge);
+    border-radius: calc(var(--ml-window-radius) - 6px);
+    background-color: var(--ml-elevated-bg);
+    box-shadow:
+      inset 0 1px 0 var(--ml-card-shine),
+      0 10px 28px color-mix(in srgb, #000 40%, transparent);
+  }
+}
+
+// ---- Floating, with the vault bar in the sidebar (chosen in Style Settings, or the ribbon is hidden)
+// The bar is part of the card, so it takes no colour of its own.
+body.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)) .workspace-split.mod-left-split {
+  > .workspace-sidedock-vault-profile {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  // The switcher is a plain button while its menu is open. The old design joined it to the menu
+  // with a strip above it, which only fits a bar that sits on the window edge.
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher.has-active-menu {
+    min-width: 0;
+    margin-bottom: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: var(--clickable-icon-radius, 6px) !important;
+    background: none !important;
+    box-shadow: none !important;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// The vault menu then opens as a rounded panel just above the bar, as it does beside the ribbon.
+// It has no drop shadow: the bar sits right under it, and a shadow would darken the bottom of the
+// card into a second tone. (The anchor is the switcher, set in modules/vault/_changer; the first
+// values are the fallback.)
+#{t.$ml-vault-open}.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)) .menu.menu {
+  left: calc(var(--ml-window-gap) * 2) !important;
+  bottom: 70px !important;
+  width: auto;
+  min-width: var(--ml-vault-menu-width);
+  border-bottom-color: var(--ml-pop-border);
+  border-radius: calc(var(--ml-window-radius) - 6px);
+  box-shadow: none;
+  transform-origin: bottom left;
+}
+
+@supports (anchor-name: --a) {
+  #{t.$ml-vault-open}.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)) .menu.menu {
+    left: anchor(--ml-vault-bar left) !important;
+    bottom: calc(anchor(--ml-vault-bar top) + 8px) !important;
+  }
+}

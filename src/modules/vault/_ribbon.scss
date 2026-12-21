@@ -1,0 +1,184 @@
+// Vault bar on the ribbon: the vault icon and the settings button are drawn at the bottom of the
+// ribbon column instead of in the bar at the bottom of the sidebar. The real vault bar is only moved
+// (CSS cannot re-parent it), so it lives inside the left sidebar: when the sidebar is collapsed
+// Obsidian hides it, and the icon and gear go with it.
+// All of it applies only while the ribbon is showing AND "On the ribbon" is chosen in Style Settings.
+// Obsidian shows the ribbon when <body> has the class show-ribbon (its own rule is
+// body:not(.show-ribbon) ... { display: none }). Otherwise none of these rules match, and the bar
+// stays in the sidebar, styled by modules/vault/_bar and _changer.
+// Style Settings ids: ml-vault-pos (ml-vault-pos-ribbon / ml-vault-pos-sidebar), ml-vault-moon-first,
+// ml-vault-name-always (icon and gear rest hidden unless it is on), ml-vault-icon-size.
+// To remove this feature: delete this file and the "@use 'ribbon';" line in _index.scss.
+
+@use '../../core/tools' as t;
+
+// Every rule below starts with this
+$on: 'body.show-ribbon.ml-vault-pos-ribbon';
+
+body {
+  --ml-ribbon-w: 44px; // width of the ribbon column the bar is drawn over (measured in Obsidian)
+  --ml-ribbon-btn: 32px; // size of the icon button
+  --ml-ribbon-bottom: 10px; // space under the lowest button
+  --ml-ribbon-menu-gap: 8px; // gap between the ribbon and the vault menu
+  --ml-ribbon-menu-bottom: 10px; // gap between the vault menu and the bottom of the window
+}
+
+// The bar floats over the bottom-left corner of the window, which with the ribbon showing is the
+// bottom of the ribbon. Fixed means it does not depend on where its parent (the sidebar) is.
+#{$on} .workspace-sidedock-vault-profile {
+  position: fixed;
+  left: 0;
+  right: auto;
+  bottom: 0;
+  // The ribbon has z-index 10 and would paint over the bar, so the bar sits just above it.
+  z-index: 12;
+  // column-reverse puts the settings button on top and the vault icon last (lowest).
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  box-sizing: border-box;
+  // The bar used to be as wide as the sidebar, and some other rule fixes that width with
+  // !important, so the ribbon width has to be forced too.
+  width: var(--ml-ribbon-w) !important;
+  min-width: 0;
+  max-width: var(--ml-ribbon-w) !important;
+  height: auto;
+  margin: 0;
+  padding: 0 0 var(--ml-ribbon-bottom);
+  // No colour of its own: it sits on the ribbon, and in the Floating style on the card. (Obsidian
+  // paints the bar, and !important is what keeps it from showing as a box.)
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+// "Vault icon above the settings button"
+#{$on}.ml-vault-moon-first .workspace-sidedock-vault-profile {
+  flex-direction: column;
+}
+
+// The icon button
+#{$on} .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ml-ribbon-btn);
+  height: var(--ml-ribbon-btn);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--clickable-icon-radius, 6px);
+  background: none;
+  box-shadow: none;
+}
+
+// While the vault menu is open the icon stays a plain button (the old bar stretched into
+// the menu and grew a strip above it; there is no menu to join to here).
+#{$on} .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher.has-active-menu {
+  min-width: 0;
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: var(--clickable-icon-radius, 6px) !important;
+  background: none !important;
+  box-shadow: none !important;
+
+  &::before {
+    display: none;
+  }
+}
+
+// The vault name becomes a small pill beside the icon, shown on hover
+#{$on} .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  z-index: 3;
+  margin: 0;
+  padding: 4px 10px;
+  white-space: nowrap;
+  color: var(--ml-fg);
+  background-color: var(--ml-pop-bg);
+  border: 1px solid var(--ml-pop-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px color-mix(in srgb, #000 35%, transparent);
+  transform: translateY(-50%);
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+#{$on} .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:is(:hover, :focus-visible):not(.has-active-menu) .workspace-drawer-vault-name {
+  opacity: 1 !important;
+}
+
+// The settings button (and the help button, unless "Hide help button" is on)
+#{$on} .workspace-sidedock-vault-profile .workspace-drawer-vault-actions {
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+
+  .clickable-icon {
+    margin: 0;
+  }
+}
+
+// Resting state: the same as in the sidebar bar. The icon and the buttons come up when you point at
+// the bar. "Always show vault icon, name and buttons" keeps them visible. (The icon of an open
+// menu is left alone so it stays lit.)
+#{$on}:not(.ml-vault-name-always) .workspace-sidedock-vault-profile:not(:hover) {
+  .workspace-drawer-vault-switcher:not(.has-active-menu) .workspace-drawer-vault-switcher-icon,
+  .workspace-drawer-vault-actions {
+    opacity: 0;
+  }
+}
+
+// The buttons no longer need to step out of the way while the vault menu is open
+#{t.$ml-vault-open}.show-ribbon.ml-vault-pos-ribbon .workspace-sidedock-vault-profile .workspace-drawer-vault-actions {
+  opacity: 1 !important;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+// The vault menu opens as a small panel to the right of the ribbon, bottom edge near the window
+// bottom, with rounded corners all round. The doubled .menu raises specificity over modules/vault/_changer.
+// (Only on the ribbon; in the sidebar the menu keeps the old design that joins the bar.)
+#{t.$ml-vault-open}.show-ribbon.ml-vault-pos-ribbon .menu.menu {
+  left: calc(var(--ml-ribbon-w) + var(--ml-ribbon-menu-gap)) !important;
+  bottom: var(--ml-ribbon-menu-bottom) !important;
+  width: auto;
+  min-width: var(--ml-vault-menu-width);
+  border-bottom-color: var(--ml-pop-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px color-mix(in srgb, #000 35%, transparent);
+  transform-origin: bottom left;
+}
+
+// Settings page: "Vault icon above the settings button" only does something on the ribbon
+body.ml-vault-pos-sidebar .setting-item[data-id='ml-vault-moon-first'] {
+  cursor: not-allowed;
+
+  .setting-item-control {
+    opacity: 0.35;
+    pointer-events: none;
+    filter: saturate(0.4);
+  }
+
+  .setting-item-name,
+  .setting-item-description {
+    opacity: 0.55;
+  }
+
+  .setting-item-name::after {
+    content: '  -  On the ribbon only';
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--ml-fg-muted);
+  }
+}

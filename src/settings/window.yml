@@ -1,0 +1,23 @@
+        id: ml-sec-window
+        title: Window style
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-window-style
+        title: Window style
+        description: How the panes sit in the window. Normal is the flat layout. Card turns the main page, tab strip included, into a rounded card with a thin border. Floating makes the sidebars rounded floating cards and leaves the page flat.
+        type: class-select
+        allowEmpty: false
+        default: ml-window-normal
+        options:
+            -
+                label: Normal
+                value: ml-window-normal
+            -
+                label: Card
+                value: ml-window-card
+            -
+                label: Floating
+                value: ml-window-floating
+    -

@@ -3,3 +3,4 @@
 @use 'help-settings';  // help and settings button visibility toggles
 @use 'moon-follow';    // vault moon resting state and hover/open transitions
 @use 'changer';        // vault changer popup menu and closing ghost strip
+@use 'ribbon';         // vault bar drawn on the ribbon (delete this line and _ribbon.scss to remove)

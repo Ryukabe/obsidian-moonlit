@@ -1,5 +1,5 @@
 // Vault moon resting state and hover/focus/open transitions.
-// Style Settings ids: ml-vault-moon-rest (ml-moon-rest-hidden), ml-vault-name-always.
+// Style Settings ids: ml-vault-name-always.
 
 .workspace-drawer-vault-switcher-icon {
   transition:
@@ -9,7 +9,9 @@
     filter 0.25s ease;
 }
 
-body.ml-moon-rest-hidden:not(.ml-vault-name-always) .workspace-drawer-vault-switcher-icon {
+// The icon rests hidden, exactly like the vault name and the buttons (see _bar), and comes up when
+// you hover the bar. "Always show vault icon, name and buttons" keeps it visible.
+body:not(.ml-vault-name-always) .workspace-drawer-vault-switcher-icon {
   opacity: 0;
 }
 
@@ -18,6 +20,7 @@ body .workspace-drawer-vault-switcher:focus-visible .workspace-drawer-vault-swit
 body .workspace-drawer-vault-switcher.has-active-menu .workspace-drawer-vault-switcher-icon,
 body .workspace-drawer-vault-switcher:has(~ .workspace-drawer-vault-actions:hover) .workspace-drawer-vault-switcher-icon,
 body .workspace-drawer-vault-profile:hover .workspace-drawer-vault-switcher-icon,
+body .workspace-sidedock-vault-profile:hover .workspace-drawer-vault-switcher-icon,
 body .workspace-drawer-vault-profile:focus-within .workspace-drawer-vault-switcher-icon {
   opacity: 1;
   color: var(--ml-fg);

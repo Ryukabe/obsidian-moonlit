@@ -1,0 +1,38 @@
+// Window frame details that belong to every window style (Normal, Card and Floating).
+
+// ---- Window buttons: minimize, maximize and close -------------------------------------------
+// Obsidian draws these itself in a frameless window (body.is-frameless), so the theme can style
+// them. The black block behind them goes, and they follow the palette: muted glyphs, a soft pill
+// on hover, and a soft red for close. (With the native Windows title bar they cannot be styled.)
+.titlebar-button-container.mod-right {
+  background-color: transparent !important;
+}
+
+.titlebar-button-container.mod-right .titlebar-button {
+  color: var(--ml-fg-muted);
+  border-radius: 8px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    color: var(--ml-fg);
+    background-color: color-mix(in srgb, var(--ml-fg) 9%, transparent);
+  }
+
+  &.mod-close:hover {
+    color: #fff;
+    background-color: color-mix(in srgb, var(--ml-red) 80%, #000);
+  }
+}
+
+// ---- Sidebar toggle with the ribbon hidden ---------------------------------------------------
+// With the ribbon hidden the left sidebar toggle sits at the right end of the sidebar header and
+// needs room on its right side.
+body:not(.show-ribbon) .workspace-split.mod-left-split .workspace-tab-header-container {
+  padding-inline-end: 12px;
+
+  .sidebar-toggle-button {
+    inset-inline-end: 14px;
+  }
+}

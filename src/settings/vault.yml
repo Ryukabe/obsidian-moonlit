@@ -4,35 +4,51 @@
         level: 1
         collapsed: true
     -
+        id: ml-vault-pos
+        title: Vault bar position
+        description: Where the vault icon and the settings button sit while the sidebar is open. On the ribbon puts them at the bottom of the ribbon. In the sidebar puts them in the bar at the bottom of the sidebar, next to the vault name. When the ribbon is hidden they always sit in the sidebar.
+        type: class-select
+        allowEmpty: false
+        default: ml-vault-pos-ribbon
+        options:
+            -
+                label: On the ribbon
+                value: ml-vault-pos-ribbon
+            -
+                label: In the sidebar
+                value: ml-vault-pos-sidebar
+    -
         id: ml-vault-name-always
-        title: Always show vault name and buttons
-        description: The vault icon always stays visible. By default the vault name and the help and settings buttons are hidden until you hover over the icon. Switch this on to always show them.
+        title: Always show vault icon, name and buttons
+        description: By default the vault icon, the vault name and the buttons fade in only when you hover the vault bar. Switch this on to keep the icon and the buttons always visible. On the ribbon the name still shows as a small label when you hover the icon.
         type: class-toggle
         default: false
     -
+        id: ml-vault-moon-first
+        title: Vault icon above the settings button
+        description: On the ribbon, put the vault icon above the settings button instead of below it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-vault-icon-size
+        title: Vault icon size
+        description: How big the vault icon is.
+        type: variable-number-slider
+        default: 20
+        min: 14
+        max: 28
+        step: 1
+        format: px
+    -
         id: ml-hide-help-button
         title: Hide help button
-        description: The help button at the bottom of the sidebar is hidden by default. Turn this on to bring it back (it appears when you hover the vault bar).
+        description: Hides the help button in the vault bar for good, even when you hover. The help button is shown by default.
         type: class-toggle
         default: false
     -
         id: ml-hide-settings-button
         title: Hide settings button
-        description: Hides the settings button at the bottom of the sidebar for good, even when you hover. Settings can still be opened with Ctrl+, (Cmd+, on Mac).
+        description: Hides the settings button in the vault bar for good, even when you hover. Settings can still be opened with Ctrl+, (Cmd+, on Mac).
         type: class-toggle
         default: false
-    -
-        id: ml-vault-moon-rest
-        title: Vault moon when resting
-        description: How the moon looks when you are not hovering the vault bar. It always comes up to full brightness on hover, together with the vault name.
-        type: class-select
-        allowEmpty: false
-        default: ml-moon-rest-dim
-        options:
-            -
-                label: Dim
-                value: ml-moon-rest-dim
-            -
-                label: Hidden until hover
-                value: ml-moon-rest-hidden
     -
