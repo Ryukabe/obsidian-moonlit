@@ -1,4 +1,4 @@
-/* Moonlit v1.1.0 - Ryukabe
+/* Moonlit v1.2.0 - Ryukabe
    MIT License. https://github.com/Ryukabe/obsidian-moonlit */
 /* @settings
 name: Moonlit
@@ -10,10 +10,16 @@ settings:
         description: A dark theme with a softly glowing moon. Click a section to open it. Everything has a sensible default, so you only need to change what you want.
         type: info-text
     -
+        id: ml-sec-appearance
+        title: Appearance
+        type: heading
+        level: 1
+        collapsed: true
+    -
         id: ml-sec-layout
         title: Layout and borders
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-layout
@@ -42,7 +48,7 @@ settings:
         id: ml-sec-icons
         title: Icons
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-folder-icons
@@ -75,10 +81,195 @@ settings:
         step: 5
         format: '%'
     -
-        id: ml-sec-sidebars
-        title: Sidebars
+        id: ml-sec-glow
+        title: Glow
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-glow-off
+        title: Disable soft glow
+        description: The theme has a faint moonlit glow on the vault moon when you hover the vault bar, the focused search bar, toggles that are on, ticked checkboxes, and the heading bar when you hover it. Turn this on to remove all of it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-glow-strength
+        title: Glow strength
+        description: How bright the glow is. 100 is normal, 0 turns it off.
+        type: variable-number-slider
+        default: 100
+        min: 0
+        max: 200
+        step: 10
+    -
+        id: ml-sec-workspace
+        title: Window and workspace
         type: heading
         level: 1
+        collapsed: true
+    -
+        id: ml-sec-window
+        title: Window style
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-window-style
+        title: Window style
+        description: How the panes sit in the window. Normal is the flat layout. Card turns the main page, tab strip included, into a rounded card with a thin border. Floating makes the sidebars rounded floating cards and leaves the page flat.
+        type: class-select
+        allowEmpty: false
+        default: ml-window-normal
+        options:
+            -
+                label: Normal
+                value: ml-window-normal
+            -
+                label: Card
+                value: ml-window-card
+            -
+                label: Floating
+                value: ml-window-floating
+    -
+        id: ml-window-gap-px
+        title: Card and floating gap
+        description: Space around the window cards in Card and Floating styles.
+        type: variable-number-slider
+        default: 10
+        min: 4
+        max: 18
+        step: 1
+        format: px
+    -
+        id: ml-window-radius-px
+        title: Card and floating corner radius
+        description: How round the card corners are in Card and Floating styles.
+        type: variable-number-slider
+        default: 18
+        min: 8
+        max: 26
+        step: 1
+        format: px
+    -
+        id: ml-sec-tabs
+        title: Tabs and panes
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-tabs
+        title: Tab style
+        description: How the editor tabs look.
+        type: class-select
+        allowEmpty: false
+        default: ml-tabs-pill
+        options:
+            -
+                label: Pill
+                value: ml-tabs-pill
+            -
+                label: Underline
+                value: ml-tabs-underline
+            -
+                label: Obsidian default
+                value: ml-tabs-default
+    -
+        id: ml-tab-max-w
+        title: Maximum tab width
+        description: How wide an open editor tab can grow before its title shortens.
+        type: variable-number-slider
+        default: 170
+        min: 110
+        max: 280
+        step: 10
+        format: px
+    -
+        id: ml-dim-inactive
+        title: Dim inactive panes
+        description: Gently fades unfocused editor panes when you have split views open, and restores them on hover.
+        type: class-toggle
+        default: false
+    -
+        id: ml-sec-statusbar
+        title: Status bar
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-statusbar
+        title: Status bar
+        description: How the backlink and word count bar at the bottom looks.
+        type: class-select
+        allowEmpty: false
+        default: ml-statusbar-hover
+        options:
+            -
+                label: Hidden until hover
+                value: ml-statusbar-hover
+            -
+                label: Floating soft pill
+                value: ml-statusbar-pill
+            -
+                label: Flat full-width bar
+                value: ml-statusbar-flat
+            -
+                label: Plain text, always visible
+                value: ml-statusbar-plain
+            -
+                label: Obsidian default
+                value: ml-statusbar-default
+    -
+        id: ml-sec-empty
+        title: Empty view
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-shortcuts
+        title: Show shortcuts instead of the moon
+        description: Replaces the glowing moon on the empty view with the normal Obsidian shortcuts (New note, Go to file, etc.).
+        type: class-toggle
+        default: false
+    -
+        id: ml-moon-px
+        title: Moon size
+        description: The width of the moon on the empty view.
+        type: variable-number-slider
+        default: 160
+        min: 100
+        max: 260
+        step: 10
+        format: px
+    -
+        id: ml-moon-ypos
+        title: Moon vertical position
+        description: Where the moon sits in the pane. 50 is the middle.
+        type: variable-number-slider
+        default: 48
+        min: 30
+        max: 70
+        step: 1
+        format: '%'
+    -
+        id: ml-moon-glow
+        title: Moon glow strength
+        description: How bright the glow around the moon is. 100 is normal, 0 turns the glow off.
+        type: variable-number-slider
+        default: 100
+        min: 0
+        max: 200
+        step: 10
+    -
+        id: ml-sec-sidebars
+        title: Sidebars and navigation
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-sec-sidebar-tabs
+        title: Ribbon and sidebar tabs
+        type: heading
+        level: 2
         collapsed: true
     -
         id: ml-left-tabs
@@ -120,6 +311,12 @@ settings:
             -
                 label: Vertical list
                 value: ml-rtabs-vertical
+    -
+        id: ml-ribbon-always
+        title: Always show ribbon icons when sidebar is closed
+        description: By default the ribbon icons fade out when the left sidebar is collapsed and reappear on hover. Switch this on to keep them visible.
+        type: class-toggle
+        default: false
     -
         id: ml-sec-explorer
         title: File explorer
@@ -201,9 +398,9 @@ settings:
         default: false
     -
         id: ml-sec-folders
-        title: Folders
+        title: Folder colours
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-folder-colors
@@ -251,131 +448,10 @@ settings:
         step: 1
         format: '%'
     -
-        id: ml-sec-tabs
-        title: Tabs
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-tabs
-        title: Tab style
-        description: How the editor tabs look.
-        type: class-select
-        allowEmpty: false
-        default: ml-tabs-pill
-        options:
-            -
-                label: Pill
-                value: ml-tabs-pill
-            -
-                label: Underline
-                value: ml-tabs-underline
-            -
-                label: Obsidian default
-                value: ml-tabs-default
-    -
-        id: ml-sec-canvas
-        title: Canvas
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-canvas
-        title: Canvas style
-        description: Grid and card styling for Canvas.
-        type: class-select
-        allowEmpty: false
-        default: ml-canvas-dots
-        options:
-            -
-                label: Dots
-                value: ml-canvas-dots
-            -
-                label: No grid
-                value: ml-canvas-plain
-            -
-                label: Obsidian default
-                value: ml-canvas-default
-    -
-        id: ml-sec-bases
-        title: Bases
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-bases
-        title: Bases style
-        description: Cards and tables in Bases.
-        type: class-select
-        allowEmpty: false
-        default: ml-bases-soft
-        options:
-            -
-                label: Soft
-                value: ml-bases-soft
-            -
-                label: Striped rows
-                value: ml-bases-striped
-            -
-                label: Obsidian default
-                value: ml-bases-default
-    -
-        id: ml-sec-statusbar
-        title: Status bar
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-statusbar
-        title: Status bar
-        description: How the backlink and word count bar at the bottom looks.
-        type: class-select
-        allowEmpty: false
-        default: ml-statusbar-hover
-        options:
-            -
-                label: Hidden until hover
-                value: ml-statusbar-hover
-            -
-                label: Floating soft pill
-                value: ml-statusbar-pill
-            -
-                label: Flat full-width bar
-                value: ml-statusbar-flat
-            -
-                label: Plain text, always visible
-                value: ml-statusbar-plain
-            -
-                label: Obsidian default
-                value: ml-statusbar-default
-    -
-        id: ml-sec-window
-        title: Window style
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-window-style
-        title: Window style
-        description: How the panes sit in the window. Normal is the flat layout. Card turns the main page, tab strip included, into a rounded card with a thin border. Floating makes the sidebars rounded floating cards and leaves the page flat.
-        type: class-select
-        allowEmpty: false
-        default: ml-window-normal
-        options:
-            -
-                label: Normal
-                value: ml-window-normal
-            -
-                label: Card
-                value: ml-window-card
-            -
-                label: Floating
-                value: ml-window-floating
-    -
         id: ml-sec-vault
         title: Vault bar
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-vault-pos
@@ -426,72 +502,48 @@ settings:
         type: class-toggle
         default: false
     -
-        id: ml-sec-empty
-        title: Empty view
+        id: ml-sec-notes
+        title: Notes and typography
         type: heading
         level: 1
         collapsed: true
     -
-        id: ml-shortcuts
-        title: Show shortcuts instead of the moon
-        description: Replaces the glowing moon on the empty view with the normal Obsidian shortcuts (New note, Go to file, etc.).
-        type: class-toggle
-        default: false
+        id: ml-sec-page
+        title: Page, images and tables
+        type: heading
+        level: 2
+        collapsed: true
     -
-        id: ml-moon-px
-        title: Moon size
-        description: The width of the moon on the empty view.
+        id: ml-line-width
+        title: Readable line width
+        description: The widest the note text gets when readable line length is on. Obsidian's own value is 700.
         type: variable-number-slider
-        default: 160
-        min: 100
-        max: 260
-        step: 10
+        default: 700
+        min: 500
+        max: 1200
+        step: 20
         format: px
     -
-        id: ml-moon-ypos
-        title: Moon vertical position
-        description: Where the moon sits in the pane. 50 is the middle.
+        id: ml-image-radius
+        title: Image corner radius
+        description: How round the corners of images are.
         type: variable-number-slider
-        default: 48
-        min: 30
-        max: 70
-        step: 1
-        format: '%'
-    -
-        id: ml-moon-glow
-        title: Moon glow strength
-        description: How bright the glow around the moon is. 100 is normal, 0 turns the glow off.
-        type: variable-number-slider
-        default: 100
+        default: 10
         min: 0
-        max: 200
-        step: 10
+        max: 24
+        step: 1
+        format: px
     -
-        id: ml-sec-glow
-        title: Glow
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-glow-off
-        title: Disable soft glow
-        description: The theme has a faint moonlit glow on the vault moon when you hover the vault bar, the focused search bar, toggles that are on, ticked checkboxes, and the heading bar when you hover it. Turn this on to remove all of it.
+        id: ml-table-striped
+        title: Striped table rows
+        description: Adds a soft alternating tint to even rows in markdown tables.
         type: class-toggle
         default: false
-    -
-        id: ml-glow-strength
-        title: Glow strength
-        description: How bright the glow is. 100 is normal, 0 turns it off.
-        type: variable-number-slider
-        default: 100
-        min: 0
-        max: 200
-        step: 10
     -
         id: ml-sec-headings
         title: Headings
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-heading-style
@@ -530,7 +582,7 @@ settings:
         id: ml-sec-h1
         title: Heading 1
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h1-color
@@ -559,7 +611,7 @@ settings:
         id: ml-sec-h2
         title: Heading 2
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h2-color
@@ -588,7 +640,7 @@ settings:
         id: ml-sec-h3
         title: Heading 3
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h3-color
@@ -617,7 +669,7 @@ settings:
         id: ml-sec-h4
         title: Heading 4
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h4-color
@@ -646,7 +698,7 @@ settings:
         id: ml-sec-h5
         title: Heading 5
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h5-color
@@ -675,7 +727,7 @@ settings:
         id: ml-sec-h6
         title: Heading 6
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h6-color
@@ -701,77 +753,10 @@ settings:
         max: 800
         step: 50
     -
-        id: ml-sec-props
-        title: Properties
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-props-style
-        title: Properties style
-        description: Card puts the properties in a soft rounded box. Plain is Obsidian's layout, tidied. Compact uses smaller text and tighter rows.
-        type: class-select
-        allowEmpty: false
-        default: ml-props-card
-        options:
-            -
-                label: Plain
-                value: ml-props-plain
-            -
-                label: Card
-                value: ml-props-card
-            -
-                label: Compact
-                value: ml-props-compact
-    -
-        id: ml-props-gap
-        title: Space below properties
-        description: The gap between the properties and the start of the note.
-        type: variable-number-slider
-        default: 8
-        min: 0
-        max: 48
-        step: 2
-        format: px
-    -
-        id: ml-props-label-w
-        title: Property name width
-        description: How wide the column of property names is.
-        type: variable-number-slider
-        default: 120
-        min: 80
-        max: 220
-        step: 10
-        format: px
-    -
-        id: ml-props-show-icons
-        title: Show property icons
-        description: The small icon in front of each property name is hidden by default. Turn this on to show it.
-        type: class-toggle
-        default: false
-    -
-        id: ml-props-dividers
-        title: Lines between properties
-        description: Adds a faint line between each property row.
-        type: class-toggle
-        default: false
-    -
-        id: ml-props-show-add
-        title: Show "Add property" button
-        description: The "+ Add property" button under the properties is hidden by default (you can still add properties from the command palette). Turn this on to show it.
-        type: class-toggle
-        default: false
-    -
-        id: ml-props-hide-title
-        title: Hide the Properties title and fold arrow
-        description: Hides the "Properties" heading and its fold arrow, so the properties always stay open. Unfold them first if they are folded.
-        type: class-toggle
-        default: false
-    -
         id: ml-sec-links
         title: Links
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-link-color
@@ -827,7 +812,7 @@ settings:
         id: ml-sec-tags
         title: Tags
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-tag-style
@@ -891,7 +876,7 @@ settings:
         id: ml-sec-lists
         title: Lists and tasks
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-bullet-color
@@ -957,10 +942,83 @@ settings:
         default-light: '#d3d0ca'
         default-dark: '#272a30'
     -
+        id: ml-sec-blocks
+        title: Blocks and properties
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-sec-props
+        title: Properties
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-props-style
+        title: Properties style
+        description: Card puts the properties in a soft rounded box. Plain is Obsidian's layout, tidied. Compact uses smaller text and tighter rows.
+        type: class-select
+        allowEmpty: false
+        default: ml-props-card
+        options:
+            -
+                label: Plain
+                value: ml-props-plain
+            -
+                label: Card
+                value: ml-props-card
+            -
+                label: Compact
+                value: ml-props-compact
+    -
+        id: ml-props-gap
+        title: Space below properties
+        description: The gap between the properties and the start of the note.
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 48
+        step: 2
+        format: px
+    -
+        id: ml-props-label-w
+        title: Property name width
+        description: How wide the column of property names is.
+        type: variable-number-slider
+        default: 120
+        min: 80
+        max: 220
+        step: 10
+        format: px
+    -
+        id: ml-props-show-icons
+        title: Show property icons
+        description: The small icon in front of each property name is hidden by default. Turn this on to show it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-dividers
+        title: Lines between properties
+        description: Adds a faint line between each property row.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-show-add
+        title: Show "Add property" button
+        description: The "+ Add property" button under the properties is hidden by default (you can still add properties from the command palette). Turn this on to show it.
+        type: class-toggle
+        default: false
+    -
+        id: ml-props-hide-title
+        title: Hide the Properties title and fold arrow
+        description: Hides the "Properties" heading and its fold arrow, so the properties always stay open. Unfold them first if they are folded.
+        type: class-toggle
+        default: false
+    -
         id: ml-sec-quotes
         title: Blockquotes
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-bq-style
@@ -1041,7 +1099,7 @@ settings:
         id: ml-sec-callouts
         title: Callouts
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-callout-style
@@ -1106,7 +1164,7 @@ settings:
         id: ml-sec-code
         title: Code blocks
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-code-style
@@ -1148,10 +1206,62 @@ settings:
         step: 1
         format: px
     -
+        id: ml-sec-views
+        title: Canvas, Bases and Graph
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-sec-canvas
+        title: Canvas
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-canvas
+        title: Canvas style
+        description: Grid and card styling for Canvas.
+        type: class-select
+        allowEmpty: false
+        default: ml-canvas-dots
+        options:
+            -
+                label: Dots
+                value: ml-canvas-dots
+            -
+                label: No grid
+                value: ml-canvas-plain
+            -
+                label: Obsidian default
+                value: ml-canvas-default
+    -
+        id: ml-sec-bases
+        title: Bases
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-bases
+        title: Bases style
+        description: Cards and tables in Bases.
+        type: class-select
+        allowEmpty: false
+        default: ml-bases-soft
+        options:
+            -
+                label: Soft
+                value: ml-bases-soft
+            -
+                label: Striped rows
+                value: ml-bases-striped
+            -
+                label: Obsidian default
+                value: ml-bases-default
+    -
         id: ml-sec-graph
         title: Graph view
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-graph-note
@@ -1199,32 +1309,6 @@ settings:
         description: A soft moonlit haze over the whole graph while your pointer is over it. It cannot glow one node on its own (the graph is drawn on a canvas), and it can slow very large graphs a little. Uses the Glow strength setting.
         type: class-toggle
         default: false
-    -
-        id: ml-sec-notes
-        title: Notes and images
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-line-width
-        title: Readable line width
-        description: The widest the note text gets when readable line length is on. Obsidian's own value is 700.
-        type: variable-number-slider
-        default: 700
-        min: 500
-        max: 1200
-        step: 20
-        format: px
-    -
-        id: ml-image-radius
-        title: Image corner radius
-        description: How round the corners of images are.
-        type: variable-number-slider
-        default: 10
-        min: 0
-        max: 24
-        step: 1
-        format: px
 */
 body.theme-dark {
   --ml-bg: #0a0a0a;
@@ -2372,9 +2456,15 @@ body.ml-ltabs-vertical .mod-left-split .workspace-tab-header-inner, body:not(.ml
 }
 body.ml-ltabs-vertical .mod-left-split .workspace-tab-header-container .sidebar-toggle-button, body:not(.ml-ltabs-icons):not(.ml-ltabs-names):not(.ml-ltabs-both) .mod-left-split .workspace-tab-header-container .sidebar-toggle-button {
   position: absolute;
-  top: 0;
-  inset-inline-end: 8px;
+  top: 8px;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
   margin: 0;
+  padding: 0;
 }
 body.ml-ltabs-vertical .mod-left-split .workspace-tab-header-container:has(.sidebar-toggle-button) .workspace-tab-header-container-inner, body:not(.ml-ltabs-icons):not(.ml-ltabs-names):not(.ml-ltabs-both) .mod-left-split .workspace-tab-header-container:has(.sidebar-toggle-button) .workspace-tab-header-container-inner {
   padding-inline-end: 40px;
@@ -2448,9 +2538,15 @@ body.ml-rtabs-vertical .mod-right-split .workspace-tab-header-inner {
 }
 body.ml-rtabs-vertical .mod-right-split .workspace-tab-header-container .sidebar-toggle-button {
   position: absolute;
-  top: 0;
-  inset-inline-end: 8px;
+  top: 8px;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
   margin: 0;
+  padding: 0;
 }
 body.ml-rtabs-vertical .mod-right-split .workspace-tab-header-container:has(.sidebar-toggle-button) .workspace-tab-header-container-inner {
   padding-inline-end: 40px;
@@ -2506,12 +2602,12 @@ body {
   translate: 0 calc(var(--ml-ribbon-pull) * -1);
 }
 
-.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+body:not(.ml-ribbon-always) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
   opacity: 0;
   transition: opacity 0.2s ease;
 }
 
-.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary:is(:hover, :focus-within) .side-dock-actions {
+body:not(.ml-ribbon-always) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary:is(:hover, :focus-within) .side-dock-actions {
   opacity: 1;
 }
 
@@ -2828,7 +2924,7 @@ body.show-ribbon.ml-vault-pos-ribbon .workspace-sidedock-vault-profile {
   position: fixed;
   left: 0;
   right: auto;
-  bottom: 0;
+  bottom: var(--ml-ribbon-offset, 0px);
   z-index: 12;
   flex-direction: column-reverse;
   align-items: center;
@@ -2841,6 +2937,9 @@ body.show-ribbon.ml-vault-pos-ribbon .workspace-sidedock-vault-profile {
   height: auto;
   margin: 0;
   padding: 0 0 var(--ml-ribbon-bottom);
+}
+
+body.show-ribbon.ml-vault-pos-ribbon:not(#ml-boost) .workspace-sidedock-vault-profile {
   border: 0;
   background: none;
   box-shadow: none;
@@ -2932,7 +3031,7 @@ body:has(.workspace-drawer-vault-switcher.has-active-menu).show-ribbon.ml-vault-
 
 body:has(.workspace-drawer-vault-switcher.has-active-menu).show-ribbon.ml-vault-pos-ribbon .menu.menu {
   left: calc(var(--ml-ribbon-w) + var(--ml-ribbon-menu-gap)) !important;
-  bottom: var(--ml-ribbon-menu-bottom) !important;
+  bottom: calc(var(--ml-ribbon-menu-bottom) + var(--ml-ribbon-offset, 0px)) !important;
   width: auto;
   min-width: var(--ml-vault-menu-width);
   border-bottom-color: var(--ml-pop-border);
@@ -3184,6 +3283,14 @@ body.theme-light {
   --table-header-background-hover: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 9%);
 }
 
+body.ml-table-striped {
+  --table-row-background-hover: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 6%);
+}
+body.ml-table-striped .markdown-rendered table tbody tr:nth-child(even),
+body.ml-table-striped .cm-table-widget table tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 3%);
+}
+
 body.theme-dark,
 body.theme-light {
   --image-radius: var(--ml-image-radius, 10px);
@@ -3192,6 +3299,16 @@ body.theme-light {
 body.theme-dark,
 body.theme-light {
   --file-line-width: var(--ml-line-width, 700px);
+}
+
+body.ml-dim-inactive .workspace-split.mod-root .workspace-leaf {
+  transition: opacity 0.2s ease;
+}
+body.ml-dim-inactive .workspace-split.mod-root .workspace-leaf:not(.mod-active) {
+  opacity: 0.65;
+}
+body.ml-dim-inactive .workspace-split.mod-root .workspace-leaf:not(.mod-active):hover {
+  opacity: 1;
 }
 
 body.theme-dark,
@@ -3741,9 +3858,13 @@ body:not(.ml-glow-off) .setting-item:has(> .setting-item-info .search-input-cont
   text-transform: uppercase;
   color: var(--ml-fg-muted);
 }
+.style-settings-container .setting-item-heading[data-level="3"],
+.style-settings-container .style-settings-heading[data-level="3"] {
+  cursor: pointer;
+}
 .style-settings-container:not(#ml-boost) .setting-item-heading[data-level="3"],
 .style-settings-container:not(#ml-boost) .style-settings-heading[data-level="3"] {
-  padding: 14px 6px 4px;
+  padding: 12px 6px 6px;
 }
 .style-settings-container .setting-item-heading[data-level="3"] .setting-item-name,
 .style-settings-container .style-settings-heading[data-level="3"] .setting-item-name {
@@ -4207,11 +4328,71 @@ body.ml-code-sharp .setting-item[data-id=ml-code-radius] .setting-item-name::aft
   color: var(--ml-fg-muted);
 }
 
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-gap-px] {
+  cursor: not-allowed;
+}
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-gap-px] .setting-item-control {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: saturate(0.4);
+}
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-gap-px] .setting-item-name,
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-gap-px] .setting-item-description {
+  opacity: 0.55;
+}
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-gap-px] .setting-item-name::after {
+  content: "  -  Card and Floating styles only";
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ml-fg-muted);
+}
+
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-radius-px] {
+  cursor: not-allowed;
+}
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-radius-px] .setting-item-control {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: saturate(0.4);
+}
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-radius-px] .setting-item-name,
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-radius-px] .setting-item-description {
+  opacity: 0.55;
+}
+body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-radius-px] .setting-item-name::after {
+  content: "  -  Card and Floating styles only";
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ml-fg-muted);
+}
+
+body.ml-tabs-default .setting-item[data-id=ml-tab-max-w] {
+  cursor: not-allowed;
+}
+body.ml-tabs-default .setting-item[data-id=ml-tab-max-w] .setting-item-control {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: saturate(0.4);
+}
+body.ml-tabs-default .setting-item[data-id=ml-tab-max-w] .setting-item-name,
+body.ml-tabs-default .setting-item[data-id=ml-tab-max-w] .setting-item-description {
+  opacity: 0.55;
+}
+body.ml-tabs-default .setting-item[data-id=ml-tab-max-w] .setting-item-name::after {
+  content: "  -  Pill and Underline tab styles only";
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ml-fg-muted);
+}
+
 body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root {
   --tab-curve: 0px;
   --tab-divider-color: transparent;
   --tab-outline-width: 0px;
-  --tab-max-width: 170px;
+  --tab-max-width: var(--ml-tab-max-w, 170px);
 }
 body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header {
   background-color: transparent;
@@ -4238,12 +4419,27 @@ body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root .wo
 body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title {
   color: var(--ml-fg);
 }
+body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-new-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 2px;
+  padding: 0;
+}
+body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-new-tab .clickable-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
 
 body.ml-tabs-underline .workspace-split.mod-root {
   --tab-curve: 0px;
   --tab-divider-color: transparent;
   --tab-outline-width: 0px;
-  --tab-max-width: 170px;
+  --tab-max-width: var(--ml-tab-max-w, 170px);
 }
 body.ml-tabs-underline .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header {
   background-color: transparent;
@@ -4318,6 +4514,21 @@ body.ml-bases-striped .bases-table-container .bases-tr:nth-child(even) {
   background-color: color-mix(in srgb, var(--ml-fg) 3%, transparent);
 }
 
+body:not(.ml-statusbar-default) .status-bar:not(:has(.status-bar-item:not([style*="display: none"]):not([style*="display:none"]):not([hidden]):not(:empty))) {
+  display: none;
+}
+
+body:not(.ml-statusbar-flat):not(.ml-statusbar-default):not(.ml-statusbar-plain) .status-bar {
+  inset-inline-end: 16px;
+  bottom: 16px;
+  gap: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--ml-border);
+  border-radius: 999px;
+  background-color: var(--ml-elevated-bg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
 body:not(.ml-statusbar-pill):not(.ml-statusbar-flat):not(.ml-statusbar-default):not(.ml-statusbar-plain) .status-bar {
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -4326,27 +4537,31 @@ body:not(.ml-statusbar-pill):not(.ml-statusbar-flat):not(.ml-statusbar-default):
   opacity: 1;
 }
 
-body.ml-statusbar-pill .status-bar {
-  inset-inline-end: 14px;
-  bottom: 14px;
-  padding: 4px 12px;
-  border: 1px solid var(--ml-border);
-  border-radius: 999px;
-  background-color: var(--ml-elevated-bg);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
-}
-
 body.ml-statusbar-flat .status-bar {
   position: static;
   flex-shrink: 0;
+  box-sizing: border-box;
   width: 100%;
+  height: 28px;
+  min-height: 28px;
   justify-content: flex-end;
+  gap: 10px;
+  padding: 4px 14px;
   border-width: 1px 0 0;
+  border-color: var(--ml-border);
   border-radius: 0;
   background-color: var(--background-secondary);
 }
 
+body.ml-statusbar-flat:has(.status-bar .status-bar-item:not([style*="display: none"]):not([style*="display:none"]):not([hidden]):not(:empty)) {
+  --ml-ribbon-offset: 28px;
+}
+
 body.ml-statusbar-plain .status-bar {
+  inset-inline-end: 14px;
+  bottom: 8px;
+  gap: 10px;
+  padding: 4px 0;
   border: 0;
   background-color: transparent;
 }
@@ -4771,12 +4986,12 @@ body:not(.show-ribbon) .workspace-split.mod-left-split .workspace-tab-header-con
   padding-inline-end: 12px;
 }
 body:not(.show-ribbon) .workspace-split.mod-left-split .workspace-tab-header-container .sidebar-toggle-button {
-  inset-inline-end: 14px;
+  inset-inline-end: 12px;
 }
 
 body:is(.ml-window-card, .ml-window-floating) {
-  --ml-window-radius: 14px;
-  --ml-window-gap: 8px;
+  --ml-window-radius: var(--ml-window-radius-px, 14px);
+  --ml-window-gap: var(--ml-window-gap-px, 8px);
   --ml-window-frame: var(--tab-container-background, var(--ml-side-bg));
 }
 
@@ -4784,6 +4999,8 @@ body.ml-window-card .workspace-split.mod-root {
   background-color: var(--ml-window-frame);
 }
 body.ml-window-card .workspace-split.mod-root .workspace-tabs {
+  box-sizing: border-box;
+  height: calc(100% - 2 * var(--ml-window-gap)) !important;
   margin: var(--ml-window-gap);
   border: 1px solid var(--ml-border);
   border-radius: var(--ml-window-radius);
@@ -4791,6 +5008,7 @@ body.ml-window-card .workspace-split.mod-root .workspace-tabs {
 }
 body.ml-window-card .workspace-split.mod-root .workspace-tab-header-container {
   background-color: transparent;
+  padding-inline: 8px;
 }
 body.ml-window-card .workspace-split.mod-root .workspace-tab-container {
   border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
@@ -4798,30 +5016,81 @@ body.ml-window-card .workspace-split.mod-root .workspace-tab-container {
 }
 
 body.ml-window-floating {
-  --ml-window-radius: 20px;
-  --ml-window-gap: 10px;
+  --ml-window-radius: var(--ml-window-radius-px, 20px);
+  --ml-window-gap: var(--ml-window-gap-px, 10px);
   --ml-window-frame: var(--background-primary);
   --ml-card-edge: color-mix(in srgb, var(--ml-fg) 9%, transparent);
   --ml-card-shine: color-mix(in srgb, var(--ml-fg) 12%, transparent);
-  --ml-card-shadow: 0 16px 40px color-mix(in srgb, #000 45%, transparent);
   --ml-card-left: var(--ml-window-gap);
   --ml-card-pad: 0px;
+  --ml-ribbon-pull: 0px;
+  --ml-ribbon-bottom: 20px;
+  --ml-ribbon-menu-bottom: 20px;
+  --divider-color-hover: color-mix(in srgb, var(--ml-accent) 45%, transparent);
 }
 
 body.ml-window-floating.show-ribbon {
-  --ml-card-left: calc(var(--ml-window-gap) - var(--ml-ribbon-w, 44px));
+  --ml-card-left: calc(-1 * var(--ml-ribbon-w, 44px));
   --ml-card-pad: var(--ml-ribbon-w, 44px);
+}
+body.ml-window-floating.show-ribbon .workspace-ribbon.mod-primary {
+  height: calc(100% - 2 * var(--ml-window-gap)) !important;
+  gap: 6px;
+}
+body.ml-window-floating.show-ribbon:not(#ml-boost) .workspace-ribbon.mod-primary {
+  margin: var(--ml-window-gap) 0 var(--ml-window-gap) var(--ml-window-gap);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+body.ml-window-floating.show-ribbon .workspace-ribbon.mod-primary .sidebar-toggle-button {
+  position: static !important;
+  inset: auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 32px !important;
+  padding: 0;
+  margin: 0;
+}
+body.ml-window-floating.show-ribbon .workspace-ribbon.mod-primary .sidebar-toggle-button .clickable-icon {
+  margin: 0 auto;
+}
+body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left {
+  top: calc(var(--ml-window-gap) + 8px) !important;
+  left: var(--ml-window-gap) !important;
+  width: var(--ml-ribbon-w, 44px) !important;
+  height: 32px !important;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left .sidebar-toggle-button {
+  position: static !important;
+  width: 100% !important;
+  height: 32px !important;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+body.ml-window-floating.show-ribbon.ml-vault-pos-ribbon .workspace-sidedock-vault-profile {
+  left: var(--ml-window-gap);
+}
+
+body:has(.workspace-drawer-vault-switcher.has-active-menu).ml-window-floating.show-ribbon.ml-vault-pos-ribbon .menu.menu {
+  left: calc(var(--ml-window-gap) + var(--ml-ribbon-w) + var(--ml-ribbon-menu-gap)) !important;
 }
 
 body.ml-window-floating:not(#ml-boost) .workspace,
-body.ml-window-floating:not(#ml-boost) .workspace-split.mod-root,
-body.ml-window-floating:not(#ml-boost) .workspace-split.mod-left-split,
-body.ml-window-floating:not(#ml-boost) .workspace-split.mod-right-split {
+body.ml-window-floating:not(#ml-boost) .workspace-split.mod-root {
   background-color: var(--ml-window-frame);
 }
 body.ml-window-floating:not(#ml-boost) .workspace-ribbon.mod-primary,
 body.ml-window-floating:not(#ml-boost) .workspace-ribbon.mod-primary::before,
-body.ml-window-floating:not(#ml-boost) .workspace-ribbon.mod-primary::after {
+body.ml-window-floating:not(#ml-boost) .workspace-ribbon.mod-primary::after,
+body.ml-window-floating:not(#ml-boost) .workspace-ribbon.mod-primary .side-dock-actions,
+body.ml-window-floating:not(#ml-boost) .workspace-ribbon.mod-primary .side-dock-settings {
   border: 0;
   background: none;
   box-shadow: none;
@@ -4829,39 +5098,65 @@ body.ml-window-floating:not(#ml-boost) .workspace-ribbon.mod-primary::after {
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-root .workspace-tab-header-container {
   background-color: transparent;
 }
-body.ml-window-floating .workspace-split.mod-left-split > .workspace-tabs,
-body.ml-window-floating .workspace-split.mod-right-split > .workspace-tabs {
+body.ml-window-floating .workspace-split.mod-left-split,
+body.ml-window-floating .workspace-split.mod-right-split {
   box-sizing: border-box;
-  margin: var(--ml-window-gap);
   border: 1px solid var(--ml-card-edge);
-  border-radius: var(--ml-window-radius);
-  box-shadow: inset 0 1px 0 var(--ml-card-shine), var(--ml-card-shadow);
+  box-shadow: inset 0 1px 0 var(--ml-card-shine);
 }
-body.ml-window-floating:not(#ml-boost) .workspace-split.mod-left-split > .workspace-tabs,
-body.ml-window-floating:not(#ml-boost) .workspace-split.mod-right-split > .workspace-tabs {
+body.ml-window-floating:not(#ml-boost) .workspace-split.mod-left-split,
+body.ml-window-floating:not(#ml-boost) .workspace-split.mod-right-split {
   background-color: var(--background-secondary);
 }
-body.ml-window-floating .workspace-split.mod-left-split > .workspace-tabs {
-  width: calc(100% - var(--ml-card-left) - var(--ml-window-gap));
+body.ml-window-floating .workspace-split.mod-left-split {
+  height: calc(100% - 2 * var(--ml-window-gap)) !important;
+  margin: var(--ml-window-gap);
   margin-left: var(--ml-card-left);
   padding-left: var(--ml-card-pad);
+  border-radius: var(--ml-window-radius);
 }
-body.ml-window-floating .workspace-split.mod-right-split > .workspace-tabs {
-  width: calc(100% - 2 * var(--ml-window-gap));
+body.ml-window-floating .workspace-split.mod-right-split {
+  height: 100% !important;
+  margin: 0 0 0 var(--ml-window-gap);
+  border-width: 0 0 0 1px;
+  border-radius: var(--ml-window-radius) 0 0 var(--ml-window-radius);
 }
+body.ml-window-floating:not(#ml-boost) .workspace-split.mod-left-split .workspace-tabs,
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-left-split .workspace-tab-header-container,
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-left-split .workspace-tab-container,
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-left-split .workspace-leaf,
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-left-split .workspace-leaf-content,
+body.ml-window-floating:not(#ml-boost) .workspace-split.mod-right-split .workspace-tabs,
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-right-split .workspace-tab-header-container,
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-right-split .workspace-tab-container,
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-right-split .workspace-leaf,
 body.ml-window-floating:not(#ml-boost) .workspace-split.mod-right-split .workspace-leaf-content {
   background-color: transparent;
 }
-body.ml-window-floating .workspace-split.mod-left-split .workspace-tab-container,
-body.ml-window-floating .workspace-split.mod-right-split .workspace-tab-container {
+body.ml-window-floating .workspace-split.mod-left-split .workspace-tab-header-container {
+  padding-top: 10px;
+  padding-inline-end: 6px;
+}
+body.ml-window-floating .workspace-split.mod-left-split .workspace-tab-header-container .sidebar-toggle-button {
+  top: 10px;
+  inset-inline-end: 12px;
+}
+body.ml-window-floating .workspace-split.mod-left-split .nav-files-container {
+  padding-inline: 8px;
+  padding-bottom: 16px;
+}
+body.ml-window-floating .workspace-split.mod-left-split .workspace-tab-container {
   border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+  overflow: hidden;
+}
+body.ml-window-floating .workspace-split.mod-right-split .workspace-tab-header-container {
+  padding-inline-start: 8px;
+}
+body.ml-window-floating .workspace-split.mod-right-split .workspace-leaf-content {
+  padding-bottom: 12px;
+}
+body.ml-window-floating .workspace-split.mod-right-split .workspace-tab-container {
+  border-radius: 0 0 0 calc(var(--ml-window-radius) - 1px);
   overflow: hidden;
 }
 body.ml-window-floating.show-ribbon .workspace-split.mod-left-split .workspace-tab-container {
@@ -4871,26 +5166,13 @@ body.ml-window-floating:not(.ml-props-plain, .ml-props-compact) .metadata-contai
   border-color: var(--ml-card-edge);
   border-radius: calc(var(--ml-window-radius) - 6px);
   background-color: var(--ml-elevated-bg);
-  box-shadow: inset 0 1px 0 var(--ml-card-shine), 0 10px 28px color-mix(in srgb, #000 40%, transparent);
+  box-shadow: inset 0 1px 0 var(--ml-card-shine), 0 6px 18px color-mix(in srgb, #000 22%, transparent);
 }
 
-body.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)) .workspace-split.mod-left-split > .workspace-tabs {
-  margin-bottom: 0;
-  border-bottom-width: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-body.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
-  box-sizing: border-box;
-  width: calc(100% - var(--ml-card-left) - var(--ml-window-gap));
-  margin: 0 var(--ml-window-gap) var(--ml-window-gap) var(--ml-card-left);
-  padding-left: calc(var(--ml-card-pad) + 12px);
-  border: 1px solid var(--ml-card-edge);
-  border-top-width: 0;
-  border-radius: 0 0 var(--ml-window-radius) var(--ml-window-radius);
-}
 body.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)):not(#ml-boost) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
-  background-color: var(--background-secondary);
+  border: 0;
+  background: none;
+  box-shadow: none;
 }
 body.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher.has-active-menu {
   min-width: 0;
@@ -4913,7 +5195,7 @@ body:has(.workspace-drawer-vault-switcher.has-active-menu).ml-window-floating:is
   min-width: var(--ml-vault-menu-width);
   border-bottom-color: var(--ml-pop-border);
   border-radius: calc(var(--ml-window-radius) - 6px);
-  box-shadow: 0 8px 24px color-mix(in srgb, #000 35%, transparent);
+  box-shadow: none;
   transform-origin: bottom left;
 }
 

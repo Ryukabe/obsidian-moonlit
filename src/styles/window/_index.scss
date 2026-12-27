@@ -2,12 +2,13 @@
 //   ml-window-normal    the default. Flat panes, no CSS here on purpose.
 //   ml-window-card      the main page becomes a rounded card with a thin border and a gap around it.
 //                       The tab strip is inside the card. The sidebars stay flush with the window.
-//   ml-window-floating  the whole window is the page colour and the sidebar floats on top of it as
-//                       one rounded card, in the spirit of the floating sidebar in macOS Tahoe:
-//                       inset from the window edge, large corner radius, a hairline light edge and
-//                       a soft shadow. The sidebar element itself is the card, and with the ribbon
-//                       showing the card reaches left over the ribbon, so the ribbon, the file list
-//                       and the vault bar all sit on one surface. The note's Properties card floats too.
+//   ml-window-floating  the whole window is the page colour and the sidebars float on it as rounded
+//                       cards, in the spirit of the floating sidebar in macOS Tahoe. The left sidebar
+//                       is inset from the window edge. The right sidebar docks to the right edge of
+//                       the window (and takes the window buttons) so it seems to slide in from the
+//                       screen edge. The sidebar element itself is the card, and with the ribbon
+//                       showing the left card reaches over the ribbon, so the ribbon, the file list
+//                       and the vault bar sit on one surface. The note's Properties card floats too.
 // Only the card and floating styles change anything here, so with the default nothing moves.
 // _frame.scss holds what every style shares (window buttons, sidebar toggle spacing).
 // (ml-layout in settings/surfaces.yml is something else: the surface colours Black, Deep and Slate.)
@@ -19,8 +20,8 @@
 @use 'frame';
 
 body:is(.ml-window-card, .ml-window-floating) {
-  --ml-window-radius: 14px; // corner radius of every card
-  --ml-window-gap: 8px; // gap around a card
+  --ml-window-radius: var(--ml-window-radius-px, 14px); // corner radius of every card
+  --ml-window-gap: var(--ml-window-gap-px, 8px); // gap around a card
   --ml-window-frame: var(--tab-container-background, var(--ml-side-bg)); // colour behind the cards
 }
 
@@ -31,17 +32,22 @@ body.ml-window-card {
     background-color: var(--ml-window-frame);
   }
 
-  // The card is the whole tab group: tab strip on top, note below
+  // The card is the whole tab group: tab strip on top, note below.
+  // Height leaves room for top and bottom margins so the bottom border does not clip at the window edge.
   .workspace-split.mod-root .workspace-tabs {
+    box-sizing: border-box;
+    height: calc(100% - 2 * var(--ml-window-gap)) !important;
     margin: var(--ml-window-gap);
     border: 1px solid var(--ml-border);
     border-radius: var(--ml-window-radius);
     background-color: var(--background-primary);
   }
 
-  // The tab strip sits on the card, not on the frame
+  // The tab strip sits on the card, not on the frame. Extra inline padding keeps tabs clear of
+  // the rounded top corners.
   .workspace-split.mod-root .workspace-tab-header-container {
     background-color: transparent;
+    padding-inline: 8px;
   }
 
   // Clip the note to the rounded bottom corners. Only the note area is clipped, not the whole
@@ -54,30 +60,84 @@ body.ml-window-card {
 
 // ---- Floating ----
 body.ml-window-floating {
-  --ml-window-radius: 20px; // large, so the card stays concentric with the window corner
-  --ml-window-gap: 10px; // the card is inset from the window edge
+  --ml-window-radius: var(--ml-window-radius-px, 20px); // large, so the card stays concentric with the window corner
+  --ml-window-gap: var(--ml-window-gap-px, 10px); // the card is inset from the window edge
   --ml-window-frame: var(--background-primary); // the whole window is the page colour
   --ml-card-edge: color-mix(in srgb, var(--ml-fg) 9%, transparent); // hairline light edge
   --ml-card-shine: color-mix(in srgb, var(--ml-fg) 12%, transparent); // light line along the top
-  --ml-card-shadow: 0 16px 40px color-mix(in srgb, #000 45%, transparent);
+  // (no drop shadow: it darkened the page around the cards and made a second page colour)
 
-  // Where the left card starts and how far its content is pushed in. With the ribbon showing the
-  // card reaches left over the ribbon (the ribbon icons sit on it), and the content is pushed in by
-  // the same amount, so nothing in it moves.
+  // Where the left card starts and how far its content is pushed in. With the ribbon showing, the
+  // ribbon itself is inset by --ml-window-gap so its icons stay centered inside the card, and the
+  // card pulls left by the ribbon width so both share the exact same outer edge.
   --ml-card-left: var(--ml-window-gap);
   --ml-card-pad: 0px;
 
-  // The vault buttons on the ribbon sit a little higher so they clear the rounded corner
-  --ml-ribbon-bottom: 18px;
-  --ml-ribbon-menu-bottom: 18px;
+  // The vault buttons on the ribbon sit a little higher so they clear the rounded corner.
+  // No negative pull on the ribbon actions in Floating mode, otherwise they collide with the toggle button.
+  --ml-ribbon-pull: 0px;
+  --ml-ribbon-bottom: 20px;
+  --ml-ribbon-menu-bottom: 20px;
 
   // The line that shows when you point at the sidebar edge: softer than the full accent colour
   --divider-color-hover: color-mix(in srgb, var(--ml-accent) 45%, transparent);
 }
 
 body.ml-window-floating.show-ribbon {
-  --ml-card-left: calc(var(--ml-window-gap) - var(--ml-ribbon-w, 44px));
+  --ml-card-left: calc(-1 * var(--ml-ribbon-w, 44px));
   --ml-card-pad: var(--ml-ribbon-w, 44px);
+
+  .workspace-ribbon.mod-primary {
+    margin: var(--ml-window-gap) 0 var(--ml-window-gap) var(--ml-window-gap) !important;
+    height: calc(100% - 2 * var(--ml-window-gap)) !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    gap: 6px;
+
+    .sidebar-toggle-button {
+      position: static !important;
+      inset: auto !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100% !important;
+      height: 32px !important;
+      padding: 0;
+      margin: 0;
+
+      .clickable-icon {
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .titlebar-button-container.mod-left {
+    top: calc(var(--ml-window-gap) + 8px) !important;
+    left: var(--ml-window-gap) !important;
+    width: var(--ml-ribbon-w, 44px) !important;
+    height: 32px !important;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .sidebar-toggle-button {
+      position: static !important;
+      width: 100% !important;
+      height: 32px !important;
+      margin: 0;
+      padding: 0;
+      justify-content: center;
+    }
+  }
+
+  &.ml-vault-pos-ribbon .workspace-sidedock-vault-profile {
+    left: var(--ml-window-gap);
+  }
+}
+
+#{t.$ml-vault-open}.ml-window-floating.show-ribbon.ml-vault-pos-ribbon .menu.menu {
+  left: calc(var(--ml-window-gap) + var(--ml-ribbon-w) + var(--ml-ribbon-menu-gap)) !important;
 }
 
 body.ml-window-floating {
@@ -108,18 +168,28 @@ body.ml-window-floating {
   .workspace-split.mod-left-split,
   .workspace-split.mod-right-split {
     box-sizing: border-box;
-    margin: var(--ml-window-gap);
     border: 1px solid var(--ml-card-edge);
-    border-radius: var(--ml-window-radius);
     background-color: var(--background-secondary) !important;
-    box-shadow:
-      inset 0 1px 0 var(--ml-card-shine),
-      var(--ml-card-shadow);
+    box-shadow: inset 0 1px 0 var(--ml-card-shine);
   }
 
+  // Left: inset from the window edge. Obsidian gives the sidebar height: 100%, and the top margin
+  // would push the card's bottom past the window, so the height leaves room for both margins.
   .workspace-split.mod-left-split {
+    height: calc(100% - 2 * var(--ml-window-gap)) !important;
+    margin: var(--ml-window-gap);
     margin-left: var(--ml-card-left);
     padding-left: var(--ml-card-pad);
+    border-radius: var(--ml-window-radius);
+  }
+
+  // Right: docked to the right edge, full height, rounded only on the page side. The window buttons
+  // (minimize, maximize, close) sit at the top right of the window, so they land inside this card.
+  .workspace-split.mod-right-split {
+    height: 100% !important;
+    margin: 0 0 0 var(--ml-window-gap);
+    border-width: 0 0 0 1px;
+    border-radius: var(--ml-window-radius) 0 0 var(--ml-window-radius);
   }
 
   // Everything inside lets the card colour through
@@ -135,11 +205,42 @@ body.ml-window-floating {
   }
 
   // Clip the list to the rounded bottom corners (not the header: the toggle button hangs outside).
-  // With the ribbon showing, the bottom-left corner belongs to the ribbon side of the card.
-  .workspace-split.mod-left-split .workspace-tab-container,
-  .workspace-split.mod-right-split .workspace-tab-container {
-    border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
-    overflow: hidden;
+  // With the ribbon showing, the left card's bottom-left corner belongs to the ribbon side of it.
+  .workspace-split.mod-left-split {
+    .workspace-tab-header-container {
+      padding-top: 10px;
+      padding-inline-end: 6px;
+
+      .sidebar-toggle-button {
+        top: 10px;
+        inset-inline-end: 12px;
+      }
+    }
+
+    .nav-files-container {
+      padding-inline: 8px;
+      padding-bottom: 16px;
+    }
+
+    .workspace-tab-container {
+      border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+      overflow: hidden;
+    }
+  }
+
+  .workspace-split.mod-right-split {
+    .workspace-tab-header-container {
+      padding-inline-start: 8px;
+    }
+
+    .workspace-leaf-content {
+      padding-bottom: 12px;
+    }
+
+    .workspace-tab-container {
+      border-radius: 0 0 0 calc(var(--ml-window-radius) - 1px);
+      overflow: hidden;
+    }
   }
 
   &.show-ribbon .workspace-split.mod-left-split .workspace-tab-container {
@@ -153,7 +254,7 @@ body.ml-window-floating {
     background-color: var(--ml-elevated-bg);
     box-shadow:
       inset 0 1px 0 var(--ml-card-shine),
-      0 10px 28px color-mix(in srgb, #000 40%, transparent);
+      0 6px 18px color-mix(in srgb, #000 22%, transparent);
   }
 }
 

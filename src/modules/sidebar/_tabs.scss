@@ -128,9 +128,15 @@ $ml-tab-title: '.workspace-tab-header-inner-title';
     // the ribbon), and keep the first row clear of it.
     .workspace-tab-header-container .sidebar-toggle-button {
       position: absolute;
-      top: 0;
-      inset-inline-end: 8px;
+      top: 8px;
+      inset-inline-end: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
       margin: 0;
+      padding: 0;
     }
 
     .workspace-tab-header-container:has(.sidebar-toggle-button) .workspace-tab-header-container-inner {

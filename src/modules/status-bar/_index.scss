@@ -1,5 +1,23 @@
 // Status bar. Style Settings id: ml-statusbar (hidden until hover by default).
 
+// Hide the status bar when it has no visible items (e.g. on an empty New tab),
+// otherwise its padding and border render as an empty dark pill in the corner.
+body:not(.ml-statusbar-default) .status-bar:not(:has(.status-bar-item:not([style*='display: none']):not([style*='display:none']):not([hidden]):not(:empty))) {
+  display: none;
+}
+
+// Shared floating pill geometry for Hover and Pill styles
+body:not(.ml-statusbar-flat):not(.ml-statusbar-default):not(.ml-statusbar-plain) .status-bar {
+  inset-inline-end: 16px;
+  bottom: 16px;
+  gap: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--ml-border);
+  border-radius: 999px;
+  background-color: var(--ml-elevated-bg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
 // Hidden until hover: also the look when Style Settings is not installed.
 body:not(.ml-statusbar-pill):not(.ml-statusbar-flat):not(.ml-statusbar-default):not(.ml-statusbar-plain) .status-bar {
   opacity: 0;
@@ -11,30 +29,34 @@ body:not(.ml-statusbar-pill):not(.ml-statusbar-flat):not(.ml-statusbar-default):
   }
 }
 
-// Floating soft pill
-body.ml-statusbar-pill .status-bar {
-  inset-inline-end: 14px;
-  bottom: 14px;
-  padding: 4px 12px;
-  border: 1px solid var(--ml-border);
-  border-radius: 999px;
-  background-color: var(--ml-elevated-bg);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
-}
-
 // Flat full-width bar, in its own row so it does not cover the sidebar
 body.ml-statusbar-flat .status-bar {
   position: static;
   flex-shrink: 0;
+  box-sizing: border-box;
   width: 100%;
+  height: 28px;
+  min-height: 28px;
   justify-content: flex-end;
+  gap: 10px;
+  padding: 4px 14px;
   border-width: 1px 0 0;
+  border-color: var(--ml-border);
   border-radius: 0;
   background-color: var(--background-secondary);
 }
 
-// Plain text, always visible: Obsidian's own bar with no background.
+// Lift the fixed ribbon vault bar and its menu above the flat status bar when visible
+body.ml-statusbar-flat:has(.status-bar .status-bar-item:not([style*='display: none']):not([style*='display:none']):not([hidden]):not(:empty)) {
+  --ml-ribbon-offset: 28px;
+}
+
+// Plain text, always visible: no background, clean corner breathing room.
 body.ml-statusbar-plain .status-bar {
+  inset-inline-end: 14px;
+  bottom: 8px;
+  gap: 10px;
+  padding: 4px 0;
   border: 0;
   background-color: transparent;
 }

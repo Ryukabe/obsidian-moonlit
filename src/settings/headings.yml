@@ -1,7 +1,8 @@
+    -
         id: ml-sec-headings
         title: Headings
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-heading-style
@@ -40,7 +41,7 @@
         id: ml-sec-h1
         title: Heading 1
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h1-color
@@ -69,7 +70,7 @@
         id: ml-sec-h2
         title: Heading 2
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h2-color
@@ -98,7 +99,7 @@
         id: ml-sec-h3
         title: Heading 3
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h3-color
@@ -127,7 +128,7 @@
         id: ml-sec-h4
         title: Heading 4
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h4-color
@@ -156,7 +157,7 @@
         id: ml-sec-h5
         title: Heading 5
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h5-color
@@ -185,7 +186,7 @@
         id: ml-sec-h6
         title: Heading 6
         type: heading
-        level: 2
+        level: 3
         collapsed: true
     -
         id: ml-h6-color
@@ -210,4 +211,3 @@
         min: 300
         max: 800
         step: 50
-    -

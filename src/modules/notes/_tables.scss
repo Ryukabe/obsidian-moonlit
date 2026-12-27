@@ -7,3 +7,13 @@ body.theme-light {
   --table-header-background: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 5%);
   --table-header-background-hover: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 9%);
 }
+
+// Striped table rows (Style Settings: ml-table-striped)
+body.ml-table-striped {
+  --table-row-background-hover: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 6%);
+
+  .markdown-rendered table tbody tr:nth-child(even),
+  .cm-table-widget table tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--ml-main-bg), var(--ml-fg) 3%);
+  }
+}

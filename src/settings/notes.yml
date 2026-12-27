@@ -1,7 +1,14 @@
+    -
         id: ml-sec-notes
-        title: Notes and images
+        title: Notes and typography
         type: heading
         level: 1
+        collapsed: true
+    -
+        id: ml-sec-page
+        title: Page, images and tables
+        type: heading
+        level: 2
         collapsed: true
     -
         id: ml-line-width
@@ -23,3 +30,9 @@
         max: 24
         step: 1
         format: px
+    -
+        id: ml-table-striped
+        title: Striped table rows
+        description: Adds a soft alternating tint to even rows in markdown tables.
+        type: class-toggle
+        default: false

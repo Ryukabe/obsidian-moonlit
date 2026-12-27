@@ -4,7 +4,7 @@ body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root {
   --tab-curve: 0px;
   --tab-divider-color: transparent;
   --tab-outline-width: 0px;
-  --tab-max-width: 170px;
+  --tab-max-width: var(--ml-tab-max-w, 170px);
 
   .workspace-tab-header-container .workspace-tab-header {
     background-color: transparent;
@@ -36,6 +36,23 @@ body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root {
       color: var(--ml-fg);
     }
   }
+
+  .workspace-tab-header-container .workspace-tab-header-new-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 28px;
+    height: 28px;
+    margin: 0 2px;
+    padding: 0;
+
+    .clickable-icon {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+    }
+  }
 }
 
 // Underline: no pill, the active tab gets a slim accent line under its title.
@@ -43,7 +60,7 @@ body.ml-tabs-underline .workspace-split.mod-root {
   --tab-curve: 0px;
   --tab-divider-color: transparent;
   --tab-outline-width: 0px;
-  --tab-max-width: 170px;
+  --tab-max-width: var(--ml-tab-max-w, 170px);
 
   .workspace-tab-header-container .workspace-tab-header {
     background-color: transparent;

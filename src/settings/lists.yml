@@ -1,7 +1,8 @@
+    -
         id: ml-sec-lists
         title: Lists and tasks
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-bullet-color
@@ -66,4 +67,3 @@
         format: hex
         default-light: '#d3d0ca'
         default-dark: '#272a30'
-    -

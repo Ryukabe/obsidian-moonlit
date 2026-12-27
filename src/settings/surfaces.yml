@@ -1,8 +1,14 @@
     -
+        id: ml-sec-appearance
+        title: Appearance
+        type: heading
+        level: 1
+        collapsed: true
+    -
         id: ml-sec-layout
         title: Layout and borders
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-layout
@@ -27,4 +33,3 @@
         description: Show the thin divider lines between the sidebar, tabs and note area.
         type: class-toggle
         default: false
-    -

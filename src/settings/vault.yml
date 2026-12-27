@@ -1,7 +1,8 @@
+    -
         id: ml-sec-vault
         title: Vault bar
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-vault-pos
@@ -51,4 +52,3 @@
         description: Hides the settings button in the vault bar for good, even when you hover. Settings can still be opened with Ctrl+, (Cmd+, on Mac).
         type: class-toggle
         default: false
-    -

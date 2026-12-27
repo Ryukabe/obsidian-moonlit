@@ -86,5 +86,8 @@ $ml-deps: (
   (id: 'ml-callout-color', off: 'body:not(.ml-callout-one)', hint: 'Turn on "Use one colour for all callouts"'),
   (id: 'ml-callout-tint', off: 'body:is(.ml-callout-outline, .ml-callout-flat)', hint: 'Soft tint and side bar only'),
   (id: 'ml-callout-radius', off: 'body:is(.ml-callout-bar, .ml-callout-flat)', hint: 'Soft tint and outline only'),
-  (id: 'ml-code-radius', off: 'body.ml-code-sharp', hint: 'Not used by sharp corners')
+  (id: 'ml-code-radius', off: 'body.ml-code-sharp', hint: 'Not used by sharp corners'),
+  (id: 'ml-window-gap-px', off: 'body:not(.ml-window-card):not(.ml-window-floating)', hint: 'Card and Floating styles only'),
+  (id: 'ml-window-radius-px', off: 'body:not(.ml-window-card):not(.ml-window-floating)', hint: 'Card and Floating styles only'),
+  (id: 'ml-tab-max-w', off: 'body.ml-tabs-default', hint: 'Pill and Underline tab styles only')
 );

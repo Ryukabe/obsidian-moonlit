@@ -1,7 +1,8 @@
+    -
         id: ml-sec-tags
         title: Tags
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-tag-style
@@ -61,4 +62,3 @@
         max: 40
         step: 2
         format: '%'
-    -

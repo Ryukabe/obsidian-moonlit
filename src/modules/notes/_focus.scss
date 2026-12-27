@@ -1,0 +1,14 @@
+// Dim inactive panes: gently fades unfocused editor panes in split views.
+// Style Settings id: ml-dim-inactive.
+
+body.ml-dim-inactive .workspace-split.mod-root .workspace-leaf {
+  transition: opacity 0.2s ease;
+
+  &:not(.mod-active) {
+    opacity: 0.65;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}

@@ -29,7 +29,7 @@ body {
   position: fixed;
   left: 0;
   right: auto;
-  bottom: 0;
+  bottom: var(--ml-ribbon-offset, 0px);
   // The ribbon has z-index 10 and would paint over the bar, so the bar sits just above it.
   z-index: 12;
   // column-reverse puts the settings button on top and the vault icon last (lowest).
@@ -150,7 +150,7 @@ body {
 // (Only on the ribbon; in the sidebar the menu keeps the old design that joins the bar.)
 #{t.$ml-vault-open}.show-ribbon.ml-vault-pos-ribbon .menu.menu {
   left: calc(var(--ml-ribbon-w) + var(--ml-ribbon-menu-gap)) !important;
-  bottom: var(--ml-ribbon-menu-bottom) !important;
+  bottom: calc(var(--ml-ribbon-menu-bottom) + var(--ml-ribbon-offset, 0px)) !important;
   width: auto;
   min-width: var(--ml-vault-menu-width);
   border-bottom-color: var(--ml-pop-border);

@@ -1,7 +1,14 @@
+    -
         id: ml-sec-sidebars
-        title: Sidebars
+        title: Sidebars and navigation
         type: heading
         level: 1
+        collapsed: true
+    -
+        id: ml-sec-sidebar-tabs
+        title: Ribbon and sidebar tabs
+        type: heading
+        level: 2
         collapsed: true
     -
         id: ml-left-tabs
@@ -43,6 +50,12 @@
             -
                 label: Vertical list
                 value: ml-rtabs-vertical
+    -
+        id: ml-ribbon-always
+        title: Always show ribbon icons when sidebar is closed
+        description: By default the ribbon icons fade out when the left sidebar is collapsed and reappear on hover. Switch this on to keep them visible.
+        type: class-toggle
+        default: false
     -
         id: ml-sec-explorer
         title: File explorer
@@ -122,4 +135,3 @@
         description: Shows the thin vertical line beside the items inside a folder.
         type: class-toggle
         default: false
-    -

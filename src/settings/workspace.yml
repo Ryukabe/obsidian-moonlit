@@ -1,7 +1,8 @@
+    -
         id: ml-sec-tabs
-        title: Tabs
+        title: Tabs and panes
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-tabs
@@ -21,56 +22,26 @@
                 label: Obsidian default
                 value: ml-tabs-default
     -
-        id: ml-sec-canvas
-        title: Canvas
-        type: heading
-        level: 1
-        collapsed: true
+        id: ml-tab-max-w
+        title: Maximum tab width
+        description: How wide an open editor tab can grow before its title shortens.
+        type: variable-number-slider
+        default: 170
+        min: 110
+        max: 280
+        step: 10
+        format: px
     -
-        id: ml-canvas
-        title: Canvas style
-        description: Grid and card styling for Canvas.
-        type: class-select
-        allowEmpty: false
-        default: ml-canvas-dots
-        options:
-            -
-                label: Dots
-                value: ml-canvas-dots
-            -
-                label: No grid
-                value: ml-canvas-plain
-            -
-                label: Obsidian default
-                value: ml-canvas-default
-    -
-        id: ml-sec-bases
-        title: Bases
-        type: heading
-        level: 1
-        collapsed: true
-    -
-        id: ml-bases
-        title: Bases style
-        description: Cards and tables in Bases.
-        type: class-select
-        allowEmpty: false
-        default: ml-bases-soft
-        options:
-            -
-                label: Soft
-                value: ml-bases-soft
-            -
-                label: Striped rows
-                value: ml-bases-striped
-            -
-                label: Obsidian default
-                value: ml-bases-default
+        id: ml-dim-inactive
+        title: Dim inactive panes
+        description: Gently fades unfocused editor panes when you have split views open, and restores them on hover.
+        type: class-toggle
+        default: false
     -
         id: ml-sec-statusbar
         title: Status bar
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-statusbar
@@ -95,4 +66,3 @@
             -
                 label: Obsidian default
                 value: ml-statusbar-default
-    -

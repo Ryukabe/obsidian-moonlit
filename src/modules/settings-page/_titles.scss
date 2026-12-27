@@ -81,7 +81,8 @@
   // Level 3: just a small muted label
   .setting-item-heading[data-level='3'],
   .style-settings-heading[data-level='3'] {
-    padding: 14px 6px 4px !important;
+    padding: 12px 6px 6px !important;
+    cursor: pointer;
 
     .setting-item-name {
       font-size: 11px;

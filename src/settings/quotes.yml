@@ -1,7 +1,8 @@
+    -
         id: ml-sec-quotes
         title: Blockquotes
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-bq-style
@@ -78,4 +79,3 @@
         max: 30
         step: 1
         format: '%'
-    -

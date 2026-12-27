@@ -1,7 +1,14 @@
+    -
+        id: ml-sec-blocks
+        title: Blocks and properties
+        type: heading
+        level: 1
+        collapsed: true
+    -
         id: ml-sec-props
         title: Properties
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-props-style
@@ -64,4 +71,3 @@
         description: Hides the "Properties" heading and its fold arrow, so the properties always stay open. Unfold them first if they are folded.
         type: class-toggle
         default: false
-    -

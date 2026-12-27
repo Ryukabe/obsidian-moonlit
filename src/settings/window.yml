@@ -1,7 +1,14 @@
+    -
+        id: ml-sec-workspace
+        title: Window and workspace
+        type: heading
+        level: 1
+        collapsed: true
+    -
         id: ml-sec-window
         title: Window style
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-window-style
@@ -21,3 +28,22 @@
                 label: Floating
                 value: ml-window-floating
     -
+        id: ml-window-gap-px
+        title: Card and floating gap
+        description: Space around the window cards in Card and Floating styles.
+        type: variable-number-slider
+        default: 10
+        min: 4
+        max: 18
+        step: 1
+        format: px
+    -
+        id: ml-window-radius-px
+        title: Card and floating corner radius
+        description: How round the card corners are in Card and Floating styles.
+        type: variable-number-slider
+        default: 18
+        min: 8
+        max: 26
+        step: 1
+        format: px

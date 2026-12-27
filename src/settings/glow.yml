@@ -1,7 +1,8 @@
+    -
         id: ml-sec-glow
         title: Glow
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-glow-off
@@ -18,4 +19,3 @@
         min: 0
         max: 200
         step: 10
-    -

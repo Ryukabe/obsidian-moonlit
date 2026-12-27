@@ -1,0 +1,52 @@
+    -
+        id: ml-sec-views
+        title: Canvas, Bases and Graph
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: ml-sec-canvas
+        title: Canvas
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-canvas
+        title: Canvas style
+        description: Grid and card styling for Canvas.
+        type: class-select
+        allowEmpty: false
+        default: ml-canvas-dots
+        options:
+            -
+                label: Dots
+                value: ml-canvas-dots
+            -
+                label: No grid
+                value: ml-canvas-plain
+            -
+                label: Obsidian default
+                value: ml-canvas-default
+    -
+        id: ml-sec-bases
+        title: Bases
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-bases
+        title: Bases style
+        description: Cards and tables in Bases.
+        type: class-select
+        allowEmpty: false
+        default: ml-bases-soft
+        options:
+            -
+                label: Soft
+                value: ml-bases-soft
+            -
+                label: Striped rows
+                value: ml-bases-striped
+            -
+                label: Obsidian default
+                value: ml-bases-default

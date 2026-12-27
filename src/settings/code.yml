@@ -1,7 +1,8 @@
+    -
         id: ml-sec-code
         title: Code blocks
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-code-style
@@ -42,4 +43,3 @@
         max: 20
         step: 1
         format: px
-    -

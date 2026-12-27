@@ -1,7 +1,8 @@
+    -
         id: ml-sec-graph
         title: Graph view
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-graph-note
@@ -49,4 +50,3 @@
         description: A soft moonlit haze over the whole graph while your pointer is over it. It cannot glow one node on its own (the graph is drawn on a canvas), and it can slow very large graphs a little. Uses the Glow strength setting.
         type: class-toggle
         default: false
-    -

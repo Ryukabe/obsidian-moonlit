@@ -1,7 +1,8 @@
+    -
         id: ml-sec-icons
         title: Icons
         type: heading
-        level: 1
+        level: 2
         collapsed: true
     -
         id: ml-folder-icons
@@ -33,4 +34,3 @@
         max: 60
         step: 5
         format: '%'
-    -
