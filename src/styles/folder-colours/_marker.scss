@@ -1,6 +1,19 @@
 // Folder colour style: Side marker.
 // Style Settings ids: ml-folder-colors (ml-fcolor-marker).
+// Drawn with ::before so the bar stays straight instead of curving with the row's border-radius.
 
 body.ml-fcolor-marker .nav-folder-title {
-  box-shadow: inset 3px 0 0 var(--ml-folder-color, transparent);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: 999px;
+    background-color: var(--ml-folder-color, transparent);
+    pointer-events: none;
+  }
 }

@@ -30,7 +30,7 @@
     -
         id: ml-folder-dot
         title: Folder colour dot
-        description: Adds a small dot in the folder's colour before its name. Works with any colour style above, or on its own.
+        description: Adds a small dot in the folder's colour on the right side of the folder row. Works with any colour style above, or on its own.
         type: class-toggle
         default: false
     -

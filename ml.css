@@ -428,7 +428,7 @@ settings:
     -
         id: ml-folder-dot
         title: Folder colour dot
-        description: Adds a small dot in the folder's colour before its name. Works with any colour style above, or on its own.
+        description: Adds a small dot in the folder's colour on the right side of the folder row. Works with any colour style above, or on its own.
         type: class-toggle
         default: false
     -
@@ -2602,12 +2602,11 @@ body {
   translate: 0 calc(var(--ml-ribbon-pull) * -1);
 }
 
-body:not(.ml-ribbon-always) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
-  opacity: 0;
-  transition: opacity 0.2s ease;
+.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  visibility: visible;
 }
 
-body:not(.ml-ribbon-always) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary:is(:hover, :focus-within) .side-dock-actions {
+.workspace:not(.is-left-sidedock-open):not(#ml-boost) .workspace-ribbon.mod-primary .side-dock-actions {
   opacity: 1;
 }
 
@@ -4917,18 +4916,35 @@ body.ml-fcolor-tint .nav-folder-title:hover {
 }
 
 body.ml-fcolor-marker .nav-folder-title {
-  box-shadow: inset 3px 0 0 var(--ml-folder-color, transparent);
+  position: relative;
+}
+body.ml-fcolor-marker .nav-folder-title::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 999px;
+  background-color: var(--ml-folder-color, transparent);
+  pointer-events: none;
 }
 
-body.ml-folder-dot .nav-folder-title .nav-folder-title-content::before {
+body.ml-folder-dot .nav-folder-title {
+  position: relative;
+  padding-inline-end: 22px;
+}
+body.ml-folder-dot .nav-folder-title::after {
   content: "";
-  display: inline-block;
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
   width: 6px;
   height: 6px;
-  margin-inline-end: 8px;
+  translate: 0 -50%;
   border-radius: 50%;
-  vertical-align: middle;
   background-color: var(--ml-folder-color, transparent);
+  pointer-events: none;
 }
 
 body.ml-sel-match .nav-file-title,
@@ -4993,10 +5009,68 @@ body:is(.ml-window-card, .ml-window-floating) {
   --ml-window-radius: var(--ml-window-radius-px, 14px);
   --ml-window-gap: var(--ml-window-gap-px, 8px);
   --ml-window-frame: var(--tab-container-background, var(--ml-side-bg));
+  --divider-color-hover: color-mix(in srgb, var(--ml-accent) 40%, transparent);
 }
 
-body.ml-window-card .workspace-split.mod-root {
+body.ml-window-card:not(#ml-boost) .workspace,
+body.ml-window-card:not(#ml-boost) .workspace-split.mod-root {
   background-color: var(--ml-window-frame);
+}
+body.ml-window-card:not(#ml-boost) .workspace-ribbon.mod-primary {
+  border: 0;
+  background-color: var(--ml-window-frame);
+  box-shadow: none;
+}
+body.ml-window-card .workspace-ribbon.mod-primary::before,
+body.ml-window-card .workspace-ribbon.mod-primary::after {
+  pointer-events: none;
+}
+body.ml-window-card:not(#ml-boost) .workspace-ribbon.mod-primary::before,
+body.ml-window-card:not(#ml-boost) .workspace-ribbon.mod-primary::after {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body.ml-window-card.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+  --ml-ribbon-pull: 0px;
+  box-sizing: border-box;
+  height: calc(100% - 2 * var(--ml-window-gap)) !important;
+  gap: 6px;
+  border-radius: var(--ml-window-radius);
+}
+body.ml-window-card.show-ribbon:not(#ml-boost) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+  margin: var(--ml-window-gap) 0 var(--ml-window-gap) var(--ml-window-gap);
+  padding: 10px 0;
+  border: 1px solid var(--ml-border);
+  background-color: var(--background-primary);
+}
+body.ml-window-card.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .sidebar-toggle-button {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 32px !important;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+body.ml-window-card.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .sidebar-toggle-button .clickable-icon {
+  margin: 0 auto;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+body.ml-window-card.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  align-items: center;
+}
+body.ml-window-card.show-ribbon:not(#ml-boost) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 1;
+}
+body.ml-window-card .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
+  border-inline-end-color: transparent;
 }
 body.ml-window-card .workspace-split.mod-root .workspace-tabs {
   box-sizing: border-box;
@@ -5004,15 +5078,53 @@ body.ml-window-card .workspace-split.mod-root .workspace-tabs {
   margin: var(--ml-window-gap);
   border: 1px solid var(--ml-border);
   border-radius: var(--ml-window-radius);
+}
+body.ml-window-card:not(#ml-boost) .workspace-split.mod-root .workspace-tabs {
+  background-color: var(--background-primary);
+}
+body.ml-window-card .workspace.is-left-sidedock-open .workspace-split.mod-root .workspace-tabs {
+  margin-inline-start: 2px;
+}
+body.ml-window-card:not(#ml-boost) .workspace-split.mod-root .workspace-tab-container,
+body.ml-window-card:not(#ml-boost) .workspace-split.mod-root .workspace-leaf,
+body.ml-window-card:not(#ml-boost) .workspace-split.mod-root .workspace-leaf-content {
   background-color: var(--background-primary);
 }
 body.ml-window-card .workspace-split.mod-root .workspace-tab-header-container {
-  background-color: transparent;
   padding-inline: 8px;
+}
+body.ml-window-card:not(#ml-boost) .workspace-split.mod-root .workspace-tab-header-container {
+  background-color: transparent;
+}
+body.ml-window-card:not(.show-ribbon) .titlebar-button-container.mod-left {
+  top: calc(var(--ml-window-gap) + 6px) !important;
+  left: calc(var(--ml-window-gap) + 10px) !important;
+  height: 28px !important;
+  align-items: center;
+}
+body.ml-window-card:not(.show-ribbon) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-tab-header-container {
+  padding-inline-start: 44px;
 }
 body.ml-window-card .workspace-split.mod-root .workspace-tab-container {
   border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
   overflow: hidden;
+}
+
+body.ml-window-card:not(:has(.workspace.is-right-sidedock-open)) .titlebar-button-container.mod-right {
+  top: calc(var(--ml-window-gap) + 6px) !important;
+  right: calc(var(--ml-window-gap) + 8px) !important;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px !important;
+}
+body.ml-window-card:not(:has(.workspace.is-right-sidedock-open)) .titlebar-button-container.mod-right .titlebar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px !important;
+  height: 28px !important;
+  padding: 0;
 }
 
 body.ml-window-floating {
@@ -5055,6 +5167,9 @@ body.ml-window-floating.show-ribbon .workspace-ribbon.mod-primary .sidebar-toggl
 }
 body.ml-window-floating.show-ribbon .workspace-ribbon.mod-primary .sidebar-toggle-button .clickable-icon {
   margin: 0 auto;
+}
+body.ml-window-floating.show-ribbon:not(#ml-boost) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+  padding-top: 6px;
 }
 body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left {
   top: calc(var(--ml-window-gap) + 8px) !important;

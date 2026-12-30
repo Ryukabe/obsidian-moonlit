@@ -1,13 +1,21 @@
 // Folder colour dot: a switch that works with any colour style, or on its own.
 // Style Settings ids: ml-folder-dot.
+// Placed cleanly on the right edge of the folder row so dots line up in a column.
 
-body.ml-folder-dot .nav-folder-title .nav-folder-title-content::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-inline-end: 8px;
-  border-radius: 50%;
-  vertical-align: middle;
-  background-color: var(--ml-folder-color, transparent);
+body.ml-folder-dot .nav-folder-title {
+  position: relative;
+  padding-inline-end: 22px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 10px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background-color: var(--ml-folder-color, transparent);
+    pointer-events: none;
+  }
 }

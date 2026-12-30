@@ -23,13 +23,76 @@ body:is(.ml-window-card, .ml-window-floating) {
   --ml-window-radius: var(--ml-window-radius-px, 14px); // corner radius of every card
   --ml-window-gap: var(--ml-window-gap-px, 8px); // gap around a card
   --ml-window-frame: var(--tab-container-background, var(--ml-side-bg)); // colour behind the cards
+  // Soften the resize handle line between the sidebar and the note card
+  --divider-color-hover: color-mix(in srgb, var(--ml-accent) 40%, transparent);
 }
 
 // ---- Card: the page, tab strip included ----
 body.ml-window-card {
-  // The frame behind the card
+  // The frame behind the card and the left ribbon match seamlessly
+  .workspace,
   .workspace-split.mod-root {
-    background-color: var(--ml-window-frame);
+    background-color: var(--ml-window-frame) !important;
+  }
+
+  // Keep the ribbon borderless and aligned with the card frame when the sidebar is open
+  .workspace-ribbon.mod-primary {
+    border: 0 !important;
+    background-color: var(--ml-window-frame) !important;
+    box-shadow: none !important;
+  }
+
+  .workspace-ribbon.mod-primary::before,
+  .workspace-ribbon.mod-primary::after {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    pointer-events: none;
+  }
+
+  // When the sidebar is closed and the ribbon is showing, style the ribbon as a matching rounded
+  // companion rail with the same height, border, and corner radius as the card.
+  &.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+    --ml-ribbon-pull: 0px;
+    box-sizing: border-box;
+    height: calc(100% - 2 * var(--ml-window-gap)) !important;
+    margin: var(--ml-window-gap) 0 var(--ml-window-gap) var(--ml-window-gap) !important;
+    padding: 10px 0 !important;
+    gap: 6px;
+    border: 1px solid var(--ml-border) !important;
+    border-radius: var(--ml-window-radius);
+    background-color: var(--background-primary) !important;
+
+    .sidebar-toggle-button {
+      position: relative !important;
+      inset: auto !important;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100% !important;
+      height: 32px !important;
+      margin: 0;
+      padding: 0;
+      pointer-events: auto;
+      -webkit-app-region: no-drag;
+
+      .clickable-icon {
+        margin: 0 auto;
+        pointer-events: auto;
+        -webkit-app-region: no-drag;
+      }
+    }
+
+    .side-dock-actions {
+      align-items: center;
+      opacity: 1 !important;
+    }
+  }
+
+  // Soften the resize handle line sitting in the gap next to the card
+  .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
+    border-inline-end-color: transparent;
   }
 
   // The card is the whole tab group: tab strip on top, note below.
@@ -40,14 +103,43 @@ body.ml-window-card {
     margin: var(--ml-window-gap);
     border: 1px solid var(--ml-border);
     border-radius: var(--ml-window-radius);
-    background-color: var(--background-primary);
+    background-color: var(--background-primary) !important;
+  }
+
+  // Keep the gap between the open left sidebar resizer and the card equal to the other sides
+  .workspace.is-left-sidedock-open .workspace-split.mod-root .workspace-tabs {
+    margin-inline-start: 2px;
+  }
+
+  // Ensure the page inside the card always uses the chosen dark/page background colour
+  .workspace-split.mod-root {
+    .workspace-tab-container,
+    .workspace-leaf,
+    .workspace-leaf-content {
+      background-color: var(--background-primary) !important;
+    }
   }
 
   // The tab strip sits on the card, not on the frame. Extra inline padding keeps tabs clear of
   // the rounded top corners.
   .workspace-split.mod-root .workspace-tab-header-container {
-    background-color: transparent;
+    background-color: transparent !important;
     padding-inline: 8px;
+  }
+
+  // When the ribbon is hidden and the sidebar is closed, pull the sidebar toggle neatly inside the
+  // card's top-left header right beside the tabs instead of leaving it floating outside the corner.
+  &:not(.show-ribbon) {
+    .titlebar-button-container.mod-left {
+      top: calc(var(--ml-window-gap) + 6px) !important;
+      left: calc(var(--ml-window-gap) + 10px) !important;
+      height: 28px !important;
+      align-items: center;
+    }
+
+    .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-tab-header-container {
+      padding-inline-start: 44px;
+    }
   }
 
   // Clip the note to the rounded bottom corners. Only the note area is clipped, not the whole
@@ -55,6 +147,26 @@ body.ml-window-card {
   .workspace-split.mod-root .workspace-tab-container {
     border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
     overflow: hidden;
+  }
+}
+
+// Sit the window buttons (minimize, maximize, close) cleanly inside the Card's top-right header
+// when the right sidebar is closed, aligned vertically with the tab pills.
+body.ml-window-card:not(:has(.workspace.is-right-sidedock-open)) .titlebar-button-container.mod-right {
+  top: calc(var(--ml-window-gap) + 6px) !important;
+  right: calc(var(--ml-window-gap) + 8px) !important;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px !important;
+
+  .titlebar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px !important;
+    height: 28px !important;
+    padding: 0;
   }
 }
 
@@ -109,6 +221,11 @@ body.ml-window-floating.show-ribbon {
         margin: 0 auto;
       }
     }
+  }
+
+  // Keep the collapsed ribbon cleanly aligned with the tab bar when the left sidebar is closed
+  .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+    padding-top: 6px !important;
   }
 
   .titlebar-button-container.mod-left {

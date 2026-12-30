@@ -11,14 +11,8 @@ body {
   translate: 0 calc(var(--ml-ribbon-pull) * -1);
 }
 
-// While the left sidebar is closed, the ribbon buttons are hidden and only the sidebar toggle shows.
-// Pointing at the ribbon strip (or tabbing into it) fades the buttons in. With the sidebar open
-// nothing changes. "Always show ribbon icons" (ml-ribbon-always) keeps them visible.
-body:not(.ml-ribbon-always) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-body:not(.ml-ribbon-always) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary:is(:hover, :focus-within) .side-dock-actions {
-  opacity: 1;
+// Keep ribbon buttons visible even when the left sidebar is closed.
+.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 1 !important;
+  visibility: visible;
 }
