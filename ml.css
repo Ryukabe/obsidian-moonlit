@@ -1,4 +1,4 @@
-/* Moonlit v1.2.1 - Ryukabe
+/* Moonlit v1.3.0 - Ryukabe
    MIT License. https://github.com/Ryukabe/obsidian-moonlit */
 /* @settings
 name: Moonlit
@@ -44,6 +44,90 @@ settings:
         description: Show the thin divider lines between the sidebar, tabs and note area.
         type: class-toggle
         default: false
+    -
+        id: ml-sec-colours
+        title: Colour presets
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-preset
+        title: Colour preset (dark mode)
+        description: "Palette credits, all MIT: Catppuccin Mocha by Catppuccin; Rose Pine by Rose Pine (palette tool by mvllow); Nord by Sven Greb; Gruvbox by Pavel Pertsev (morhetz); Dracula by Dracula Theme. Links are in the README."
+        type: class-select
+        allowEmpty: false
+        default: ml-preset-moonlit
+        options:
+            -
+                label: Moonlit
+                value: ml-preset-moonlit
+            -
+                label: Catppuccin Mocha
+                value: ml-preset-catppuccin
+            -
+                label: Rose Pine
+                value: ml-preset-rosepine
+            -
+                label: Nord
+                value: ml-preset-nord
+            -
+                label: Gruvbox
+                value: ml-preset-gruvbox
+            -
+                label: Dracula
+                value: ml-preset-dracula
+            -
+                label: Custom
+                value: ml-preset-custom
+    -
+        id: ml-custom-bg
+        title: Custom - Background
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#0a0a0a'
+    -
+        id: ml-custom-sub-bg
+        title: Custom - Panels and sidebars
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#131417'
+    -
+        id: ml-custom-elevated-bg
+        title: Custom - Hover, popups and pills
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#1b1d22'
+    -
+        id: ml-custom-border
+        title: Custom - Borders
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#272a30'
+    -
+        id: ml-custom-fg
+        title: Custom - Text
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#f4f6f9'
+    -
+        id: ml-custom-fg-muted
+        title: Custom - Muted text
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#8a909c'
+    -
+        id: ml-custom-accent
+        title: Custom - Accent
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#e0ddd8'
     -
         id: ml-sec-icons
         title: Icons
@@ -1386,6 +1470,213 @@ body.theme-light {
   --ml-purple-rgb: 155, 79, 181;
   --ml-pink: #c24f84;
   --ml-pink-rgb: 194, 79, 132;
+}
+
+/*! Third-party colour palettes, MIT licensed:
+ * Catppuccin Mocha: Copyright (c) 2021 Catppuccin. https://github.com/catppuccin/palette
+ * Rose Pine: Copyright (c) 2023 Rose Pine; Copyright (c) mvllow. https://github.com/rose-pine/palette
+ * Nord: Copyright (c) 2016-present Sven Greb. https://github.com/nordtheme/nord
+ * Gruvbox: Gruvbox by Pavel Pertsev (morhetz). https://github.com/morhetz/gruvbox
+ * Dracula: Copyright (c) 2023 Dracula Theme. https://github.com/dracula/dracula-theme
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+body.theme-dark.ml-preset-catppuccin {
+  --ml-bg: #11111b;
+  --ml-bg-rgb: 17, 17, 27;
+  --ml-sub-bg: #181825;
+  --ml-sub-bg-rgb: 24, 24, 37;
+  --ml-elevated-bg: #1e1e2e;
+  --ml-elevated-bg-rgb: 30, 30, 46;
+  --ml-border: #313244;
+  --ml-border-rgb: 49, 50, 68;
+  --ml-fg: #cdd6f4;
+  --ml-fg-rgb: 205, 214, 244;
+  --ml-fg-muted: #a6adc8;
+  --ml-fg-muted-rgb: 166, 173, 200;
+  --ml-accent: #cba6f7;
+  --ml-accent-rgb: 203, 166, 247;
+  --ml-red: #f38ba8;
+  --ml-red-rgb: 243, 139, 168;
+  --ml-orange: #fab387;
+  --ml-orange-rgb: 250, 179, 135;
+  --ml-yellow: #f9e2af;
+  --ml-yellow-rgb: 249, 226, 175;
+  --ml-green: #a6e3a1;
+  --ml-green-rgb: 166, 227, 161;
+  --ml-cyan: #94e2d5;
+  --ml-cyan-rgb: 148, 226, 213;
+  --ml-blue: #89b4fa;
+  --ml-blue-rgb: 137, 180, 250;
+  --ml-purple: #cba6f7;
+  --ml-purple-rgb: 203, 166, 247;
+  --ml-pink: #f5c2e7;
+  --ml-pink-rgb: 245, 194, 231;
+}
+
+body.theme-dark.ml-preset-rosepine {
+  --ml-bg: #191724;
+  --ml-bg-rgb: 25, 23, 36;
+  --ml-sub-bg: #1f1d2e;
+  --ml-sub-bg-rgb: 31, 29, 46;
+  --ml-elevated-bg: #26233a;
+  --ml-elevated-bg-rgb: 38, 35, 58;
+  --ml-border: #403d52;
+  --ml-border-rgb: 64, 61, 82;
+  --ml-fg: #e0def4;
+  --ml-fg-rgb: 224, 222, 244;
+  --ml-fg-muted: #908caa;
+  --ml-fg-muted-rgb: 144, 140, 170;
+  --ml-accent: #c4a7e7;
+  --ml-accent-rgb: 196, 167, 231;
+  --ml-red: #eb6f92;
+  --ml-red-rgb: 235, 111, 146;
+  --ml-orange: #ebbcba;
+  --ml-orange-rgb: 235, 188, 186;
+  --ml-yellow: #f6c177;
+  --ml-yellow-rgb: 246, 193, 119;
+  --ml-green: #31748f;
+  --ml-green-rgb: 49, 116, 143;
+  --ml-cyan: #9ccfd8;
+  --ml-cyan-rgb: 156, 207, 216;
+  --ml-blue: #31748f;
+  --ml-blue-rgb: 49, 116, 143;
+  --ml-purple: #c4a7e7;
+  --ml-purple-rgb: 196, 167, 231;
+  --ml-pink: #eb6f92;
+  --ml-pink-rgb: 235, 111, 146;
+}
+
+body.theme-dark.ml-preset-nord {
+  --ml-bg: #2e3440;
+  --ml-bg-rgb: 46, 52, 64;
+  --ml-sub-bg: #3b4252;
+  --ml-sub-bg-rgb: 59, 66, 82;
+  --ml-elevated-bg: #434c5e;
+  --ml-elevated-bg-rgb: 67, 76, 94;
+  --ml-border: #4c566a;
+  --ml-border-rgb: 76, 86, 106;
+  --ml-fg: #eceff4;
+  --ml-fg-rgb: 236, 239, 244;
+  --ml-fg-muted: #d8dee9;
+  --ml-fg-muted-rgb: 216, 222, 233;
+  --ml-accent: #88c0d0;
+  --ml-accent-rgb: 136, 192, 208;
+  --ml-red: #bf616a;
+  --ml-red-rgb: 191, 97, 106;
+  --ml-orange: #d08770;
+  --ml-orange-rgb: 208, 135, 112;
+  --ml-yellow: #ebcb8b;
+  --ml-yellow-rgb: 235, 203, 139;
+  --ml-green: #a3be8c;
+  --ml-green-rgb: 163, 190, 140;
+  --ml-cyan: #8fbcbb;
+  --ml-cyan-rgb: 143, 188, 187;
+  --ml-blue: #81a1c1;
+  --ml-blue-rgb: 129, 161, 193;
+  --ml-purple: #b48ead;
+  --ml-purple-rgb: 180, 142, 173;
+  --ml-pink: #b48ead;
+  --ml-pink-rgb: 180, 142, 173;
+}
+
+body.theme-dark.ml-preset-gruvbox {
+  --ml-bg: #1d2021;
+  --ml-bg-rgb: 29, 32, 33;
+  --ml-sub-bg: #282828;
+  --ml-sub-bg-rgb: 40, 40, 40;
+  --ml-elevated-bg: #3c3836;
+  --ml-elevated-bg-rgb: 60, 56, 54;
+  --ml-border: #504945;
+  --ml-border-rgb: 80, 73, 69;
+  --ml-fg: #ebdbb2;
+  --ml-fg-rgb: 235, 219, 178;
+  --ml-fg-muted: #a89984;
+  --ml-fg-muted-rgb: 168, 153, 132;
+  --ml-accent: #fe8019;
+  --ml-accent-rgb: 254, 128, 25;
+  --ml-red: #fb4934;
+  --ml-red-rgb: 251, 73, 52;
+  --ml-orange: #fe8019;
+  --ml-orange-rgb: 254, 128, 25;
+  --ml-yellow: #fabd2f;
+  --ml-yellow-rgb: 250, 189, 47;
+  --ml-green: #b8bb26;
+  --ml-green-rgb: 184, 187, 38;
+  --ml-cyan: #8ec07c;
+  --ml-cyan-rgb: 142, 192, 124;
+  --ml-blue: #83a598;
+  --ml-blue-rgb: 131, 165, 152;
+  --ml-purple: #d3869b;
+  --ml-purple-rgb: 211, 134, 155;
+  --ml-pink: #d3869b;
+  --ml-pink-rgb: 211, 134, 155;
+}
+
+body.theme-dark.ml-preset-dracula {
+  --ml-bg: #282a36;
+  --ml-bg-rgb: 40, 42, 54;
+  --ml-sub-bg: #282a36;
+  --ml-sub-bg-rgb: 40, 42, 54;
+  --ml-elevated-bg: #44475a;
+  --ml-elevated-bg-rgb: 68, 71, 90;
+  --ml-border: #44475a;
+  --ml-border-rgb: 68, 71, 90;
+  --ml-fg: #f8f8f2;
+  --ml-fg-rgb: 248, 248, 242;
+  --ml-fg-muted: #6272a4;
+  --ml-fg-muted-rgb: 98, 114, 164;
+  --ml-accent: #bd93f9;
+  --ml-accent-rgb: 189, 147, 249;
+  --ml-red: #ff5555;
+  --ml-red-rgb: 255, 85, 85;
+  --ml-orange: #ffb86c;
+  --ml-orange-rgb: 255, 184, 108;
+  --ml-yellow: #f1fa8c;
+  --ml-yellow-rgb: 241, 250, 140;
+  --ml-green: #50fa7b;
+  --ml-green-rgb: 80, 250, 123;
+  --ml-cyan: #8be9fd;
+  --ml-cyan-rgb: 139, 233, 253;
+  --ml-blue: #8be9fd;
+  --ml-blue-rgb: 139, 233, 253;
+  --ml-purple: #bd93f9;
+  --ml-purple-rgb: 189, 147, 249;
+  --ml-pink: #ff79c6;
+  --ml-pink-rgb: 255, 121, 198;
+}
+
+body.theme-dark.ml-preset-custom {
+  --ml-bg-rgb: var(--ml-custom-bg, 10, 10, 10);
+  --ml-bg: rgb(var(--ml-bg-rgb));
+  --ml-sub-bg-rgb: var(--ml-custom-sub-bg, 19, 20, 23);
+  --ml-sub-bg: rgb(var(--ml-sub-bg-rgb));
+  --ml-elevated-bg-rgb: var(--ml-custom-elevated-bg, 27, 29, 34);
+  --ml-elevated-bg: rgb(var(--ml-elevated-bg-rgb));
+  --ml-border-rgb: var(--ml-custom-border, 39, 42, 48);
+  --ml-border: rgb(var(--ml-border-rgb));
+  --ml-fg-rgb: var(--ml-custom-fg, 244, 246, 249);
+  --ml-fg: rgb(var(--ml-fg-rgb));
+  --ml-fg-muted-rgb: var(--ml-custom-fg-muted, 138, 144, 156);
+  --ml-fg-muted: rgb(var(--ml-fg-muted-rgb));
+  --ml-accent-rgb: var(--ml-custom-accent, 224, 221, 216);
+  --ml-accent: rgb(var(--ml-accent-rgb));
 }
 
 body.theme-dark,

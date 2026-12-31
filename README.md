@@ -91,6 +91,22 @@ adjustable too.
 - **Canvas and Bases.** Calmer grids and tables, with optional striped rows.
 - **Light mode.** A simple light palette is included. Dark is the main design and gets most of the care.
 
+## Colour presets
+
+Choose one under **Style Settings > Moonlit > Appearance > Colour presets**. Presets apply to dark mode. **Custom** lets you pick your own background, panel, border, text and accent colours.
+
+### Colour credits
+
+| Preset | Creator | Source | License |
+| --- | --- | --- | --- |
+| Catppuccin Mocha | Catppuccin | https://github.com/catppuccin/palette | MIT |
+| Rosé Pine | Rosé Pine (palette tool by mvllow) | https://github.com/rose-pine/palette | MIT |
+| Nord | Sven Greb | https://github.com/nordtheme/nord | MIT |
+| Gruvbox | Pavel Pertsev (morhetz) | https://github.com/morhetz/gruvbox | MIT (stated in its README) |
+| Dracula | Dracula Theme | https://github.com/dracula/dracula-theme | MIT |
+
+Moonlit uses these colours in its own layout. The presets are not official ports.
+
 ## Install
 
 **From Obsidian**

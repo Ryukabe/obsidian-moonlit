@@ -1,5 +1,6 @@
 _head.yml
 surfaces.yml
+colours.yml
 icons.yml
 glow.yml
 window.yml

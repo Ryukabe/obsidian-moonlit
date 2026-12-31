@@ -1,0 +1,84 @@
+    -
+        id: ml-sec-colours
+        title: Colour presets
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: ml-preset
+        title: Colour preset (dark mode)
+        description: "Palette credits, all MIT: Catppuccin Mocha by Catppuccin; Rose Pine by Rose Pine (palette tool by mvllow); Nord by Sven Greb; Gruvbox by Pavel Pertsev (morhetz); Dracula by Dracula Theme. Links are in the README."
+        type: class-select
+        allowEmpty: false
+        default: ml-preset-moonlit
+        options:
+            -
+                label: Moonlit
+                value: ml-preset-moonlit
+            -
+                label: Catppuccin Mocha
+                value: ml-preset-catppuccin
+            -
+                label: Rose Pine
+                value: ml-preset-rosepine
+            -
+                label: Nord
+                value: ml-preset-nord
+            -
+                label: Gruvbox
+                value: ml-preset-gruvbox
+            -
+                label: Dracula
+                value: ml-preset-dracula
+            -
+                label: Custom
+                value: ml-preset-custom
+    -
+        id: ml-custom-bg
+        title: Custom - Background
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#0a0a0a'
+    -
+        id: ml-custom-sub-bg
+        title: Custom - Panels and sidebars
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#131417'
+    -
+        id: ml-custom-elevated-bg
+        title: Custom - Hover, popups and pills
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#1b1d22'
+    -
+        id: ml-custom-border
+        title: Custom - Borders
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#272a30'
+    -
+        id: ml-custom-fg
+        title: Custom - Text
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#f4f6f9'
+    -
+        id: ml-custom-fg-muted
+        title: Custom - Muted text
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#8a909c'
+    -
+        id: ml-custom-accent
+        title: Custom - Accent
+        description: Used when the colour preset is Custom.
+        type: variable-color
+        format: rgb-values
+        default: '#e0ddd8'
