@@ -86,7 +86,6 @@ body.ml-window-card {
 
     .side-dock-actions {
       align-items: center;
-      opacity: 1 !important;
     }
   }
 
@@ -108,7 +107,7 @@ body.ml-window-card {
 
   // Keep the gap between the open left sidebar resizer and the card equal to the other sides
   .workspace.is-left-sidedock-open .workspace-split.mod-root .workspace-tabs {
-    margin-inline-start: 2px;
+    margin-inline-start: var(--ml-window-gap);
   }
 
   // Ensure the page inside the card always uses the chosen dark/page background colour
@@ -142,11 +141,133 @@ body.ml-window-card {
     }
   }
 
+  // Optional sidebar cards in Card layout. These are independent so either sidebar can remain
+  // flush while the other gets its own inset surface.
+  &.ml-card-left-sidebar .workspace-split.mod-left-split {
+    box-sizing: border-box;
+    height: calc(100% - 2 * var(--ml-window-gap)) !important;
+    margin: var(--ml-window-gap) 0 var(--ml-window-gap) var(--ml-window-gap);
+    border: 1px solid var(--ml-border);
+    border-radius: var(--ml-window-radius);
+    background-color: var(--background-primary) !important;
+
+    .workspace-tabs,
+    .workspace-tab-header-container,
+    .workspace-tab-container,
+    .workspace-leaf,
+    .workspace-leaf-content {
+      background-color: transparent !important;
+    }
+
+    .workspace-tab-header-container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .workspace-tab-container {
+      border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+      overflow: hidden;
+    }
+  }
+
+
+  // When the left sidebar is a card, the ribbon is its leading section rather than a separate rail.
+  // The two sibling elements share one continuous surface and one outer border.
+  &.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary {
+    box-sizing: border-box;
+    height: calc(100% - 2 * var(--ml-window-gap)) !important;
+    margin: var(--ml-window-gap) 0 var(--ml-window-gap) var(--ml-window-gap) !important;
+    padding: 10px 0 !important;
+    border: 1px solid var(--ml-border) !important;
+    border-right: 0 !important;
+    border-radius: var(--ml-window-radius) 0 0 var(--ml-window-radius);
+    background-color: var(--background-primary) !important;
+    box-shadow: none !important;
+    z-index: 2;
+
+    .sidebar-toggle-button {
+      position: relative !important;
+      inset: auto !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100% !important;
+      height: 32px !important;
+      margin: 0;
+      padding: 0;
+      pointer-events: auto;
+      -webkit-app-region: no-drag;
+
+      .clickable-icon { margin: 0 auto; }
+    }
+
+    .side-dock-actions { align-items: center; }
+  }
+
+  &.ml-card-left-sidebar.show-ribbon .workspace-split.mod-left-split {
+    margin-left: 0;
+    margin-right: var(--ml-window-gap);
+    border-left: 0;
+    border-radius: 0 var(--ml-window-radius) var(--ml-window-radius) 0;
+  }
+
+  &.ml-card-left-sidebar.show-ribbon .workspace-split.mod-left-split .workspace-tab-container {
+    border-bottom-left-radius: 0;
+  }
+
+  &.ml-card-left-sidebar:not(.show-ribbon) .workspace-split.mod-left-split {
+    margin-right: var(--ml-window-gap);
+  }
+
+  &.ml-card-right-sidebar .workspace-split.mod-right-split {
+    box-sizing: border-box;
+    height: calc(100% - 2 * var(--ml-window-gap)) !important;
+    margin: var(--ml-window-gap) var(--ml-window-gap) var(--ml-window-gap) 0;
+    border: 1px solid var(--ml-border);
+    border-radius: var(--ml-window-radius);
+    background-color: var(--background-primary) !important;
+
+    .workspace-tabs,
+    .workspace-tab-header-container,
+    .workspace-tab-container,
+    .workspace-leaf,
+    .workspace-leaf-content {
+      background-color: transparent !important;
+    }
+
+    .workspace-tab-header-container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .workspace-tab-container {
+      border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+      overflow: hidden;
+    }
+  }
+
   // Clip the note to the rounded bottom corners. Only the note area is clipped, not the whole
   // card: the sidebar toggle button can hang outside the card, over the ribbon.
   .workspace-split.mod-root .workspace-tab-container {
     border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
     overflow: hidden;
+  }
+}
+
+// In Card layout, the sidebar-positioned vault menu belongs to the left sidebar card.
+// Keep its trigger and popup aligned to the card's inner width instead of the old narrow bar width.
+body.ml-window-card.ml-card-left-sidebar.ml-vault-pos-sidebar .workspace-split.mod-left-split {
+  > .workspace-sidedock-vault-profile {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher.has-active-menu {
+    width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
   }
 }
 
@@ -158,6 +279,23 @@ body.ml-window-card:not(:has(.workspace.is-right-sidedock-open)) .titlebar-butto
   display: flex;
   align-items: center;
   gap: 2px;
+  height: 28px !important;
+
+  .titlebar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px !important;
+    height: 28px !important;
+    padding: 0;
+  }
+}
+
+// Keep the window controls centered in the top edge of the right pane/card in both inset styles.
+body:is(.ml-window-card, .ml-window-floating) .titlebar-button-container.mod-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 28px !important;
 
   .titlebar-button {
@@ -229,6 +367,10 @@ body.ml-window-floating.show-ribbon {
   }
 
   .titlebar-button-container.mod-left {
+    position: absolute !important;
+    z-index: 1000 !important;
+    pointer-events: auto !important;
+    -webkit-app-region: no-drag;
     top: calc(var(--ml-window-gap) + 8px) !important;
     left: var(--ml-window-gap) !important;
     width: var(--ml-ribbon-w, 44px) !important;
@@ -296,6 +438,7 @@ body.ml-window-floating {
     height: calc(100% - 2 * var(--ml-window-gap)) !important;
     margin: var(--ml-window-gap);
     margin-left: var(--ml-card-left);
+    margin-right: var(--ml-window-gap);
     padding-left: var(--ml-card-pad);
     border-radius: var(--ml-window-radius);
   }
@@ -419,5 +562,205 @@ body.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)) .work
   #{t.$ml-vault-open}.ml-window-floating:is(:not(.show-ribbon), :not(.ml-vault-pos-ribbon)) .menu.menu {
     left: anchor(--ml-vault-bar left) !important;
     bottom: calc(anchor(--ml-vault-bar top) + 8px) !important;
+  }
+}
+
+// ---- Floating: one top line, one surface colour, roomy rows ----
+// The toggle, the first sidebar tab, the note tab and the window buttons all centre 24px from the
+// top. The sidebar and Properties (and the status bar) use Moonlit's sub-background, so they stand
+// apart from the page.
+body.ml-window-floating {
+  --ml-card-edge: color-mix(in srgb, var(--ml-fg) 11%, transparent);
+  --ml-row-h: 30px; // sidebar row height; rows are 2px apart
+
+  .workspace .workspace-split:is(.mod-left-split, .mod-right-split) {
+    background-color: var(--ml-surface) !important;
+    border-color: var(--ml-card-edge);
+    box-shadow: none !important;
+
+    // Hover must still show on the raised colour
+    --nav-item-background-hover: color-mix(in srgb, var(--ml-surface), var(--ml-fg) 7%);
+  }
+
+  .workspace .workspace-split.mod-left-split {
+    margin-top: 6px !important;
+    height: calc(100% - 6px - var(--ml-window-gap)) !important;
+
+    .workspace-tab-header-container {
+      padding-top: 2px !important;
+
+      .sidebar-toggle-button {
+        top: 2px !important;
+      }
+    }
+
+    .workspace-tab-header-inner {
+      height: var(--ml-row-h) !important;
+      padding-block: 0 !important;
+    }
+
+    .nav-files-container .tree-item-self {
+      min-height: var(--ml-row-h);
+      align-items: center;
+      margin-bottom: 2px !important;
+    }
+  }
+
+  &:is(.ml-ltabs-icons, .ml-ltabs-names, .ml-ltabs-both) .workspace-split.mod-left-split .workspace-tab-header-container {
+    margin-top: -3px;
+  }
+
+  // Note tab bar, right sidebar toggle and window buttons move down to the same line
+  .workspace-split.mod-root .workspace-tab-header-container {
+    .workspace-tab-header-inner {
+      translate: 0 2px !important;
+    }
+
+    .workspace-tab-header-new-tab,
+    .workspace-tab-header-tab-list,
+    .sidebar-toggle-button {
+      translate: 0 4px;
+    }
+  }
+
+  .titlebar-button-container.mod-right {
+    top: 10px !important;
+  }
+
+  &:not(.ml-props-plain, .ml-props-compact) .metadata-container {
+    background-color: var(--ml-surface) !important;
+    box-shadow: none !important;
+  }
+
+  &.show-ribbon {
+    // Nothing may sit over the toggle and swallow its clicks
+    .titlebar-button-container.mod-left {
+      top: 11px !important;
+      height: 26px !important;
+      pointer-events: none !important;
+
+      .sidebar-toggle-button {
+        height: 26px !important;
+        pointer-events: auto !important;
+      }
+    }
+
+    .workspace .workspace-ribbon.mod-primary {
+      position: relative;
+      z-index: 11; // above the card, below the ribbon vault bar (12)
+      margin-top: 6px !important;
+      height: calc(100% - 6px - var(--ml-window-gap)) !important;
+      padding-top: 5px !important;
+
+      &::before,
+      &::after {
+        pointer-events: none;
+        -webkit-app-region: no-drag;
+      }
+
+      .sidebar-toggle-button,
+      .side-dock-ribbon-action {
+        position: relative;
+        z-index: 2;
+        pointer-events: auto;
+        -webkit-app-region: no-drag;
+      }
+
+      .sidebar-toggle-button {
+        height: 26px !important;
+      }
+    }
+
+    // Open sidebar: buttons always visible. The first is level with Search, the rest with folders
+    .workspace.is-left-sidedock-open .workspace-ribbon.mod-primary .side-dock-actions {
+      opacity: 1;
+      visibility: visible;
+      translate: none;
+      margin-top: -2px;
+      gap: 2px;
+
+      .side-dock-ribbon-action {
+        height: var(--ml-row-h);
+        padding-block: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .side-dock-ribbon-action:first-child {
+        margin-bottom: 6px;
+      }
+    }
+  }
+}
+
+// ---- One sub-background for every surface ----
+// The colour of the Properties box. In Deep and Slate the page is already that colour, so the
+// surfaces take the base colour there instead.
+body.theme-dark,
+body.theme-light {
+  --ml-surface: var(--ml-sub-bg);
+}
+
+body.theme-dark:is(.ml-layout-deep, .ml-layout-slate) {
+  --ml-surface: var(--ml-bg);
+}
+
+body:not(.ml-props-plain, .ml-props-compact) .metadata-container {
+  background-color: var(--ml-surface) !important;
+}
+
+// ---- Card ----
+body.ml-window-card {
+  // Sidebar cards and the ribbon joined to them
+  &.ml-card-left-sidebar .workspace-split.mod-left-split,
+  &.ml-card-right-sidebar .workspace-split.mod-right-split,
+  &.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary,
+  &.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+    background-color: var(--ml-surface) !important;
+    --nav-item-background-hover: color-mix(in srgb, var(--ml-surface), var(--ml-fg) 7%);
+  }
+
+  // The toggle sits level with the first sidebar tab and the note tab
+  &.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary,
+  &.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+    padding-top: 4px !important;
+
+    .side-dock-actions {
+      margin-top: 6px;
+    }
+  }
+
+  // Window buttons stay inside the right-hand card when the right sidebar is open
+  .titlebar-button-container.mod-right {
+    top: calc(var(--ml-window-gap) + 7px) !important;
+    right: calc(var(--ml-window-gap) + 8px) !important;
+    gap: 2px;
+  }
+
+  .workspace.is-right-sidedock-open .workspace-split.mod-right-split .workspace-tab-header-container {
+    padding-inline-end: 104px;
+  }
+}
+
+// ---- Sidebar panels: nothing inside keeps the page colour ----
+body.ml-window-card.ml-card-left-sidebar .workspace-split.mod-left-split,
+body.ml-window-card.ml-card-right-sidebar .workspace-split.mod-right-split,
+body.ml-window-floating .workspace .workspace-split:is(.mod-left-split, .mod-right-split) {
+  // Views and plugins take their fills from these, so they all follow the panel
+  --background-primary: var(--ml-surface);
+  --background-secondary: var(--ml-surface);
+  --search-result-background: var(--ml-surface);
+  --ml-knockout: var(--ml-surface);
+
+  // Vault bar at the foot of the panel
+  .workspace-sidedock-vault-profile {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  // Backlink and search result boxes: same fill, told apart by their border
+  .search-result-file-matches {
+    background-color: transparent !important;
   }
 }

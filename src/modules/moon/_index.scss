@@ -57,8 +57,3 @@ body.theme-dark {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #{t.$ml-moon-on} .workspace-leaf-content[data-type='empty']::after {
-    animation: none;
-  }
-}

@@ -4,8 +4,6 @@
 @use '../../core/tools' as t;
 
 body {
-  --ml-vault-menu-left: 52px;
-  --ml-vault-menu-bottom: 36px;
   --ml-vault-menu-width: 186px;
   --ml-vault-bar-room: 9px; // the bar grows this far down, to the bottom edge of the window, while the menu is open
   --ml-vault-ghost-h: 96px; // height of the strip that folds back on close (shorter than the panel)

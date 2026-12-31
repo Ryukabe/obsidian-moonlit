@@ -18,6 +18,7 @@ body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root {
     .workspace-tab-header-inner {
       border-radius: 999px;
       height: 28px;
+      translate: 0 -2px; // level with the + and window buttons
       align-self: center;
       padding-inline: 12px 6px;
       gap: 6px;

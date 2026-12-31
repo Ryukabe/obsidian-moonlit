@@ -68,8 +68,8 @@ $ml-folder-colors: blue, cyan, green, yellow, orange, red, pink, purple;
 $ml-deps: (
   (id: 'ml-icon-tint', off: 'body:is(.ml-folder-outline, .ml-folder-filled, .ml-folder-arrows)', hint: 'Duotone icon style only'),
   (id: 'ml-sel-tint', off: 'body:is(.ml-sel-accent, .ml-sel-dot)', hint: 'Subtle selected item only'),
-  (id: 'ml-sel-match', off: 'body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint)', hint: 'Needs folder colours turned on'),
-  (id: 'ml-fcolor-cycle', off: 'body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint)', hint: 'Needs folder colours turned on'),
+  (id: 'ml-sel-match', off: 'body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot)', hint: 'Needs folder colours turned on'),
+  (id: 'ml-fcolor-cycle', off: 'body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot)', hint: 'Needs folder colours turned on'),
   (id: 'ml-ftint', off: 'body:not(.ml-fcolor-tint)', hint: 'Tinted folder rows only'),
   (id: 'ml-moon-px', off: 'body.ml-shortcuts', hint: 'Only while the moon is shown'),
   (id: 'ml-moon-ypos', off: 'body.ml-shortcuts', hint: 'Only while the moon is shown'),
@@ -88,6 +88,8 @@ $ml-deps: (
   (id: 'ml-callout-radius', off: 'body:is(.ml-callout-bar, .ml-callout-flat)', hint: 'Soft tint and outline only'),
   (id: 'ml-code-radius', off: 'body.ml-code-sharp', hint: 'Not used by sharp corners'),
   (id: 'ml-window-gap-px', off: 'body:not(.ml-window-card):not(.ml-window-floating)', hint: 'Card and Floating styles only'),
+  (id: 'ml-card-left-sidebar', off: 'body:not(.ml-window-card)', hint: 'Card window style only'),
+  (id: 'ml-card-right-sidebar', off: 'body:not(.ml-window-card)', hint: 'Card window style only'),
   (id: 'ml-window-radius-px', off: 'body:not(.ml-window-card):not(.ml-window-floating)', hint: 'Card and Floating styles only'),
   (id: 'ml-tab-max-w', off: 'body.ml-tabs-default', hint: 'Pill and Underline tab styles only')
 );

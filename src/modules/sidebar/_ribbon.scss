@@ -1,5 +1,5 @@
-// Left ribbon: vertical alignment with sidebar tabs and auto-hide when left sidebar is closed.
-// Style Settings ids: none.
+// Left ribbon: vertical alignment with sidebar tabs and optional auto-hide when the left sidebar is closed.
+// Style Settings id: ml-ribbon-always.
 
 body {
   --ml-ribbon-pull: 10px;
@@ -9,10 +9,37 @@ body {
 // 10px higher, so the gap under the sidebar toggle matches the spacing of the Files / Search rows.
 .workspace-ribbon.mod-primary .side-dock-actions {
   translate: 0 calc(var(--ml-ribbon-pull) * -1);
+  transition: opacity 0.18s ease, visibility 0.18s ease;
 }
 
-// Keep ribbon buttons visible even when the left sidebar is closed.
-.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
-  opacity: 1 !important;
+// In Normal and Floating layouts the ribbon is a compact rail on the page: reveal its actions
+// only while the pointer or keyboard focus is on the rail. The sidebar toggle is separate and
+// remains available at all times.
+body:not(.ml-window-card):not(.ml-ribbon-always) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 0;
+  visibility: hidden;
+}
+
+body:not(.ml-window-card):not(.ml-ribbon-always) .workspace-ribbon.mod-primary:is(:hover, :focus-within) .side-dock-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+// Explicitly enabled: keep the icons visible while the sidebar is closed.
+body.ml-ribbon-always .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+// Card mode treats the collapsed ribbon as a permanent companion rail, so its actions stay visible.
+body.ml-window-card .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+// Normal style: with the left sidebar open the ribbon buttons stay visible.
+// (When it is closed they still follow the "Always show ribbon icons" option.)
+body:not(.ml-window-card):not(.ml-window-floating) .workspace.is-left-sidedock-open .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 1;
   visibility: visible;
 }
