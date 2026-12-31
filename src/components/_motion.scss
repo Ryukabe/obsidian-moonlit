@@ -9,8 +9,8 @@ body {
   --ml-pop-row: color-mix(in srgb, var(--ml-accent) 10%, transparent);
 
   // Vault changer position: tune these two if it does not sit right above the vault bar.
-  --ml-vault-menu-left: 44px;
-  --ml-vault-menu-bottom: 44px;
+  --ml-vault-menu-left: 52px;
+  --ml-vault-menu-bottom: 36px;
 }
 
 // These animate the individual `translate` and `scale` properties, never `transform`: Obsidian
@@ -100,5 +100,18 @@ body {
   to {
     opacity: 1;
     translate: 0 0;
+  }
+}
+
+
+// Honour the operating system's reduced-motion preference across the whole theme.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

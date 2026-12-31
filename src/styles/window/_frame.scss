@@ -36,3 +36,18 @@ body:not(.show-ribbon) .workspace-split.mod-left-split .workspace-tab-header-con
     inset-inline-end: 12px;
   }
 }
+
+
+// Keep the left sidebar toggle above the floating ribbon rail. Without an explicit stacking
+// level the ribbon can intercept pointer input when the sidebar is collapsed.
+body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left {
+  z-index: 30;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+
+  .sidebar-toggle-button,
+  .sidebar-toggle-button .clickable-icon {
+    pointer-events: auto;
+    -webkit-app-region: no-drag;
+  }
+}

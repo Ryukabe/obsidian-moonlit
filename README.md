@@ -5,16 +5,15 @@
   with a softly glowing moon on the empty view.
 </p>
 
-<p align="center">
-  <img src="screenshot.png" alt="Moonlit: a dark Obsidian theme with a glowing moon">
-</p>
+![Moonlit](screenshot.png)
+
 
 Moonlit is for people who want Obsidian to look quiet. The surfaces are dark and close in tone, edges are
 hairlines instead of hard borders, hover and focus states glow softly, and nothing shouts. It looks good
 the moment you install it, and nearly everything can be changed later without touching any CSS.
 
 - **Looks finished out of the box.** Every option has a sensible default, so you only change what you want to.
-- **Three window styles.** Flat, a rounded page card, or a floating sidebar in the spirit of macOS.
+- **Three window styles.** Flat, a rounded page card, or a floating sidebar in the spirit of macOS. Card mode can also give the sidebars their own cards.
 - **A vault bar you can place.** Keep the vault icon and settings button on the ribbon or in the sidebar.
 - **Made to be adjusted.** Around a hundred options in Style Settings, grouped into collapsed sections.
 
@@ -39,9 +38,8 @@ the moment you install it, and nearly everything can be changed later without to
 On the empty view a soft moon replaces the usual list of shortcuts. You can change its size, move it up or
 down, set how strongly it glows, or switch back to the shortcuts list.
 
-<p align="center">
-  <img src="docs/images/moon.png" alt="The empty view with the glowing moon">
-</p>
+![The moon on the empty view](docs/images/moon.png)
+
 
 ### Surface layouts
 
@@ -49,19 +47,14 @@ Three layouts decide how dark colours are shared between the sidebar and the pag
 **One colour (black)**, **Deep sidebar** (a lighter note area next to a black sidebar) and
 **One colour (slate)**. A separate switch shows or hides the borders between panes.
 
-<p align="center">
-  <img src="docs/images/layouts.png" alt="The three surface layouts side by side">
-</p>
 
 ### Window styles
 
 **Normal** is the flat layout. **Card** turns the page, tabs included, into a rounded card. **Floating**
 lifts the sidebars off the window edge. See [Window styles in detail](#window-styles-in-detail).
 
-<p align="center">
-  <img src="docs/images/window-card.png" alt="Card window style" width="49%">
-  <img src="docs/images/window-floating.png" alt="Floating window style" width="49%">
-</p>
+![Normal, Card and Floating](docs/images/window-styles.png)
+
 
 ### The vault bar
 
@@ -69,9 +62,6 @@ The vault icon (the moon), the vault name and the help and settings buttons can 
 the bottom of the sidebar. They fade in when you point at them, or stay visible if you prefer. See
 [The vault bar](#the-vault-bar).
 
-<p align="center">
-  <img src="docs/images/vault-bar.png" alt="The vault bar on the ribbon and in the sidebar">
-</p>
 
 ### Notes
 
@@ -79,9 +69,8 @@ Notes get a few quiet touches: headings with a soft accent bar, tinted callouts,
 card-style properties, tag pills, circle checkboxes and gently rounded code blocks. Each one has its own
 style options.
 
-<p align="center">
-  <img src="docs/images/notes.png" alt="A note with headings, callouts, properties and tasks">
-</p>
+![Code, quotes, callouts, headings and lists](docs/images/notes.png)
+
 
 ### Folders and sidebar
 
@@ -89,9 +78,8 @@ Folders get duotone icons, and can also take a colour of their own (icon, name, 
 side marker, optionally cycling through a palette). The selected row, row radius and indent guides are
 adjustable too.
 
-<p align="center">
-  <img src="docs/images/folders.png" alt="Coloured folders in the file explorer">
-</p>
+![Folder colour styles](docs/images/folders.png)
+
 
 ### And more
 
@@ -99,7 +87,7 @@ adjustable too.
 - **Tabs.** Pill, underline, or Obsidian's default tabs.
 - **Window buttons that match.** In a frameless window, minimize, maximize and close follow the palette
   instead of sitting on a black block.
-- **Status bar.** Hidden until you point at it, a floating pill, a flat bar, or plain text.
+- **Status bar.** Hidden until you point at it, a floating pill, a flat bar, or plain text; it follows the main page as sidebars open and close.
 - **Canvas and Bases.** Calmer grids and tables, with optional striped rows.
 - **Light mode.** A simple light palette is included. Dark is the main design and gets most of the care.
 
@@ -138,13 +126,13 @@ Every section starts collapsed, and each option has a reset arrow that takes it 
 
 ## Window styles in detail
 
-Pick one under **Style Settings > Moonlit > Window and workspace > Window style**.
+Pick one under **Style Settings > Moonlit > Window and workspace > Window style**. In Card mode, use **Left sidebar as a card** and **Right sidebar as a card** to give either sidebar its own rounded surface.
 
 | Style | What it does |
 | --- | --- |
 | **Normal** | The flat layout. This is the default. |
-| **Card** | The main page, tab strip included, becomes a rounded card with a thin border and a gap around it. The sidebars stay flush with the window. |
-| **Floating** | The whole window takes the page colour. The left sidebar floats on it as one rounded card, inset from the window edge, with a hairline light edge. With the ribbon showing, the card reaches over the ribbon, so the ribbon, the file list and the vault bar sit on one surface. The right sidebar docks to the right edge of the window, full height, so it seems to slide in from the screen edge, and the window buttons sit inside it. The note's Properties card floats too. |
+| **Card** | The main page, tab strip included, becomes a rounded card with a thin border and a gap around it. The left and right sidebars can optionally become separate cards too, in the same shade as the Properties box. |
+| **Floating** | The whole window takes the page colour. The left sidebar floats on it as one rounded card, inset from the window edge, with a hairline light edge. With the ribbon showing, the card reaches over the ribbon, so the ribbon, the file list and the vault bar sit on one surface. The right sidebar docks to the right edge of the window, full height, so it seems to slide in from the screen edge, and the window buttons sit inside it. The sidebars and the Properties card share one shade, a step apart from the page. |
 
 ## The vault bar
 

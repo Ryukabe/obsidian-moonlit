@@ -68,9 +68,12 @@ function build() {
       .replace(/url\((['"]?)ML_ASSET:([^'")]+)\1\)/g, (_, _q, name) =>
         `url("${toUri(fs.readFileSync(path.join(srcDir, 'assets', name + '.svg'), 'utf8'))}")`);
 
-  // The Style Settings block is added verbatim (Sass would strip it from minified output).
-  fs.writeFileSync(path.join(root, 'theme.css'), banner + settings + compiled('compressed') + '\n');
-  fs.writeFileSync(path.join(root, 'ml.css'), banner + settings + compiled('expanded') + '\n');
+  // Compile both outputs before writing either file, so a failed second compile cannot leave
+  // theme.css and ml.css out of sync. The Style Settings block is added verbatim.
+  const releaseCss = compiled('compressed');
+  const readableCss = compiled('expanded');
+  fs.writeFileSync(path.join(root, 'theme.css'), banner + settings + releaseCss + '\n');
+  fs.writeFileSync(path.join(root, 'ml.css'), banner + settings + readableCss + '\n');
 
   const dest = loadEnv().OBSIDIAN_PATH;
   if (dest) {
@@ -84,16 +87,25 @@ function build() {
 }
 
 function safeBuild() {
-  try { build(); } catch (err) { console.error(err.message); }
+  try {
+    build();
+    return true;
+  } catch (err) {
+    console.error(err.stack || err.message);
+    return false;
+  }
 }
 
-safeBuild();
-
 if (watch) {
+  // Watch mode stays alive after a failed build so the next edit can recover it.
+  safeBuild();
   let timer;
   fs.watch(srcDir, { recursive: true }, () => {
     clearTimeout(timer);
     timer = setTimeout(safeBuild, 100);
   });
   console.log('Watching src/ for changes...');
+} else if (!safeBuild()) {
+  // A one-shot build must fail so CI and release workflows cannot publish stale CSS.
+  process.exitCode = 1;
 }

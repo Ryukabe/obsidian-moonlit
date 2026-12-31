@@ -28,6 +28,18 @@
                 label: Floating
                 value: ml-window-floating
     -
+        id: ml-card-left-sidebar
+        title: Left sidebar as a card
+        description: In Card layout, give the left sidebar its own inset rounded surface.
+        type: class-toggle
+        default: false
+    -
+        id: ml-card-right-sidebar
+        title: Right sidebar as a card
+        description: In Card layout, give the right sidebar its own inset rounded surface.
+        type: class-toggle
+        default: false
+    -
         id: ml-window-gap-px
         title: Card and floating gap
         description: Space around the window cards in Card and Floating styles.

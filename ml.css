@@ -1,4 +1,4 @@
-/* Moonlit v1.2.0 - Ryukabe
+/* Moonlit v1.2.1 - Ryukabe
    MIT License. https://github.com/Ryukabe/obsidian-moonlit */
 /* @settings
 name: Moonlit
@@ -130,6 +130,18 @@ settings:
             -
                 label: Floating
                 value: ml-window-floating
+    -
+        id: ml-card-left-sidebar
+        title: Left sidebar as a card
+        description: In Card layout, give the left sidebar its own inset rounded surface.
+        type: class-toggle
+        default: false
+    -
+        id: ml-card-right-sidebar
+        title: Right sidebar as a card
+        description: In Card layout, give the right sidebar its own inset rounded surface.
+        type: class-toggle
+        default: false
     -
         id: ml-window-gap-px
         title: Card and floating gap
@@ -1500,8 +1512,8 @@ body {
   --ml-pop-border: color-mix(in srgb, var(--ml-border) 80%, transparent);
   --ml-pop-shadow: 0 10px 28px color-mix(in srgb, #000 45%, transparent);
   --ml-pop-row: color-mix(in srgb, var(--ml-accent) 10%, transparent);
-  --ml-vault-menu-left: 44px;
-  --ml-vault-menu-bottom: 44px;
+  --ml-vault-menu-left: 52px;
+  --ml-vault-menu-bottom: 36px;
 }
 
 @keyframes ml-pop-in {
@@ -1574,6 +1586,16 @@ body {
   to {
     opacity: 1;
     translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(#ml-boost),
+  *:not(#ml-boost)::before,
+  *:not(#ml-boost)::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
   }
 }
 body {
@@ -2196,11 +2218,6 @@ body.theme-dark:not(.ml-shortcuts):not([class*=ml-scheme-]) .workspace-leaf-cont
   animation: ml-breathe 8s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body.theme-dark:not(.ml-shortcuts):not([class*=ml-scheme-]) .workspace-leaf-content[data-type=empty]::after {
-    animation: none;
-  }
-}
 body {
   --ml-icon-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.8 4.6 H9.1 C9.6 4.6 10.1 4.8 10.4 5.2 L11.5 6.5 C11.8 6.9 12.3 7.1 12.8 7.1 H18.2 A2.7 2.7 0 0 1 20.9 9.8 V16.4 A2.7 2.7 0 0 1 18.2 19.1 H5.8 A2.7 2.7 0 0 1 3.1 16.4 V7.3 A2.7 2.7 0 0 1 5.8 4.6 Z' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --ml-icon-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.1 15.6 V7.3 A2.7 2.7 0 0 1 5.8 4.6 H9.1 C9.6 4.6 10.1 4.8 10.4 5.2 L11.5 6.5 C11.8 6.9 12.3 7.1 12.8 7.1 H17.6 A2.7 2.7 0 0 1 20.3 9.8 V10.4' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7.6 10.4 H20.6 A1.9 1.9 0 0 1 22.4 12.9 L20.9 17.3 A2.7 2.7 0 0 1 18.4 19.1 H5.4 A1.9 1.9 0 0 1 3.6 16.6 L4.9 12.2 A2.7 2.7 0 0 1 7.6 10.4 Z' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -2600,14 +2617,32 @@ body {
 
 .workspace-ribbon.mod-primary .side-dock-actions {
   translate: 0 calc(var(--ml-ribbon-pull) * -1);
+  transition: opacity 0.18s ease, visibility 0.18s ease;
 }
 
-.workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+body:not(.ml-window-card):not(.ml-ribbon-always) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 0;
+  visibility: hidden;
+}
+
+body:not(.ml-window-card):not(.ml-ribbon-always) .workspace-ribbon.mod-primary:is(:hover, :has(:focus-visible)) .side-dock-actions {
+  opacity: 1;
   visibility: visible;
 }
 
-.workspace:not(.is-left-sidedock-open):not(#ml-boost) .workspace-ribbon.mod-primary .side-dock-actions {
+body.ml-ribbon-always .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
   opacity: 1;
+  visibility: visible;
+}
+
+body.ml-window-card .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+body:not(.ml-window-card):not(.ml-window-floating) .workspace.is-left-sidedock-open .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 1;
+  visibility: visible;
 }
 
 body {
@@ -2750,8 +2785,6 @@ body .workspace-drawer-vault-profile:focus-within .workspace-drawer-vault-switch
 }
 
 body {
-  --ml-vault-menu-left: 52px;
-  --ml-vault-menu-bottom: 36px;
   --ml-vault-menu-width: 186px;
   --ml-vault-bar-room: 9px;
   --ml-vault-ghost-h: 96px;
@@ -3947,19 +3980,19 @@ body:is(.ml-sel-accent, .ml-sel-dot) .setting-item[data-id=ml-sel-tint] .setting
   color: var(--ml-fg-muted);
 }
 
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-sel-match] {
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-sel-match] {
   cursor: not-allowed;
 }
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-sel-match] .setting-item-control {
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-sel-match] .setting-item-control {
   opacity: 0.35;
   pointer-events: none;
   filter: saturate(0.4);
 }
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-sel-match] .setting-item-name,
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-sel-match] .setting-item-description {
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-sel-match] .setting-item-name,
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-sel-match] .setting-item-description {
   opacity: 0.55;
 }
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-sel-match] .setting-item-name::after {
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-sel-match] .setting-item-name::after {
   content: "  -  Needs folder colours turned on";
   font-size: 11px;
   font-weight: 500;
@@ -3967,19 +4000,19 @@ body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-ite
   color: var(--ml-fg-muted);
 }
 
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-fcolor-cycle] {
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-fcolor-cycle] {
   cursor: not-allowed;
 }
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-fcolor-cycle] .setting-item-control {
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-fcolor-cycle] .setting-item-control {
   opacity: 0.35;
   pointer-events: none;
   filter: saturate(0.4);
 }
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-fcolor-cycle] .setting-item-name,
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-fcolor-cycle] .setting-item-description {
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-fcolor-cycle] .setting-item-name,
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-fcolor-cycle] .setting-item-description {
   opacity: 0.55;
 }
-body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint) .setting-item[data-id=ml-fcolor-cycle] .setting-item-name::after {
+body:not(.ml-fcolor-icon):not(.ml-fcolor-name):not(.ml-fcolor-tint):not(.ml-fcolor-marker):not(.ml-folder-dot) .setting-item[data-id=ml-fcolor-cycle] .setting-item-name::after {
   content: "  -  Needs folder colours turned on";
   font-size: 11px;
   font-weight: 500;
@@ -4347,6 +4380,46 @@ body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-wind
   color: var(--ml-fg-muted);
 }
 
+body:not(.ml-window-card) .setting-item[data-id=ml-card-left-sidebar] {
+  cursor: not-allowed;
+}
+body:not(.ml-window-card) .setting-item[data-id=ml-card-left-sidebar] .setting-item-control {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: saturate(0.4);
+}
+body:not(.ml-window-card) .setting-item[data-id=ml-card-left-sidebar] .setting-item-name,
+body:not(.ml-window-card) .setting-item[data-id=ml-card-left-sidebar] .setting-item-description {
+  opacity: 0.55;
+}
+body:not(.ml-window-card) .setting-item[data-id=ml-card-left-sidebar] .setting-item-name::after {
+  content: "  -  Card window style only";
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ml-fg-muted);
+}
+
+body:not(.ml-window-card) .setting-item[data-id=ml-card-right-sidebar] {
+  cursor: not-allowed;
+}
+body:not(.ml-window-card) .setting-item[data-id=ml-card-right-sidebar] .setting-item-control {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: saturate(0.4);
+}
+body:not(.ml-window-card) .setting-item[data-id=ml-card-right-sidebar] .setting-item-name,
+body:not(.ml-window-card) .setting-item[data-id=ml-card-right-sidebar] .setting-item-description {
+  opacity: 0.55;
+}
+body:not(.ml-window-card) .setting-item[data-id=ml-card-right-sidebar] .setting-item-name::after {
+  content: "  -  Card window style only";
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ml-fg-muted);
+}
+
 body:not(.ml-window-card):not(.ml-window-floating) .setting-item[data-id=ml-window-radius-px] {
   cursor: not-allowed;
 }
@@ -4404,6 +4477,7 @@ body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root .wo
 body:not(.ml-tabs-underline):not(.ml-tabs-default) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
   border-radius: 999px;
   height: 28px;
+  translate: 0 -2px;
   align-self: center;
   padding-inline: 12px 6px;
   gap: 6px;
@@ -4517,15 +4591,60 @@ body:not(.ml-statusbar-default) .status-bar:not(:has(.status-bar-item:not([style
   display: none;
 }
 
+body {
+  anchor-scope: --ml-main-page;
+}
+
+body:not(.ml-window-card) .workspace-split.mod-root {
+  anchor-name: --ml-main-page;
+}
+
+body.ml-window-card .workspace-split.mod-root .workspace-tabs {
+  anchor-name: --ml-main-page;
+}
+
+body:not(.is-mobile) .status-bar {
+  --ml-sx: 12px;
+  --ml-sy: 12px;
+  position: fixed;
+  inset: auto var(--ml-sx) var(--ml-sy) auto;
+  margin: 0;
+  translate: none;
+  z-index: var(--layer-popover, 30);
+}
+
+body.ml-window-floating:not(.is-mobile) .status-bar {
+  --ml-sx: var(--ml-window-gap);
+  --ml-sy: var(--ml-window-gap);
+}
+
+body:is(.ml-statusbar-flat, .ml-statusbar-default):not(.is-mobile) .status-bar {
+  --ml-sx: 0px;
+  --ml-sy: 0px;
+}
+
+body.ml-window-card:is(.ml-statusbar-flat, .ml-statusbar-default):not(.is-mobile) .status-bar {
+  --ml-sx: 1px;
+  --ml-sy: 1px;
+}
+
+@supports (right: anchor(--ml-main-page right)) {
+  body:not(.is-mobile) .status-bar {
+    position-anchor: --ml-main-page;
+    right: calc(anchor(--ml-main-page right) + var(--ml-sx));
+    bottom: calc(anchor(--ml-main-page bottom) + var(--ml-sy));
+    max-width: calc(anchor-size(--ml-main-page width) - 2 * var(--ml-sx));
+  }
+  body.ml-statusbar-flat:not(.is-mobile) .status-bar {
+    left: calc(anchor(--ml-main-page left) + var(--ml-sx));
+  }
+}
 body:not(.ml-statusbar-flat):not(.ml-statusbar-default):not(.ml-statusbar-plain) .status-bar {
-  inset-inline-end: 16px;
-  bottom: 16px;
   gap: 10px;
   padding: 4px 12px;
-  border: 1px solid var(--ml-border);
+  border: 1px solid color-mix(in srgb, var(--ml-fg) 11%, transparent);
   border-radius: 999px;
-  background-color: var(--ml-elevated-bg);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  background-color: var(--ml-surface);
 }
 
 body:not(.ml-statusbar-pill):not(.ml-statusbar-flat):not(.ml-statusbar-default):not(.ml-statusbar-plain) .status-bar {
@@ -4537,28 +4656,29 @@ body:not(.ml-statusbar-pill):not(.ml-statusbar-flat):not(.ml-statusbar-default):
 }
 
 body.ml-statusbar-flat .status-bar {
-  position: static;
-  flex-shrink: 0;
   box-sizing: border-box;
-  width: 100%;
   height: 28px;
   min-height: 28px;
   justify-content: flex-end;
   gap: 10px;
   padding: 4px 14px;
   border-width: 1px 0 0;
-  border-color: var(--ml-border);
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--ml-fg) 11%, transparent);
   border-radius: 0;
-  background-color: var(--background-secondary);
+  background-color: var(--ml-surface);
 }
 
-body.ml-statusbar-flat:has(.status-bar .status-bar-item:not([style*="display: none"]):not([style*="display:none"]):not([hidden]):not(:empty)) {
-  --ml-ribbon-offset: 28px;
+body.ml-window-card.ml-statusbar-flat .status-bar {
+  border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+}
+
+body.ml-statusbar-flat .workspace-split.mod-root .workspace-tab-container {
+  box-sizing: border-box;
+  padding-bottom: 28px;
 }
 
 body.ml-statusbar-plain .status-bar {
-  inset-inline-end: 14px;
-  bottom: 8px;
   gap: 10px;
   padding: 4px 0;
   border: 0;
@@ -5005,6 +5125,17 @@ body:not(.show-ribbon) .workspace-split.mod-left-split .workspace-tab-header-con
   inset-inline-end: 12px;
 }
 
+body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left {
+  z-index: 30;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left .sidebar-toggle-button,
+body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left .sidebar-toggle-button .clickable-icon {
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+
 body:is(.ml-window-card, .ml-window-floating) {
   --ml-window-radius: var(--ml-window-radius-px, 14px);
   --ml-window-gap: var(--ml-window-gap-px, 8px);
@@ -5066,9 +5197,6 @@ body.ml-window-card.show-ribbon .workspace:not(.is-left-sidedock-open) .workspac
 body.ml-window-card.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
   align-items: center;
 }
-body.ml-window-card.show-ribbon:not(#ml-boost) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
-  opacity: 1;
-}
 body.ml-window-card .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
   border-inline-end-color: transparent;
 }
@@ -5083,7 +5211,7 @@ body.ml-window-card:not(#ml-boost) .workspace-split.mod-root .workspace-tabs {
   background-color: var(--background-primary);
 }
 body.ml-window-card .workspace.is-left-sidedock-open .workspace-split.mod-root .workspace-tabs {
-  margin-inline-start: 2px;
+  margin-inline-start: var(--ml-window-gap);
 }
 body.ml-window-card:not(#ml-boost) .workspace-split.mod-root .workspace-tab-container,
 body.ml-window-card:not(#ml-boost) .workspace-split.mod-root .workspace-leaf,
@@ -5105,9 +5233,116 @@ body.ml-window-card:not(.show-ribbon) .titlebar-button-container.mod-left {
 body.ml-window-card:not(.show-ribbon) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-tab-header-container {
   padding-inline-start: 44px;
 }
+body.ml-window-card.ml-card-left-sidebar .workspace-split.mod-left-split {
+  box-sizing: border-box;
+  height: calc(100% - 2 * var(--ml-window-gap)) !important;
+  margin: var(--ml-window-gap) 0 var(--ml-window-gap) var(--ml-window-gap);
+  border: 1px solid var(--ml-border);
+  border-radius: var(--ml-window-radius);
+}
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split {
+  background-color: var(--background-primary);
+}
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split .workspace-tabs,
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split .workspace-tab-header-container,
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split .workspace-tab-container,
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split .workspace-leaf,
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split .workspace-leaf-content {
+  background-color: transparent;
+}
+body.ml-window-card.ml-card-left-sidebar .workspace-split.mod-left-split .workspace-tab-header-container {
+  position: relative;
+  z-index: 2;
+}
+body.ml-window-card.ml-card-left-sidebar .workspace-split.mod-left-split .workspace-tab-container {
+  border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+  overflow: hidden;
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary {
+  box-sizing: border-box;
+  height: calc(100% - 2 * var(--ml-window-gap)) !important;
+  border-radius: var(--ml-window-radius) 0 0 var(--ml-window-radius);
+  z-index: 2;
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon:not(#ml-boost) .workspace-ribbon.mod-primary {
+  margin: var(--ml-window-gap) 0 var(--ml-window-gap) var(--ml-window-gap);
+  padding: 10px 0;
+  border: 1px solid var(--ml-border);
+  border-right: 0;
+  background-color: var(--background-primary);
+  box-shadow: none;
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary .sidebar-toggle-button {
+  position: relative !important;
+  inset: auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 32px !important;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary .sidebar-toggle-button .clickable-icon {
+  margin: 0 auto;
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary .side-dock-actions {
+  align-items: center;
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon .workspace-split.mod-left-split {
+  margin-left: 0;
+  margin-right: var(--ml-window-gap);
+  border-left: 0;
+  border-radius: 0 var(--ml-window-radius) var(--ml-window-radius) 0;
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon .workspace-split.mod-left-split .workspace-tab-container {
+  border-bottom-left-radius: 0;
+}
+body.ml-window-card.ml-card-left-sidebar:not(.show-ribbon) .workspace-split.mod-left-split {
+  margin-right: var(--ml-window-gap);
+}
+body.ml-window-card.ml-card-right-sidebar .workspace-split.mod-right-split {
+  box-sizing: border-box;
+  height: calc(100% - 2 * var(--ml-window-gap)) !important;
+  margin: var(--ml-window-gap) var(--ml-window-gap) var(--ml-window-gap) 0;
+  border: 1px solid var(--ml-border);
+  border-radius: var(--ml-window-radius);
+}
+body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split {
+  background-color: var(--background-primary);
+}
+body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split .workspace-tabs,
+body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split .workspace-tab-header-container,
+body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split .workspace-tab-container,
+body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split .workspace-leaf,
+body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split .workspace-leaf-content {
+  background-color: transparent;
+}
+body.ml-window-card.ml-card-right-sidebar .workspace-split.mod-right-split .workspace-tab-header-container {
+  position: relative;
+  z-index: 2;
+}
+body.ml-window-card.ml-card-right-sidebar .workspace-split.mod-right-split .workspace-tab-container {
+  border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
+  overflow: hidden;
+}
 body.ml-window-card .workspace-split.mod-root .workspace-tab-container {
   border-radius: 0 0 calc(var(--ml-window-radius) - 1px) calc(var(--ml-window-radius) - 1px);
   overflow: hidden;
+}
+
+body.ml-window-card.ml-card-left-sidebar.ml-vault-pos-sidebar .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  box-sizing: border-box;
+}
+body.ml-window-card.ml-card-left-sidebar.ml-vault-pos-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher.has-active-menu {
+  width: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
 }
 
 body.ml-window-card:not(:has(.workspace.is-right-sidedock-open)) .titlebar-button-container.mod-right {
@@ -5119,6 +5354,21 @@ body.ml-window-card:not(:has(.workspace.is-right-sidedock-open)) .titlebar-butto
   height: 28px !important;
 }
 body.ml-window-card:not(:has(.workspace.is-right-sidedock-open)) .titlebar-button-container.mod-right .titlebar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px !important;
+  height: 28px !important;
+  padding: 0;
+}
+
+body:is(.ml-window-card, .ml-window-floating) .titlebar-button-container.mod-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px !important;
+}
+body:is(.ml-window-card, .ml-window-floating) .titlebar-button-container.mod-right .titlebar-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5172,6 +5422,8 @@ body.ml-window-floating.show-ribbon:not(#ml-boost) .workspace:not(.is-left-sided
   padding-top: 6px;
 }
 body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left {
+  position: absolute !important;
+  -webkit-app-region: no-drag;
   top: calc(var(--ml-window-gap) + 8px) !important;
   left: var(--ml-window-gap) !important;
   width: var(--ml-ribbon-w, 44px) !important;
@@ -5180,6 +5432,10 @@ body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+body.ml-window-floating.show-ribbon:not(#ml-boost) .titlebar-button-container.mod-left {
+  z-index: 1000;
+  pointer-events: auto;
 }
 body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left .sidebar-toggle-button {
   position: static !important;
@@ -5227,6 +5483,7 @@ body.ml-window-floating .workspace-split.mod-left-split {
   height: calc(100% - 2 * var(--ml-window-gap)) !important;
   margin: var(--ml-window-gap);
   margin-left: var(--ml-card-left);
+  margin-right: var(--ml-window-gap);
   padding-left: var(--ml-card-pad);
   border-radius: var(--ml-window-radius);
 }
@@ -5319,4 +5576,167 @@ body:has(.workspace-drawer-vault-switcher.has-active-menu).ml-window-floating:is
     left: anchor(--ml-vault-bar left) !important;
     bottom: calc(anchor(--ml-vault-bar top) + 8px) !important;
   }
+}
+body.ml-window-floating {
+  --ml-card-edge: color-mix(in srgb, var(--ml-fg) 11%, transparent);
+  --ml-row-h: 30px;
+}
+body.ml-window-floating .workspace .workspace-split:is(.mod-left-split, .mod-right-split) {
+  border-color: var(--ml-card-edge);
+  --nav-item-background-hover: color-mix(in srgb, var(--ml-surface), var(--ml-fg) 7%);
+}
+body.ml-window-floating:not(#ml-boost) .workspace .workspace-split:is(.mod-left-split, .mod-right-split) {
+  background-color: var(--ml-surface);
+  box-shadow: none;
+}
+body.ml-window-floating .workspace .workspace-split.mod-left-split {
+  height: calc(100% - 6px - var(--ml-window-gap)) !important;
+}
+body.ml-window-floating:not(#ml-boost) .workspace .workspace-split.mod-left-split {
+  margin-top: 6px;
+}
+body.ml-window-floating:not(#ml-boost) .workspace .workspace-split.mod-left-split .workspace-tab-header-container {
+  padding-top: 2px;
+}
+body.ml-window-floating .workspace .workspace-split.mod-left-split .workspace-tab-header-container .sidebar-toggle-button {
+  top: 2px !important;
+}
+body.ml-window-floating .workspace .workspace-split.mod-left-split .workspace-tab-header-inner {
+  height: var(--ml-row-h) !important;
+}
+body.ml-window-floating:not(#ml-boost) .workspace .workspace-split.mod-left-split .workspace-tab-header-inner {
+  padding-block: 0;
+}
+body.ml-window-floating .workspace .workspace-split.mod-left-split .nav-files-container .tree-item-self {
+  min-height: var(--ml-row-h);
+  align-items: center;
+}
+body.ml-window-floating:not(#ml-boost) .workspace .workspace-split.mod-left-split .nav-files-container .tree-item-self {
+  margin-bottom: 2px;
+}
+body.ml-window-floating:is(.ml-ltabs-icons, .ml-ltabs-names, .ml-ltabs-both) .workspace-split.mod-left-split .workspace-tab-header-container {
+  margin-top: -3px;
+}
+body.ml-window-floating .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-inner {
+  translate: 0 2px !important;
+}
+body.ml-window-floating .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-new-tab,
+body.ml-window-floating .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-tab-list,
+body.ml-window-floating .workspace-split.mod-root .workspace-tab-header-container .sidebar-toggle-button {
+  translate: 0 4px;
+}
+body.ml-window-floating .titlebar-button-container.mod-right {
+  top: 10px !important;
+}
+body.ml-window-floating:not(.ml-props-plain, .ml-props-compact):not(#ml-boost) .metadata-container {
+  background-color: var(--ml-surface);
+  box-shadow: none;
+}
+body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left {
+  top: 11px !important;
+  height: 26px !important;
+}
+body.ml-window-floating.show-ribbon:not(#ml-boost) .titlebar-button-container.mod-left {
+  pointer-events: none;
+}
+body.ml-window-floating.show-ribbon .titlebar-button-container.mod-left .sidebar-toggle-button {
+  height: 26px !important;
+}
+body.ml-window-floating.show-ribbon:not(#ml-boost) .titlebar-button-container.mod-left .sidebar-toggle-button {
+  pointer-events: auto;
+}
+body.ml-window-floating.show-ribbon .workspace .workspace-ribbon.mod-primary {
+  position: relative;
+  z-index: 11;
+  height: calc(100% - 6px - var(--ml-window-gap)) !important;
+}
+body.ml-window-floating.show-ribbon:not(#ml-boost) .workspace .workspace-ribbon.mod-primary {
+  margin-top: 6px;
+  padding-top: 5px;
+}
+body.ml-window-floating.show-ribbon .workspace .workspace-ribbon.mod-primary::before, body.ml-window-floating.show-ribbon .workspace .workspace-ribbon.mod-primary::after {
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+body.ml-window-floating.show-ribbon .workspace .workspace-ribbon.mod-primary .sidebar-toggle-button,
+body.ml-window-floating.show-ribbon .workspace .workspace-ribbon.mod-primary .side-dock-ribbon-action {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+body.ml-window-floating.show-ribbon .workspace .workspace-ribbon.mod-primary .sidebar-toggle-button {
+  height: 26px !important;
+}
+body.ml-window-floating.show-ribbon .workspace.is-left-sidedock-open .workspace-ribbon.mod-primary .side-dock-actions {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  margin-top: -2px;
+  gap: 2px;
+}
+body.ml-window-floating.show-ribbon .workspace.is-left-sidedock-open .workspace-ribbon.mod-primary .side-dock-actions .side-dock-ribbon-action {
+  height: var(--ml-row-h);
+  padding-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.ml-window-floating.show-ribbon .workspace.is-left-sidedock-open .workspace-ribbon.mod-primary .side-dock-actions .side-dock-ribbon-action:first-child {
+  margin-bottom: 6px;
+}
+
+body.theme-dark,
+body.theme-light {
+  --ml-surface: var(--ml-sub-bg);
+}
+
+body.theme-dark:is(.ml-layout-deep, .ml-layout-slate) {
+  --ml-surface: var(--ml-bg);
+}
+
+body:not(.ml-props-plain, .ml-props-compact):not(#ml-boost) .metadata-container {
+  background-color: var(--ml-surface);
+}
+
+body.ml-window-card.ml-card-left-sidebar .workspace-split.mod-left-split, body.ml-window-card.ml-card-right-sidebar .workspace-split.mod-right-split, body.ml-window-card.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary, body.ml-window-card.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+  --nav-item-background-hover: color-mix(in srgb, var(--ml-surface), var(--ml-fg) 7%);
+}
+
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split, body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split, body.ml-window-card.ml-card-left-sidebar.show-ribbon:not(#ml-boost) .workspace-ribbon.mod-primary, body.ml-window-card.show-ribbon:not(#ml-boost) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+  background-color: var(--ml-surface);
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon:not(#ml-boost) .workspace-ribbon.mod-primary, body.ml-window-card.show-ribbon:not(#ml-boost) .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary {
+  padding-top: 4px;
+}
+body.ml-window-card.ml-card-left-sidebar.show-ribbon .workspace-ribbon.mod-primary .side-dock-actions, body.ml-window-card.show-ribbon .workspace:not(.is-left-sidedock-open) .workspace-ribbon.mod-primary .side-dock-actions {
+  margin-top: 6px;
+}
+body.ml-window-card .titlebar-button-container.mod-right {
+  top: calc(var(--ml-window-gap) + 7px) !important;
+  right: calc(var(--ml-window-gap) + 8px) !important;
+  gap: 2px;
+}
+body.ml-window-card .workspace.is-right-sidedock-open .workspace-split.mod-right-split .workspace-tab-header-container {
+  padding-inline-end: 104px;
+}
+
+body.ml-window-card.ml-card-left-sidebar .workspace-split.mod-left-split,
+body.ml-window-card.ml-card-right-sidebar .workspace-split.mod-right-split,
+body.ml-window-floating .workspace .workspace-split:is(.mod-left-split, .mod-right-split) {
+  --background-primary: var(--ml-surface);
+  --background-secondary: var(--ml-surface);
+  --search-result-background: var(--ml-surface);
+  --ml-knockout: var(--ml-surface);
+}
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
+body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split .workspace-sidedock-vault-profile,
+body.ml-window-floating:not(#ml-boost) .workspace .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-sidedock-vault-profile {
+  background: transparent;
+  box-shadow: none;
+}
+body.ml-window-card.ml-card-left-sidebar:not(#ml-boost) .workspace-split.mod-left-split .search-result-file-matches,
+body.ml-window-card.ml-card-right-sidebar:not(#ml-boost) .workspace-split.mod-right-split .search-result-file-matches,
+body.ml-window-floating:not(#ml-boost) .workspace .workspace-split:is(.mod-left-split, .mod-right-split) .search-result-file-matches {
+  background-color: transparent;
 }
